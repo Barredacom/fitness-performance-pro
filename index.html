@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- FITNESS PERFORMANCE PRO V24.31 | CORRECCIÓN RESPONSIVE + MODAL NUTRICIÓN | Base: V24.30 -->
+<!-- FITNESS PERFORMANCE PRO V24.32 | CORRECCIÓN RESPONSIVE + MODAL NUTRICIÓN | Base: V24.30 -->
 
 <!-- FITNESS PERFORMANCE PRO V24.26 | MATRIZ DE PRUEBAS FUNCIONALES | Base: V24.25 | Sin cambios funcionales en esta etapa -->
 
@@ -2322,8 +2322,9 @@ document.querySelectorAll('#nav button[data-tab]').forEach(btn=>{
  function detect(){
   const w=width();
   const ua=navigator.userAgent||'';
+  const touchPoints=Number(navigator.maxTouchPoints||0);
   const isPhone=/iPhone|iPod|Android.*Mobile|Windows Phone/i.test(ua);
-  const isTablet=/iPad|Tablet|Android(?!.*Mobile)/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const isTablet=/iPad|Tablet|Android(?!.*Mobile)/i.test(ua)||(navigator.platform==='MacIntel'&&touchPoints>1)||(touchPoints>1&&w>=700&&w<1500);
   if(isPhone||w<700)return 'mobile';
   if(isTablet||(w>=700&&w<1100))return 'tablet';
   return 'desktop';
@@ -2946,6 +2947,41 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElement
 })();
 <\/script>
 
+
+<style id="fp-fullscreen-layout-v2432">
+/* V24.32: restituye el ancho completo y evita que el menú fuerce una fila horizontal */
+html,body{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:hidden!important}
+.shell{width:100%!important;max-width:100%!important;min-width:0!important;grid-template-columns:250px minmax(0,1fr)!important;}
+.side{min-width:0!important;width:100%!important;max-width:100%!important;overflow:visible!important;height:100vh!important;position:sticky!important;top:0!important;align-self:start!important;}
+.nav{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;flex-wrap:initial!important;overflow:visible!important;white-space:normal!important;width:100%!important;max-width:100%!important;}
+.nav button{width:100%!important;max-width:100%!important;min-width:0!important;white-space:normal!important;justify-content:flex-start!important;}
+main{width:100%!important;max-width:none!important;min-width:0!important;overflow-x:hidden!important;}
+.section,.section>*,.card,.hero,.heroStat,.grid2,.grid4,.formrow{min-width:0!important;max-width:100%!important;}
+body.view-tablet .shell,body.view-desktop .shell{grid-template-columns:230px minmax(0,1fr)!important;}
+body.view-tablet .side,body.view-desktop .side{height:100vh!important;position:sticky!important;top:0!important;}
+body.view-tablet .nav,body.view-desktop .nav{display:grid!important;grid-template-columns:minmax(0,1fr)!important;overflow:visible!important;}
+body.view-tablet .nav button,body.view-desktop .nav button{justify-content:flex-start!important;white-space:normal!important;}
+body.view-tablet main,body.view-desktop main{width:100%!important;max-width:none!important;}
+body.view-tablet .hero{grid-template-columns:minmax(0,1fr)!important;}
+body.view-tablet .grid4{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+body.view-tablet .grid2{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+body.view-tablet .formrow,body.view-tablet .formrow.two,body.view-tablet .formrow.three{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+body.view-mobile .shell{grid-template-columns:minmax(0,1fr)!important;width:100%!important;}
+body.view-mobile .side{height:auto!important;position:relative!important;top:auto!important;width:100%!important;padding:10px!important;}
+body.view-mobile .nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;overflow:visible!important;white-space:normal!important;}
+body.view-mobile .nav button{min-height:42px!important;width:100%!important;justify-content:flex-start!important;white-space:normal!important;padding:8px 9px!important;font-size:12px!important;}
+body.view-mobile main{width:100%!important;max-width:100%!important;padding:12px!important;}
+body.view-mobile .grid2,body.view-mobile .grid4{grid-template-columns:minmax(0,1fr)!important;}
+body.view-mobile .formrow,body.view-mobile .formrow.two,body.view-mobile .formrow.three{grid-template-columns:minmax(0,1fr)!important;}
+@media(max-width:600px){
+ .shell{grid-template-columns:minmax(0,1fr)!important;}
+ .side{height:auto!important;position:relative!important;top:auto!important;}
+ .nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;overflow:visible!important;}
+ .nav button{white-space:normal!important;min-width:0!important;}
+ main{padding:10px!important;}
+}
+</style>
+
 </body></html>`;
   w.document.open();w.document.write(report);w.document.close();
  };
@@ -3152,7 +3188,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElement
 
 
 <style id="fp-responsive-modal-fix-v2431">
-/* V24.31 — responsive layout and custom-food modal containment */
+/* V24.32 — full-width responsive navigation and layout */
 html,body{width:100%;max-width:100%;overflow-x:hidden}
 .shell{width:100%;max-width:100%;min-width:0}
 .shell>*,main,.section,.card,.hero,.heroStat,.grid2,.grid4,.formrow{min-width:0;max-width:100%}
@@ -3217,6 +3253,41 @@ input,select,textarea,button{max-width:100%;min-width:0}
   #customFoodModal .fp-custom-search{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
   #customFoodModal .fp-modal-actions{display:flex;flex-wrap:wrap}
   #customFoodModal .fp-modal-actions button{flex:1 1 100%}
+}
+</style>
+
+
+<style id="fp-fullscreen-layout-v2432">
+/* V24.32: restituye el ancho completo y evita que el menú fuerce una fila horizontal */
+html,body{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:hidden!important}
+.shell{width:100%!important;max-width:100%!important;min-width:0!important;grid-template-columns:250px minmax(0,1fr)!important;}
+.side{min-width:0!important;width:100%!important;max-width:100%!important;overflow:visible!important;height:100vh!important;position:sticky!important;top:0!important;align-self:start!important;}
+.nav{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;flex-wrap:initial!important;overflow:visible!important;white-space:normal!important;width:100%!important;max-width:100%!important;}
+.nav button{width:100%!important;max-width:100%!important;min-width:0!important;white-space:normal!important;justify-content:flex-start!important;}
+main{width:100%!important;max-width:none!important;min-width:0!important;overflow-x:hidden!important;}
+.section,.section>*,.card,.hero,.heroStat,.grid2,.grid4,.formrow{min-width:0!important;max-width:100%!important;}
+body.view-tablet .shell,body.view-desktop .shell{grid-template-columns:230px minmax(0,1fr)!important;}
+body.view-tablet .side,body.view-desktop .side{height:100vh!important;position:sticky!important;top:0!important;}
+body.view-tablet .nav,body.view-desktop .nav{display:grid!important;grid-template-columns:minmax(0,1fr)!important;overflow:visible!important;}
+body.view-tablet .nav button,body.view-desktop .nav button{justify-content:flex-start!important;white-space:normal!important;}
+body.view-tablet main,body.view-desktop main{width:100%!important;max-width:none!important;}
+body.view-tablet .hero{grid-template-columns:minmax(0,1fr)!important;}
+body.view-tablet .grid4{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+body.view-tablet .grid2{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+body.view-tablet .formrow,body.view-tablet .formrow.two,body.view-tablet .formrow.three{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+body.view-mobile .shell{grid-template-columns:minmax(0,1fr)!important;width:100%!important;}
+body.view-mobile .side{height:auto!important;position:relative!important;top:auto!important;width:100%!important;padding:10px!important;}
+body.view-mobile .nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;overflow:visible!important;white-space:normal!important;}
+body.view-mobile .nav button{min-height:42px!important;width:100%!important;justify-content:flex-start!important;white-space:normal!important;padding:8px 9px!important;font-size:12px!important;}
+body.view-mobile main{width:100%!important;max-width:100%!important;padding:12px!important;}
+body.view-mobile .grid2,body.view-mobile .grid4{grid-template-columns:minmax(0,1fr)!important;}
+body.view-mobile .formrow,body.view-mobile .formrow.two,body.view-mobile .formrow.three{grid-template-columns:minmax(0,1fr)!important;}
+@media(max-width:600px){
+ .shell{grid-template-columns:minmax(0,1fr)!important;}
+ .side{height:auto!important;position:relative!important;top:auto!important;}
+ .nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;overflow:visible!important;}
+ .nav button{white-space:normal!important;min-width:0!important;}
+ main{padding:10px!important;}
 }
 </style>
 
