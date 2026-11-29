@@ -4,7 +4,7 @@
 <!-- FITNESS PERFORMANCE PRO V24.26 | MATRIZ DE PRUEBAS FUNCIONALES | Base: V24.25 | Sin cambios funcionales en esta etapa -->
 
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FITNESS PERFORMANCE PRO · V24.31 · Recetario PRO · Calendario 7x7 · Informe Diario FP</title>
+<title>FITNESS PERFORMANCE PRO · V24.31-RP2 · Recetario PRO · Calendario 7x7 · Informe Diario FP</title>
 <style>
 :root{--bg:#858F89;--panel:#626D68;--panel2:#505B56;--line:rgba(208,216,209,.28);--text:#FFFFFF;--muted:#D0D8D1;--green:#C7FF00;--lime:#D8FF32;--blue:#B9E9DC;--orange:#C7FF00;--pink:#B9E9DC;--purple:#B9E9DC;--palette-bg:#858F89;--palette-card:#626D68;--palette-surface:#505B56;--palette-lime:#C7FF00;--palette-lime-soft:#D8FF32;--palette-ice:#B9E9DC}
 *{box-sizing:border-box}body{margin:0;background:var(--palette-bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -3010,6 +3010,34 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElement
 })();
 <\/script>
 
+<style id="fp-recetario-rp2-fixes">
+/* V24.31 RP2 · Correcciones aisladas del Recetario PRO */
+#recetario{min-width:0!important;width:100%;max-width:100%;overflow-x:hidden}
+#recetario .sectionHead,#recetario .recipe-daily,#recetario .recipe-layout,#recetario .recipe-tools,#recetario .recipe-aside,#recetario .recipe-card{min-width:0;max-width:100%}
+#recetario .recipe-categories{display:flex;gap:8px;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;padding:4px 1px 10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+#recetario .recipe-categories button{flex:0 0 auto;white-space:nowrap;max-width:none}
+#recetario .recipe-daily>div{min-width:0;overflow-wrap:anywhere}
+#recetario .recipe-daily strong{display:block;overflow-wrap:anywhere;line-height:1.25}
+#recetario .recipe-tools input,#recetario .recipe-tools select,#recetario .recipe-tools button{min-width:0;width:100%;max-width:100%}
+#recetario .recipe-card h4,#recetario .recipe-card-actions,#recetario .recipe-note{overflow-wrap:anywhere;min-width:0}
+#recetario .pantry-results{display:grid;gap:8px;margin-top:10px}
+#recetario .pantry-result-item{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;max-width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere}
+#recetario .pantry-result-item small{color:var(--muted);white-space:normal}
+#recetario .recipe-modal-panel{width:min(680px,100%);max-width:100%;box-sizing:border-box}
+@media(max-width:600px){
+ #recetario .sectionHead{align-items:flex-start}
+ #recetario .recipe-daily{grid-template-columns:minmax(0,1fr)!important}
+ #recetario .recipe-daily>div{width:100%;min-width:0}
+ #recetario .recipe-daily strong{font-size:clamp(17px,5vw,22px)}
+ #recetario .recipe-categories{margin-right:-2px}
+ #recetario .recipe-tools{grid-template-columns:minmax(0,1fr)!important;width:100%}
+ #recetario .recipe-tools>*{width:100%;min-width:0}
+ #recetario .recipe-grid{grid-template-columns:minmax(0,1fr)!important}
+ #recetario .recipe-aside{grid-template-columns:minmax(0,1fr)!important}
+ #recetario .recipe-macros{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #recetario .recipe-macros span{min-width:0;overflow-wrap:anywhere}
+}
+</style>
 <script id="fp-recetario-engine-v2432">
 (()=>{
  const $=id=>document.getElementById(id);
@@ -3045,15 +3073,24 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElement
  window.recipeAddNutrition=id=>{let r=find(id);if(!r)return;let n=Math.max(.5,Number($('recipePortions').value)||1),m=per(r,n),t=totals(r);window.mealDraft=window.mealDraft||[];window.mealDraft.push({n:r.name+' ('+n+' porción/es)',k:m.k*n,p:m.p*n,c:m.c*n,f:m.f*n,g:t.g*n,unit:'g',meal:$('meal')?.value||'Almuerzo',date:$('foodDate')?.value||new Date().toISOString().slice(0,10),draftId:Date.now()+Math.random()});if(typeof renderMealDraft==='function')renderMealDraft();window.recipeCloseModal();if(typeof tab==='function')tab('nutricion');alert('Receta agregada a la comida en preparación. Confirma el registro desde Nutrición para guardarla.')};
  window.recipeOpenCreate=()=>{$('recipeModalTitle').textContent='Crear mi receta';$('recipeModalBody').innerHTML=`<div class="recipe-form"><label>Nombre de la receta<input id="newRecipeName" placeholder="Ej. Muffins de avena"></label><label>Categoría<select id="newRecipeCat"><option>Desayuno</option><option>Almuerzo</option><option>Cena</option><option>Snack</option><option>Postre</option><option>Batido</option></select></label><div class="formrow two"><label>Tiempo (min)<input id="newRecipeTime" type="number" min="1" value="15"></label><label>Porciones<input id="newRecipeServings" type="number" min="1" value="1"></label></div><label>Ingredientes (una línea por ingrediente)<textarea id="newRecipeIngredients" placeholder="Nombre | gramos | kcal/100g | proteína/100g | carbohidratos/100g | grasas/100g&#10;Avena | 40 | 389 | 16.9 | 66.3 | 6.9"></textarea></label><p class="recipe-note">Ingresa datos por 100 g desde una etiqueta nutricional o fuente confiable. No se completan macros automáticamente cuando faltan datos.</p><button type="button" class="recipe-primary" onclick="recipeSaveNew()">Guardar receta</button></div>`;$('recipeModal').classList.add('open');$('recipeModal').setAttribute('aria-hidden','false')};
  window.recipeSaveNew=()=>{let name=$('newRecipeName').value.trim(),lines=$('newRecipeIngredients').value.trim().split(/\n/).filter(Boolean),ingredients=[];if(!name||!lines.length)return alert('Completa el nombre y los ingredientes.');for(let line of lines){let a=line.split('|').map(x=>x.trim());if(a.length!==6||!a[0]||a.slice(1).some(x=>x===''||!Number.isFinite(Number(x))||Number(x)<0))return alert('Revisa esta línea: '+line+'. Usa nombre | gramos | kcal/100g | proteína/100g | carbohidratos/100g | grasas/100g.');ingredients.push([a[0],...a.slice(1).map(Number)])}let r={id:'custom_'+Date.now(),name,cat:$('newRecipeCat').value,time:Math.max(1,Number($('newRecipeTime').value)||15),servings:Math.max(1,Number($('newRecipeServings').value)||1),ingredients,img:'',fav:false};mine.push(r);writeMine();window.recipeCloseModal();render();alert('Receta guardada. Los macros se calculan desde los ingredientes ingresados.')};
- window.recipeFindPantry=()=>{let q=$('recipePantry').value.toLowerCase().split(',').map(x=>x.trim()).filter(Boolean);let a=all().filter(r=>q.length&&q.some(w=>r.ingredients.some(i=>i[0].toLowerCase().includes(w))));$('recipePantryResult').innerHTML=a.length?'<p>'+a.map(r=>esc(r.name)).join('<br>')+'</p>':'<p>No encontramos coincidencias. Prueba con otros ingredientes.</p>'};
+ window.recipeFindPantry=()=>{const input=$('recipePantry'),out=$('recipePantryResult');if(!input||!out)return;const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();const terms=input.value.split(',').map(norm).filter(Boolean);if(!terms.length){out.innerHTML='<p>Escribe al menos un ingrediente (por ejemplo: avena, huevo).</p>';return}const matches=all().map(r=>({r,matched:r.ingredients.filter(i=>terms.some(w=>norm(i[0]).includes(w)||w.includes(norm(i[0])))).length})).filter(x=>x.matched>0).sort((a,b)=>b.matched-a.matched);out.innerHTML=matches.length?'<div class=\"pantry-results\"><strong>Recetas que puedes preparar</strong>'+matches.map(({r,matched})=>`<button type=\"button\" class=\"pantry-result-item\" onclick=\"recipeDetail('${r.id}')\"><span>${esc(r.name)}</span><small>${matched} ingrediente(s) coincidente(s) · ${Math.round(per(r).k)} kcal · ${num(per(r).p)} g proteína</small></button>`).join('')+'</div>':'<p>No encontramos coincidencias. Prueba con otros ingredientes o sepáralos con comas.</p>'};
  window.recipeShowMine=()=>{activeCat='Todas';favoritesOnly=false;$('recipeSearch').value='';let mineIds=mine.map(r=>r.id);$('recipeGrid').innerHTML=mine.length?mine.map(r=>{let m=per(r);return `<article class="recipe-card"><div class="recipe-card-body"><span class="recipe-tag">Mi receta</span><h4>${esc(r.name)}</h4><div class="recipe-macros"><span><b>${Math.round(m.k)}</b>kcal</span><span><b>${num(m.p)} g</b>Prot.</span><span><b>${num(m.c)} g</b>Carb.</span><span><b>${num(m.f)} g</b>Gras.</span></div><button onclick="recipeDetail('${r.id}')">Ver receta</button></div></article>`}).join(''):'<p class="muted">Aún no has creado recetas propias.</p>'; $('recipeCount').textContent=mine.length+' recetas propias'};
- document.addEventListener('DOMContentLoaded',()=>{
-  $('recipeSearch')?.addEventListener('input',render);$('recipeSort')?.addEventListener('change',render);
-  $('recipeCategories')?.addEventListener('click',e=>{let b=e.target.closest('button[data-cat]');if(!b)return;activeCat=b.dataset.cat;$('recipeCategories').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));favoritesOnly=false;render()});
+ let recipeEngineBound=false;
+ function initRecipeEngine(){
+  if(recipeEngineBound)return;
+  if(!$('recipeGrid'))return;
+  recipeEngineBound=true;
+  $('recipeSearch')?.addEventListener('input',render);
+  $('recipeSort')?.addEventListener('change',render);
+  $('recipeCategories')?.addEventListener('click',e=>{const b=e.target.closest('button[data-cat]');if(!b)return;activeCat=b.dataset.cat;$('recipeCategories').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));favoritesOnly=false;if($('recipeFavorites'))$('recipeFavorites').textContent='☆ Favoritas';render()});
   $('recipeFavorites')?.addEventListener('click',()=>{favoritesOnly=!favoritesOnly;$('recipeFavorites').textContent=favoritesOnly?'★ Ver todas':'☆ Favoritas';render()});
-  $('nav')?.addEventListener('click',e=>{if(e.target.closest('[data-tab="recetario"]'))setTimeout(render,0)});
+  $('recipePantry')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();window.recipeFindPantry()}});
+  $('nav')?.addEventListener('click',e=>{if(e.target.closest('[data-tab=\"recetario\"]'))setTimeout(render,0)});
   render();
- });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initRecipeEngine,{once:true});else initRecipeEngine();
+ const recipeInitRetry=setInterval(()=>{if($('recipeGrid')){initRecipeEngine();if(recipeEngineBound)clearInterval(recipeInitRetry)}},250);
+ setTimeout(()=>clearInterval(recipeInitRetry),10000);
 })();
 </script>
 </body></html>`;
