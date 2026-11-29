@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- FITNESS PERFORMANCE PRO V24.30 | MI CUENTA + VISTA ADAPTABLE | Base: V24.29 -->
+<!-- FITNESS PERFORMANCE PRO V24.31 | CORRECCIÓN RESPONSIVE + MODAL NUTRICIÓN | Base: V24.30 -->
 
 <!-- FITNESS PERFORMANCE PRO V24.26 | MATRIZ DE PRUEBAS FUNCIONALES | Base: V24.25 | Sin cambios funcionales en esta etapa -->
 
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FITNESS PERFORMANCE PRO · V24.30 · Calendario 7x7 · Informe Diario FP</title>
+<title>FITNESS PERFORMANCE PRO · V24.31 · Calendario 7x7 · Informe Diario FP</title>
 <style>
 :root{--bg:#858F89;--panel:#626D68;--panel2:#505B56;--line:rgba(208,216,209,.28);--text:#FFFFFF;--muted:#D0D8D1;--green:#C7FF00;--lime:#D8FF32;--blue:#B9E9DC;--orange:#C7FF00;--pink:#B9E9DC;--purple:#B9E9DC;--palette-bg:#858F89;--palette-card:#626D68;--palette-surface:#505B56;--palette-lime:#C7FF00;--palette-lime-soft:#D8FF32;--palette-ice:#B9E9DC}
 *{box-sizing:border-box}body{margin:0;background:var(--palette-bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -3149,5 +3149,75 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElement
  (async()=>{try{const c=getClient();if(c){const {data}=await c.auth.getSession();onSession(data?.session||null);}}catch(_){} })();
 })();
 </script>
+
+
+<style id="fp-responsive-modal-fix-v2431">
+/* V24.31 — responsive layout and custom-food modal containment */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+.shell{width:100%;max-width:100%;min-width:0}
+.shell>*,main,.section,.card,.hero,.heroStat,.grid2,.grid4,.formrow{min-width:0;max-width:100%}
+main{min-width:0}
+img,svg,canvas,video{max-width:100%;height:auto}
+input,select,textarea,button{max-width:100%;min-width:0}
+.section{overflow-wrap:anywhere}
+.section .card,.sectionHead,.section>div{min-width:0;max-width:100%}
+.formrow,.formrow.two,.formrow.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* Tablet: sidebar arriba y contenido en dos columnas cuando cabe */
+@media(max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)!important}
+  .side{position:relative!important;top:auto!important;height:auto!important;width:100%!important;max-width:100%!important}
+  main{width:100%!important;padding:14px!important}
+  .hero{grid-template-columns:minmax(0,1fr)!important}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .grid2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .nav{display:flex!important;flex-wrap:nowrap!important;max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important}
+  .nav button{flex:0 0 auto!important;white-space:nowrap!important}
+}
+/* iPhone / móvil: una sola columna y sin desbordamiento lateral */
+@media(max-width:600px){
+  body{font-size:13px}
+  .shell{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+  .side{padding:8px!important;overflow:hidden!important}
+  main{padding:10px!important;width:100%!important}
+  .hero,.heroStat,.grid2,.grid4,.kpis,.body-kpis{grid-template-columns:minmax(0,1fr)!important}
+  .formrow,.formrow.two,.formrow.three{grid-template-columns:minmax(0,1fr)!important}
+  .section,.section.active{width:100%!important;max-width:100%!important;overflow-x:hidden}
+  .section .card{width:100%;padding:12px}
+  .sectionHead{flex-wrap:wrap}
+  .item{flex-wrap:wrap}
+  .nav{gap:5px!important;padding:2px 0 8px!important}
+  .nav button{font-size:12px!important;padding:8px 10px!important}
+  .view-switch{width:100%;max-width:100%;flex-wrap:nowrap;overflow:hidden}
+  .view-switch .view-btn{flex:1 1 0;min-width:0;padding:7px 3px}
+  table{display:block;max-width:100%;overflow-x:auto}
+}
+/* El modal debe estar fuera del flujo de la sección y oculto hasta abrirse */
+#customFoodModal.fp-modal-backdrop{
+  position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;
+  max-width:none!important;max-height:none!important;margin:0!important;
+  padding:clamp(10px,3vw,24px)!important;box-sizing:border-box!important;
+  display:none!important;align-items:center!important;justify-content:center!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  background:rgba(0,0,0,.78)!important;backdrop-filter:blur(6px);
+  z-index:2147483000!important;
+}
+#customFoodModal.fp-modal-backdrop.open{display:flex!important}
+#customFoodModal .fp-modal{
+  position:relative!important;display:block!important;
+  width:min(560px,100%)!important;max-width:100%!important;
+  max-height:calc(100vh - 32px)!important;overflow-y:auto!important;overflow-x:hidden!important;
+  margin:auto!important;box-sizing:border-box!important;
+}
+@media(max-width:600px){
+  #customFoodModal.fp-modal-backdrop{align-items:flex-start!important;padding:10px!important}
+  #customFoodModal .fp-modal{width:100%!important;max-height:calc(100vh - 20px)!important;padding:16px!important;border-radius:14px!important}
+  #customFoodModal .fp-custom-search{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+  #customFoodModal .fp-modal-actions{display:flex;flex-wrap:wrap}
+  #customFoodModal .fp-modal-actions button{flex:1 1 100%}
+}
+</style>
 
 </body></html>
