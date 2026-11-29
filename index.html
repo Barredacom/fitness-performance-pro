@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- FITNESS PERFORMANCE PRO V24.27 | AUDITORIA INTEGRAL CONSOLIDADA | Base validada: V24.26 -->
+<!-- FITNESS PERFORMANCE PRO V24.29 | AISLAMIENTO DE DATOS POR CUENTA | Base: V24.28 -->
 
 <!-- FITNESS PERFORMANCE PRO V24.26 | MATRIZ DE PRUEBAS FUNCIONALES | Base: V24.25 | Sin cambios funcionales en esta etapa -->
 
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FITNESS PERFORMANCE PRO · V24.02 · Calendario 7x7 · Informe Diario FP</title>
+<title>FITNESS PERFORMANCE PRO · V24.29 · Calendario 7x7 · Informe Diario FP</title>
 <style>
 :root{--bg:#858F89;--panel:#626D68;--panel2:#505B56;--line:rgba(208,216,209,.28);--text:#FFFFFF;--muted:#D0D8D1;--green:#C7FF00;--lime:#D8FF32;--blue:#B9E9DC;--orange:#C7FF00;--pink:#B9E9DC;--purple:#B9E9DC;--palette-bg:#858F89;--palette-card:#626D68;--palette-surface:#505B56;--palette-lime:#C7FF00;--palette-lime-soft:#D8FF32;--palette-ice:#B9E9DC}
 *{box-sizing:border-box}body{margin:0;background:var(--palette-bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -1123,92 +1123,81 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
   </div>
  </div>
 </section>
-<div class="footer">FITNESS PERFORMANCE PRO · Prototipo local V1 · Tus registros se guardan en este navegador</div>
+<div class="footer">FITNESS PERFORMANCE PRO · V24.29 · Datos personales aislados por cuenta</div>
 </main></div>
+<script id="fp-user-storage-v2429">
+/* V24.29: almacenamiento local aislado por UID. No lee ni migra la clave global antigua. */
+(()=>{
+ let activeUid=null;
+ const personalKeys=new Set(['fppro_v2','fp_custom_foods_v1','fp_smart_meals_v1','fitness_performance_supplements_daily_v1','fppro_v2_weight_history_seeded','fppro_v2_preimport_backup']);
+ const scopedKey=key=>{if(!personalKeys.has(key))throw new Error('Clave no habilitada para almacenamiento personal: '+key);if(!activeUid)throw new Error('No hay una sesión autenticada para acceder a datos personales.');return 'fp_user_'+activeUid+'_'+key;};
+ window.fpUserStorageGet=key=>{if(!activeUid)return null;return localStorage.getItem(scopedKey(key));};
+ window.fpUserStorageSet=(key,value)=>{localStorage.setItem(scopedKey(key),String(value));return true;};
+ window.fpUserStorageRemove=key=>{if(!activeUid)return false;localStorage.removeItem(scopedKey(key));return true;};
+ window.fpActiveUserId=()=>activeUid;
+ window.addEventListener('fp:auth-session',event=>{
+  const user=event.detail?.user||null;
+  activeUid=user?.id||null;
+  if(typeof window.fpOnUserStorageReady==='function')window.fpOnUserStorageReady(user);
+ });
+})();
+</script>
 <script>
 const $=id=>document.getElementById(id), today=localDateISO(new Date());
 function updateDateDisplay(){const el=$('foodDate'),out=$('dateDisplayText');if(!el||!out)return;const v=el.value||today;const d=new Date(v+'T12:00:00');out.textContent=d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}
 $('foodDate').value=$('workDate').value=$('measureDate').value=today;updateDateDisplay();
 $('foodDate').addEventListener('change',()=>{updateDateDisplay();renderMealMiniSummary()});$('dateDisplayCard')?.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('foodDate').showPicker?.();}});
 const DBKEY='fppro_v2';
-const DB_DEFAULT='{"foods":[],"workouts":[],"supplements":[],"measures":[{"date":"2026-10-25","weight":82.3,"waist":95}]}';
-let db={},dbRecoveryBackupFailed=false;
-try{
- const storedDB=localStorage.getItem(DBKEY);
- db=JSON.parse(storedDB||DB_DEFAULT);
- if(!db||typeof db!=='object'||Array.isArray(db))throw new Error('La raíz de los datos guardados no es un objeto válido.');
-}catch(storageReadError){
- console.error('Los datos principales no se pudieron interpretar:',storageReadError);
- try{
-  const originalRaw=localStorage.getItem(DBKEY);
-  if(originalRaw!==null)localStorage.setItem('fppro_v2_recovery_'+new Date().toISOString(),originalRaw);
- }catch(backupError){
-  dbRecoveryBackupFailed=true;
-  console.error('No se pudo crear una copia de recuperación; se bloquea la escritura automática para preservar el original:',backupError);
- }
- db=JSON.parse(DB_DEFAULT);
- if(!dbRecoveryBackupFailed){
-  try{localStorage.setItem(DBKEY,JSON.stringify(db));}
-  catch(initWriteError){console.error('No se pudo inicializar el almacenamiento de recuperación:',initWriteError);}
- }
-}
+const DB_DEFAULT='{"foods":[],"workouts":[],"supplements":[],"measures":[],"hydration":[]}';
+let db=JSON.parse(DB_DEFAULT),dbRecoveryBackupFailed=false,fpDataReady=false;
 if(!Array.isArray(db.measures))db.measures=[];
 if(!Array.isArray(db.hydration))db.hydration=[];
 db.measures.forEach((m,i)=>{if(!m.id)m.id='measure-'+String(m.date||'sin-fecha')+'-'+i+'-'+Date.now();});
-// Historial histórico confirmado por el usuario. Se integra por fecha sin duplicar registros
-// y conserva cualquier dato de cintura que ya exista para esas fechas.
+const PRIMARY_ACCOUNT_UID='b80e944b-c0e6-4be4-b343-400b2ebc7eb2';
+// Historial confirmado a partir del respaldo selectivo del usuario. Solo se incorpora
+// a la primera cuenta confirmada; nunca se siembra en cuentas nuevas.
 const confirmedWeightHistory=[
- ['2026-08-04',89.8],
- ['2026-09-27',88.7],
- ['2026-10-04',85.8],
- ['2026-10-11',85.3],
- ['2026-10-18',84.3],
- ['2026-10-25',82.6],
- ['2026-11-08',80.2],
- ['2026-11-15',80.4]
+ {id:'history-2026-08-04',date:'2026-08-04',weight:89.8,waist:null},
+ {id:'history-2026-09-27',date:'2026-09-27',weight:88.7,waist:null},
+ {id:'history-2026-10-04',date:'2026-10-04',weight:85.8,waist:null},
+ {id:'history-2026-10-11',date:'2026-10-11',weight:85.3,waist:null},
+ {id:'history-2026-10-18',date:'2026-10-18',weight:84.3,waist:null},
+ {id:'history-2026-10-25',date:'2026-10-25',weight:82.6,waist:null},
+ {id:'history-2026-11-08',date:'2026-11-08',weight:80.2,waist:null},
+ {id:1794881619545,date:'2026-11-15',weight:80.4,waist:94},
+ {id:1795347053026,date:'2026-11-22',weight:79.7,waist:92}
 ];
-// Los pesos históricos se incorporan una sola vez. Nunca sobrescribir una medición
-// existente: puede haber sido corregida por el usuario. La marca persistente también
-// evita reintroducir el historial si el usuario decide borrar todos sus registros.
 const WEIGHT_HISTORY_SEED_KEY='fppro_v2_weight_history_seeded';
-let shouldMarkWeightHistorySeeded=false;
-let weightHistoryAlreadySeeded=false;
-try{weightHistoryAlreadySeeded=localStorage.getItem(WEIGHT_HISTORY_SEED_KEY)==='1';}
-catch(err){console.warn('No se pudo consultar la marca del historial inicial:',err);}
-if(!weightHistoryAlreadySeeded){
- confirmedWeightHistory.forEach(([date,weight])=>{
-  const existing=db.measures.find(m=>String(m.date)===date);
-  if(!existing)db.measures.push({id:'history-'+date,date,weight,waist:null});
- });
- shouldMarkWeightHistorySeeded=true;
-}
-db.measures.sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')));
-
-const suppDefaults=[['creatina','Creatina','5 g'],['magnesio','Magnesio','Dosis configurable'],['omega','Omega 3','Dosis configurable'],['cop','COP de proteína','34 g']];
-if(!Array.isArray(db.supplements))db.supplements=[];
-suppDefaults.forEach(([key,name,dose],i)=>{let x=db.supplements.find(z=>String(z.name||'').toLowerCase().includes(key==='omega'?'omega':key));if(!x){x={id:Date.now()+i+1,name,dose,time:'',done:false,date:today};db.supplements.push(x)}else{x.name=name;if(!x.dose)x.dose=dose;}});
-db.supplements=db.supplements.filter(x=>suppDefaults.some(([k,n])=>n===x.name)).slice(0,4);
-db.supplements.forEach(x=>{if(!x.id)x.id=Date.now()+Math.random();if(!Array.isArray(x.log))x.log=[];});
-try{
- localStorage.setItem(DBKEY,JSON.stringify(db));
- if(shouldMarkWeightHistorySeeded){
-  try{localStorage.setItem(WEIGHT_HISTORY_SEED_KEY,'1');}
-  catch(markerError){console.warn('No se pudo guardar la marca del historial inicial; se volverá a comprobar al recargar:',markerError);}
- }
-}catch(initPersistError){
- // No detener la aplicación por una cuota llena o un almacenamiento bloqueado.
- // Los datos permanecen en memoria y save() volverá a intentar persistirlos.
- console.error('La aplicación inició, pero no pudo persistir la inicialización local:',initPersistError);
-}
 const foods={arroz:{n:'Arroz blanco cocido',k:130,p:2.7,c:28.2,f:.3},pollo:{n:'Pechuga de pollo cocida',k:165,p:31,c:0,f:3.6},atun:{n:'Atún al agua drenado',k:116,p:25.5,c:0,f:1},avena:{n:'Avena',k:389,p:16.9,c:66.3,f:6.9},platano:{n:'Plátano',k:89,p:1.1,c:22.8,f:.3},huevo:{n:'Huevo entero',k:143,p:12.6,c:.7,f:9.5},salmon:{n:'Salmón',k:208,p:20.4,c:0,f:13.4},quinoa:{n:'Quinoa cocida',k:120,p:4.4,c:21.3,f:1.9}};
 function save(){
  let persisted=false;
+ if(!fpDataReady||!window.fpActiveUserId()){alert('Inicia sesión para guardar tus datos personales.');return false;}
  if(dbRecoveryBackupFailed){alert('El almacenamiento original no pudo respaldarse. Se bloqueó el guardado para evitar sobrescribir datos recuperables. Exporta o recupera el almacenamiento antes de continuar.');return false;}
- try{localStorage.setItem(DBKEY,JSON.stringify(db));persisted=true;}
+ try{window.fpUserStorageSet(DBKEY,JSON.stringify(db));persisted=true;}
  catch(err){console.error('No se pudieron persistir los datos de FITNESS PERFORMANCE PRO:',err);alert('No se pudieron guardar los cambios en el almacenamiento del navegador. Tus cambios siguen visibles en esta sesión, pero podrían perderse al cerrar o recargar la página. Libera espacio del navegador y vuelve a intentarlo.');}
  try{renderAll();}catch(err){console.error('Los datos fueron procesados, pero hubo un error al actualizar la interfaz:',err);}
  return persisted;
 }
+window.fpOnUserStorageReady=function(user){
+ fpDataReady=false;dbRecoveryBackupFailed=false;
+ const empty=()=>({foods:[],workouts:[],supplements:[],measures:[],hydration:[]});
+ if(!user){db=empty();try{renderAll();}catch(_){}return;}
+ try{
+  const raw=window.fpUserStorageGet(DBKEY);
+  db=raw?JSON.parse(raw):empty();
+  if(!db||typeof db!=='object'||Array.isArray(db))throw new Error('Estructura de datos personales inválida.');
+ }catch(err){console.error('No se pudieron cargar los datos de esta cuenta:',err);db=empty();dbRecoveryBackupFailed=true;alert('No se pudieron leer los datos guardados de esta cuenta. Se bloqueó el guardado para proteger la información.');return;}
+ if(!Array.isArray(db.foods))db.foods=[];if(!Array.isArray(db.workouts))db.workouts=[];if(!Array.isArray(db.supplements))db.supplements=[];if(!Array.isArray(db.measures))db.measures=[];if(!Array.isArray(db.hydration))db.hydration=[];
+ if(user.id===PRIMARY_ACCOUNT_UID){
+  let seeded=false;try{seeded=window.fpUserStorageGet(WEIGHT_HISTORY_SEED_KEY)==='1';}catch(_){}
+  if(!seeded){confirmedWeightHistory.forEach(m=>{const existing=db.measures.find(x=>String(x.date)===m.date);if(!existing)db.measures.push({...m});else if(m.date==='2026-10-25'&&Number(existing.weight)===82.3){existing.weight=82.6;existing.waist=null;}});db.measures.sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')));try{window.fpUserStorageSet(WEIGHT_HISTORY_SEED_KEY,'1');}catch(err){console.warn('No se pudo guardar la marca del historial',err);}}
+ }
+ db.measures.forEach((m,i)=>{if(!m.id)m.id='measure-'+String(m.date||'sin-fecha')+'-'+i+'-'+Date.now();});
+ try{window.fpUserStorageSet(DBKEY,JSON.stringify(db));}catch(err){dbRecoveryBackupFailed=true;console.error('No se pudo persistir la base aislada de la cuenta:',err);}
+ try{if(typeof loadCustomFoods==='function')loadCustomFoods();}catch(err){console.warn('No se pudo cargar el catálogo personal',err);}
+ fpDataReady=!dbRecoveryBackupFailed;
+ try{renderAll();}catch(err){console.error('Error al actualizar el dashboard tras cargar la cuenta:',err);}
+};
 function macros(){return db.foods.filter(x=>x.date===today).reduce((a,x)=>({k:a.k+x.k,p:a.p+x.p,c:a.c+x.c,f:a.f+x.f}),{k:0,p:0,c:0,f:0})}
 function renderMealMiniSummary(){
  const date=$('foodDate')?.value||today;
@@ -1297,7 +1286,7 @@ function selectChileFood(i){
  $('catalogK').value=k===null?'':Number(k.toFixed(2));$('catalogP').value=p===null?'':Number(p.toFixed(2));$('catalogC').value=c===null?'':Number(c.toFixed(2));$('catalogF').value=f===null?'':Number(f.toFixed(2));
  setCustomFoodUnit('g');$('catalogSearchStatus').textContent='Producto seleccionado. Valores importados por 100 g; los datos no disponibles quedan vacíos. Verifica la etiqueta antes de guardar.';$('catalogSearchResults').innerHTML='';
 }
-function loadCustomFoods(){try{const arr=JSON.parse(localStorage.getItem(CUSTOM_FOODS_KEY)||'[]');arr.forEach((f,i)=>{foods[f.key||('custom_'+i)]={n:f.n,k:+f.k,p:+f.p,c:+f.c,f:+f.f,unit:f.unit||'g',unitWeight:Number(f.unitWeight)||0};});}catch(e){console.warn('No se pudo cargar catálogo personal',e)}}
+function loadCustomFoods(){try{const arr=JSON.parse(window.fpUserStorageGet(CUSTOM_FOODS_KEY)||'[]');arr.forEach((f,i)=>{foods[f.key||('custom_'+i)]={n:f.n,k:+f.k,p:+f.p,c:+f.c,f:+f.f,unit:f.unit||'g',unitWeight:Number(f.unitWeight)||0};});}catch(e){console.warn('No se pudo cargar catálogo personal',e)}}
 function toggleFoodCatalog(show,mode='create'){
  const modal=$('customFoodModal');if(!modal)return;
  const open=show===undefined?!modal.classList.contains('open'):!!show;
@@ -1358,7 +1347,7 @@ function loadCustomFoodForEdit(key){
  if(!key){editingCustomFoodKey=null;clearCatalogForm();return;}
  let item=null;
  try{
-   const list=JSON.parse(localStorage.getItem(CUSTOM_FOODS_KEY)||'[]');
+   const list=JSON.parse(window.fpUserStorageGet(CUSTOM_FOODS_KEY)||'[]');
    if(Array.isArray(list))item=list.find((f,i)=>String(f.key||('custom_'+i))===String(key))||null;
  }catch(e){console.warn('No se pudo leer el alimento guardado',e);}
  // Los alimentos del catálogo integrado se copian al catálogo personal al guardar.
@@ -1372,7 +1361,7 @@ function loadCustomFoodForEdit(key){
  $('catalogName').value=item.n||'';$('catalogK').value=Number(item.k)||0;$('catalogP').value=Number(item.p)||0;$('catalogC').value=Number(item.c)||0;$('catalogF').value=Number(item.f)||0;$('catalogUnit').value=item.unit||'g';$('catalogUnitWeight').value=Number(item.unitWeight)||'';setCustomFoodUnit(item.unit||'g');
 }
 
-function saveCatalogFood(){if($('customFoodModal').dataset.mode==='edit'&&!editingCustomFoodKey)return alert('Primero selecciona el alimento que deseas editar.');const n=$('catalogName').value.trim(),k=+$('catalogK').value,p=+$('catalogP').value,c=+$('catalogC').value,f=+$('catalogF').value;if(!n)return alert('Ingresa el nombre del alimento');if(['catalogK','catalogP','catalogC','catalogF'].some(id=>$(id).value===''||!Number.isFinite(+$(id).value)||+$(id).value<0))return alert('Completa los valores nutricionales con números iguales o mayores a 0');const key=editingCustomFoodKey||('custom_'+Date.now()),unit=customFoodUnit==='ml'?'ml':'g';const unitWeight=Math.max(0,Number($('catalogUnitWeight').value)||0);const item={key,n,k,p,c,f,unit,unitWeight};const list=JSON.parse(localStorage.getItem(CUSTOM_FOODS_KEY)||'[]');const idx=list.findIndex(x=>x.key===key);if(idx>=0)list[idx]=item;else list.push(item);localStorage.setItem(CUSTOM_FOODS_KEY,JSON.stringify(list));foods[key]={n,k,p,c,f,unit,unitWeight};loadFoodCatalog();$('food').value=key;$('grams').value=unitWeight||100;preview();const wasEditing=!!editingCustomFoodKey;toggleFoodCatalog(false);['catalogName','catalogK','catalogP','catalogC','catalogF','catalogSearch','catalogUnitWeight'].forEach(id=>$(id).value='');$('catalogUnit').value='g';setCustomFoodUnit('g');$('catalogSearchResults').innerHTML='';alert(wasEditing?'Alimento actualizado correctamente.':'Alimento guardado en tu catálogo personal y seleccionado.');}
+function saveCatalogFood(){if($('customFoodModal').dataset.mode==='edit'&&!editingCustomFoodKey)return alert('Primero selecciona el alimento que deseas editar.');const n=$('catalogName').value.trim(),k=+$('catalogK').value,p=+$('catalogP').value,c=+$('catalogC').value,f=+$('catalogF').value;if(!n)return alert('Ingresa el nombre del alimento');if(['catalogK','catalogP','catalogC','catalogF'].some(id=>$(id).value===''||!Number.isFinite(+$(id).value)||+$(id).value<0))return alert('Completa los valores nutricionales con números iguales o mayores a 0');const key=editingCustomFoodKey||('custom_'+Date.now()),unit=customFoodUnit==='ml'?'ml':'g';const unitWeight=Math.max(0,Number($('catalogUnitWeight').value)||0);const item={key,n,k,p,c,f,unit,unitWeight};const list=JSON.parse(window.fpUserStorageGet(CUSTOM_FOODS_KEY)||'[]');const idx=list.findIndex(x=>x.key===key);if(idx>=0)list[idx]=item;else list.push(item);window.fpUserStorageSet(CUSTOM_FOODS_KEY,JSON.stringify(list));foods[key]={n,k,p,c,f,unit,unitWeight};loadFoodCatalog();$('food').value=key;$('grams').value=unitWeight||100;preview();const wasEditing=!!editingCustomFoodKey;toggleFoodCatalog(false);['catalogName','catalogK','catalogP','catalogC','catalogF','catalogSearch','catalogUnitWeight'].forEach(id=>$(id).value='');$('catalogUnit').value='g';setCustomFoodUnit('g');$('catalogSearchResults').innerHTML='';alert(wasEditing?'Alimento actualizado correctamente.':'Alimento guardado en tu catálogo personal y seleccionado.');}
 
 loadCustomFoods();
 function loadFoodCatalog(){
@@ -1450,7 +1439,7 @@ async function registerMeal(){
   // de otro módulo puede mostrar un error aunque Supabase ya haya guardado la comida.
   window.mealDraft=pending;
   try{
-    localStorage.setItem(DBKEY,JSON.stringify(db));
+    window.fpUserStorageSet(DBKEY,JSON.stringify(db));
   }catch(storageError){
     console.error('La comida se guardó en el servidor, pero no se pudo actualizar la copia local:',storageError);
     // El servidor confirmó el registro: evitar mostrar un falso error y no reinsertar.
@@ -1495,8 +1484,8 @@ function renderMeasureHistory(){
  list.querySelectorAll('[data-delete-measure]').forEach(btn=>btn.addEventListener('click',()=>deleteMeasure(btn.dataset.deleteMeasure)));
  count.textContent=rows.length+' '+(rows.length===1?'registro':'registros');
 }
-function deleteMeasure(id){if(!Array.isArray(db.measures))return;const before=db.measures.length;db.measures=db.measures.filter(x=>String(x.id)!==String(id));if(db.measures.length===before)return;try{localStorage.setItem(DBKEY,JSON.stringify(db));}catch(e){alert('No se pudo actualizar el historial en el almacenamiento del navegador.');return;}renderMeasureHistory();try{renderAll();}catch(e){console.error('Medición eliminada; hubo un error al actualizar otros módulos:',e);renderMeasureHistory();}}
-function addMeasure(){const w=Number($('weight').value),wa=Number($('waist').value),date=$('measureDate').value;if(!w&&!wa)return alert('Ingresa peso o cintura');if((w&&w<=0)||(wa&&wa<=0))return alert('Peso y cintura deben ser valores positivos');if(!date)return alert('Selecciona una fecha');if(!Array.isArray(db.measures))db.measures=[];db.measures.push({date,weight:w||null,waist:wa||null,id:Date.now()});try{localStorage.setItem(DBKEY,JSON.stringify(db));}catch(e){alert('No se pudo guardar en el almacenamiento del navegador.');return;} $('weight').value='';$('waist').value='';renderMeasureHistory();try{renderAll();}catch(e){console.error('Registro guardado; hubo un error al actualizar otros módulos:',e);renderMeasureHistory();}closeBodyMeasureModal();}
+function deleteMeasure(id){if(!Array.isArray(db.measures))return;const before=db.measures.length;db.measures=db.measures.filter(x=>String(x.id)!==String(id));if(db.measures.length===before)return;try{window.fpUserStorageSet(DBKEY,JSON.stringify(db));}catch(e){alert('No se pudo actualizar el historial en el almacenamiento del navegador.');return;}renderMeasureHistory();try{renderAll();}catch(e){console.error('Medición eliminada; hubo un error al actualizar otros módulos:',e);renderMeasureHistory();}}
+function addMeasure(){const w=Number($('weight').value),wa=Number($('waist').value),date=$('measureDate').value;if(!w&&!wa)return alert('Ingresa peso o cintura');if((w&&w<=0)||(wa&&wa<=0))return alert('Peso y cintura deben ser valores positivos');if(!date)return alert('Selecciona una fecha');if(!Array.isArray(db.measures))db.measures=[];db.measures.push({date,weight:w||null,waist:wa||null,id:Date.now()});try{window.fpUserStorageSet(DBKEY,JSON.stringify(db));}catch(e){alert('No se pudo guardar en el almacenamiento del navegador.');return;} $('weight').value='';$('waist').value='';renderMeasureHistory();try{renderAll();}catch(e){console.error('Registro guardado; hubo un error al actualizar otros módulos:',e);renderMeasureHistory();}closeBodyMeasureModal();}
 function del(arr,id){db[arr]=db[arr].filter(x=>x.id!==id);save()}
 function renderPremiumClinicalDashboard(){
  const hostBody=$('pcBodyChart'),hostWorkout=$('pcWorkoutChart');
@@ -1589,7 +1578,7 @@ function addHydrationEntry(){
  const now=new Date(),time=now.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'});
  if(!Array.isArray(db.hydration))db.hydration=[];
  db.hydration.push({id:'water-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),date:localDateISO(now),time,at:now.toISOString(),ml});
- try{localStorage.setItem(DBKEY,JSON.stringify(db));}catch(err){db.hydration.pop();console.error('No se pudo guardar hidratación',err);return false;}
+ try{window.fpUserStorageSet(DBKEY,JSON.stringify(db));}catch(err){db.hydration.pop();console.error('No se pudo guardar hidratación',err);return false;}
  amountEl.value='';
  // La persistencia ya fue confirmada. Actualiza solo los paneles de hidratación;
  // un fallo visual en otro módulo no debe mostrarse como error de guardado.
@@ -1960,7 +1949,7 @@ function importData(e){
   }
   const previous=db;
   try{
-   localStorage.setItem('fppro_v2_preimport_backup',JSON.stringify(previous));
+   window.fpUserStorageSet('fppro_v2_preimport_backup',JSON.stringify(previous));
   }catch(err){
    console.error('No se pudo crear respaldo previo a la importación:',err);
    alert('No se pudo crear una copia de seguridad de los datos actuales. Se canceló la importación.');
@@ -2333,7 +2322,7 @@ document.querySelectorAll('#nav button[data-tab]').forEach(btn=>{
 
 <script>
 const SMART_MEALS_KEY='fp_smart_meals_v1';
-function smartMealsRead(){try{return JSON.parse(localStorage.getItem(SMART_MEALS_KEY)||'[]')}catch(e){return []}}
+function smartMealsRead(){try{return JSON.parse(window.fpUserStorageGet(SMART_MEALS_KEY)||'[]')}catch(e){return []}}
 function smartUseMeal(id){
  const item=smartMealsRead().find(x=>x.id===id);if(!item)return;
  $('food').value=item.foodKey;$('grams').value=item.grams;$('meal').value=item.meal;$('smartMealType').value=item.meal;
@@ -2341,7 +2330,7 @@ function smartUseMeal(id){
 }
 function smartDeleteMeal(id){
  const current=smartMealsRead(),next=current.filter(x=>x.id!==id);
- try{localStorage.setItem(SMART_MEALS_KEY,JSON.stringify(next));}
+ try{window.fpUserStorageSet(SMART_MEALS_KEY,JSON.stringify(next));}
  catch(err){console.error('No se pudo actualizar comidas favoritas:',err);alert('No se pudo actualizar el almacenamiento de comidas favoritas. No se aplicó la eliminación.');return false;}
  smartRefreshMeals();return true;
 }
@@ -2407,8 +2396,8 @@ document.addEventListener('DOMContentLoaded',smartRefreshMeals);smartRefreshMeal
  const STORE='fitness_performance_supplements_daily_v1';
  const dateKey=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),g=t=>p.find(x=>x.type===t)?.value;return `${g('year')}-${g('month')}-${g('day')}`};
  const timeNow=()=>new Intl.DateTimeFormat('es-CL',{timeZone:'America/Santiago',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());
- const load=()=>{try{return JSON.parse(localStorage.getItem(STORE)||'{}')}catch(_){return {}}};
- const save=data=>localStorage.setItem(STORE,JSON.stringify(data));
+ const load=()=>{try{return JSON.parse(window.fpUserStorageGet(STORE)||'{}')}catch(_){return {}}};
+ const save=data=>window.fpUserStorageSet(STORE,JSON.stringify(data));
  function render(){
   const all=load(),key=dateKey(),day=all[key]||{},container=document.getElementById('suppDayHistory');
   supplements.forEach(x=>{
@@ -3102,6 +3091,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElement
    const btn=$('fpob-save');btn.disabled=true;btn.textContent='Guardando…';showError('fpob-save-error','');
    try{
      const profile={...pendingProfile,completed:true,createdAt:new Date().toISOString(),version:1};
+     const {error:profileError}=await client.from('fp_perfiles').upsert({user_id:activeUser.id,perfil:profile,onboarding_completado:true,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+     if(profileError)throw profileError;
      const {data,error}=await client.auth.updateUser({data:{fp_profile:profile,fp_onboarding_required:false}});
      if(error)throw error;
      activeUser=data?.user||activeUser;
