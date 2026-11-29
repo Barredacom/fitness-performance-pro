@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- FITNESS PERFORMANCE PRO V24.29 | AISLAMIENTO DE DATOS POR CUENTA | Base: V24.28 -->
+<!-- FITNESS PERFORMANCE PRO V24.30 | MI CUENTA + VISTA ADAPTABLE | Base: V24.29 -->
 
 <!-- FITNESS PERFORMANCE PRO V24.26 | MATRIZ DE PRUEBAS FUNCIONALES | Base: V24.25 | Sin cambios funcionales en esta etapa -->
 
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FITNESS PERFORMANCE PRO · V24.29 · Calendario 7x7 · Informe Diario FP</title>
+<title>FITNESS PERFORMANCE PRO · V24.30 · Calendario 7x7 · Informe Diario FP</title>
 <style>
 :root{--bg:#858F89;--panel:#626D68;--panel2:#505B56;--line:rgba(208,216,209,.28);--text:#FFFFFF;--muted:#D0D8D1;--green:#C7FF00;--lime:#D8FF32;--blue:#B9E9DC;--orange:#C7FF00;--pink:#B9E9DC;--purple:#B9E9DC;--palette-bg:#858F89;--palette-card:#626D68;--palette-surface:#505B56;--palette-lime:#C7FF00;--palette-lime-soft:#D8FF32;--palette-ice:#B9E9DC}
 *{box-sizing:border-box}body{margin:0;background:var(--palette-bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -196,19 +196,6 @@ body.view-mobile .day{min-width:0!important;width:auto!important;padding:5px 1px
 }
 
 
-
-#fp-settings-toggle svg{width:34px;height:34px;fill:currentColor;stroke:none}#fp-settings-toggle{position:fixed;right:18px;bottom:22px;z-index:2147483000;pointer-events:auto;width:54px;height:54px;border-radius:50%;border:1px solid #626D68;background:#505B56;color:#C7FF00;font-size:25px;box-shadow:0 6px 22px #0009;display:flex;align-items:center;justify-content:center}
-#fp-settings-backdrop{position:fixed;inset:0;background:#0008;backdrop-filter:blur(3px);z-index:2147482990;display:none}
-#fp-settings-backdrop.open{display:block}
-#fp-settings-panel{position:fixed;right:18px;bottom:88px;width:min(320px,calc(100vw - 28px));z-index:2147483001;background:#505B56;border:1px solid #626D68;border-radius:18px;padding:16px;box-shadow:0 18px 55px #000b;display:none;color:#C7FF00}
-#fp-settings-panel.open{display:block}
-.fp-settings-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;color:#C7FF00;font-weight:800;letter-spacing:1px}
-#fp-settings-close{font-size:22px;padding:3px 10px;background:#505B56;border-color:#626D68}
-.fp-view-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.fp-view-grid button{padding:11px 8px;background:#505B56;border:1px solid #626D68;color:#D0D8D1}
-.fp-view-grid button.active{background:#505B56;border-color:#626D68;color:#C7FF00}
-#fp-settings-logout{width:100%;margin-top:12px;padding:12px;background:#505B56;border:1px solid #626D68;color:#C7FF00;font-weight:800;border-radius:11px}
-body:not(.app-ready) #fp-settings-toggle,body:not(.app-ready) #fp-settings-panel,body:not(.app-ready) #fp-settings-backdrop{display:none!important}
 
 .body-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
 .body-kpis-live{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -829,7 +816,9 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
   <button type="button" data-tab="suplementos"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3a5 5 0 0 0-7 7l10 10a5 5 0 0 0 7-7z" transform="translate(3 0) rotate(0 12 12)"/><path d="m8 8 8 8" stroke="#101510" stroke-width="1.5"/></svg> Suplementos</button>
   <button type="button" data-tab="peso"><svg class="nav-icon nav-icon-body" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3h9A2.5 2.5 0 0 1 19 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18.5v-13Zm2.2 0v5.1h9.6V5.5a.3.3 0 0 0-.3-.3h-9a.3.3 0 0 0-.3.3Zm4.8 1.1a2.6 2.6 0 0 1 2.4 1.6h-4.8A2.6 2.6 0 0 1 12 6.6ZM7.2 13v5.5a.3.3 0 0 0 .3.3h9a.3.3 0 0 0 .3-.3V13H7.2Zm1.2 1.2h2v2h-2v-2Zm5.2 0h2v2h-2v-2Z"/></svg> Peso y medidas</button>
 <button type="button" data-tab="historial"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v2H4zm0 7h16v2H4zm0 7h10v2H4z"/><path d="M2 3h2v18H2z"/></svg> Historial</button>
-  <button type="button" data-tab="turnos"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h2v3h10V2h2v3h2v17H3V5h2zm0 7v11h14V9z"/><path d="M7 11h3v3H7zm5 0h3v3h-3zm-5 5h3v2H7zm5 0h3v2h-3z"/></svg> Turnos 7×7</button></nav></aside>
+  <button type="button" data-tab="turnos"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h2v3h10V2h2v3h2v17H3V5h2zm0 7v11h14V9z"/><path d="M7 11h3v3H7zm5 0h3v3h-3zm-5 5h3v2H7zm5 0h3v2h-3z"/></svg> Turnos 7×7</button>
+  <button type="button" data-tab="mi-cuenta"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4Zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5Z"/></svg> Mi cuenta</button>
+</nav></aside>
 <main><div class="top"><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><div class="live-clock"><span>CHILE CONTINENTAL · EN VIVO</span><strong id="liveClock">--:--:--</strong><span id="liveDate">Cargando fecha…</span></div><div class="pill shift-pill shift-rest" id="todayShift">● Descanso</div></div>
 
 
@@ -1123,7 +1112,57 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
   </div>
  </div>
 </section>
-<div class="footer">FITNESS PERFORMANCE PRO · V24.29 · Datos personales aislados por cuenta</div>
+
+<section id="mi-cuenta" class="section">
+ <div class="eyebrow">PERFIL · SEGURIDAD · DISPOSITIVO</div>
+ <h1>Mi cuenta</h1>
+ <p class="muted">Administra tu perfil, acceso y preferencias de pantalla.</p>
+ <div class="card" style="margin:14px 0;padding:16px">
+  <div class="eyebrow">INFORMACIÓN PERSONAL</div>
+  <div style="display:flex;align-items:center;gap:12px;margin:10px 0">
+   <div style="width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#505B56;color:#C7FF00"><svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><path fill="currentColor" d="M12 12a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4Zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5Z"/></svg></div>
+   <div style="min-width:0"><strong id="fp-account-email">Cuenta autenticada</strong><div class="muted" id="fp-account-uid" style="font-size:11px;overflow-wrap:anywhere">Identificador de cuenta</div></div>
+  </div>
+  <div class="muted" id="fp-account-status" role="status">Conectando con Supabase…</div>
+ </div>
+ <div class="card" style="margin:14px 0;padding:16px">
+  <div class="eyebrow">VISTA DE PANTALLA</div>
+  <h2 style="margin:6px 0">Dispositivo detectado</h2>
+  <div style="display:flex;align-items:center;gap:10px;margin:10px 0 14px">
+   <span id="fp-device-icon" aria-hidden="true" style="font-size:25px">▣</span>
+   <div><strong id="fp-device-name">Detectando…</strong><div class="muted" id="fp-device-detail" style="font-size:11px">Resolución de pantalla</div></div>
+  </div>
+  <div class="fp-view-grid" role="group" aria-label="Preferencia de visualización" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+   <button type="button" data-fp-view="auto">Auto</button><button type="button" data-fp-view="mobile">iPhone / móvil</button>
+   <button type="button" data-fp-view="tablet">Tablet</button><button type="button" data-fp-view="desktop">Escritorio</button>
+  </div>
+  <p class="muted" id="fp-view-explanation" style="font-size:11px;margin-top:10px">Auto adapta la interfaz al ancho disponible. Puedes elegir una vista manual cuando lo necesites.</p>
+ </div>
+ <div class="card" style="margin:14px 0;padding:16px">
+  <div class="eyebrow">SEGURIDAD Y ACCESO</div>
+  <h2 style="margin:6px 0 12px">Contraseña</h2>
+  <label for="fp-new-password">Nueva contraseña</label>
+  <input id="fp-new-password" type="password" autocomplete="new-password" minlength="6" placeholder="Mínimo 6 caracteres" style="width:100%;margin:6px 0 10px">
+  <button type="button" id="fp-change-password" class="primary" style="width:100%">Actualizar contraseña</button>
+  <div class="muted" id="fp-password-message" role="status" style="font-size:12px;margin-top:8px"></div>
+  <div style="height:1px;background:#626D68;margin:16px 0"></div>
+  <h2 style="margin:6px 0">Recuperar contraseña</h2>
+  <p class="muted" style="font-size:12px">Enviaremos un enlace de recuperación al correo asociado a tu cuenta.</p>
+  <button type="button" id="fp-send-recovery" style="width:100%">Enviar enlace de recuperación</button>
+  <div class="muted" id="fp-recovery-message" role="status" style="font-size:12px;margin-top:8px"></div>
+  <div style="height:1px;background:#626D68;margin:16px 0"></div>
+  <button type="button" id="fp-account-logout" style="width:100%;border:1px solid #C7FF00;color:#C7FF00">Cerrar sesión</button>
+ </div>
+ <div class="card" style="margin:14px 0;padding:16px;border-color:#a84b4b">
+  <div class="eyebrow" style="color:#ff7777">ZONA DE PELIGRO</div>
+  <h2 style="margin:6px 0">Eliminar mi cuenta</h2>
+  <p class="muted" style="font-size:12px">La eliminación permanente requiere reautenticación y una función segura del servidor que elimine la cuenta y sus datos asociados. Esa función todavía no está desplegada en este proyecto.</p>
+  <button type="button" id="fp-delete-account" disabled style="width:100%;opacity:.55;cursor:not-allowed">Eliminación no disponible todavía</button>
+  <div class="muted" style="font-size:11px;margin-top:8px">No se simulará una eliminación ni se borrarán datos desde el navegador.</div>
+ </div>
+</section>
+
+<div class="footer">FITNESS PERFORMANCE PRO · V24.30 · Cuenta y vista adaptable</div>
 </main></div>
 <script id="fp-user-storage-v2429">
 /* V24.29: almacenamiento local aislado por UID. No lee ni migra la clave global antigua. */
@@ -2266,58 +2305,62 @@ document.querySelectorAll('#nav button[data-tab]').forEach(btn=>{
 
 
 
-<script>
-(() => {
- const switcher=document.getElementById('viewSwitch');
- if(!switcher) return;
- const buttons=[...switcher.querySelectorAll('[data-view]')];
- function applyView(view){
-   document.body.classList.remove('view-mobile','view-tablet','view-desktop');
-   if(view!=='auto') document.body.classList.add('view-'+view);
-   buttons.forEach(b=>b.classList.toggle('active',b.dataset.view===view));
-   try{localStorage.setItem('fp_view_mode',view)}catch(e){}
- }
- buttons.forEach(b=>b.addEventListener('click',()=>applyView(b.dataset.view)));
- let saved='auto';try{saved=localStorage.getItem('fp_view_mode')||'auto'}catch(e){}
- applyView(saved);
-})();
-</script>
-
-
-
-
-<!-- Floating settings: device modes + logout only here -->
-<div id="fp-settings-backdrop"></div>
-<section id="fp-settings-panel" aria-hidden="true" role="dialog" aria-label="Configuración rápida">
- <div class="fp-settings-head"><span>CONFIGURACIÓN</span><button id="fp-settings-close" type="button" aria-label="Cerrar">×</button></div>
- <div style="font-size:11px;color:#91a397;letter-spacing:1px;margin-bottom:8px">VISTA DE PANTALLA</div>
- <div class="fp-view-grid" role="group" aria-label="Selector de vista">
-  <button type="button" data-fp-view="auto">Auto</button><button type="button" data-fp-view="mobile">iPhone</button>
-  <button type="button" data-fp-view="tablet">Tablet</button><button type="button" data-fp-view="desktop">Escritorio</button>
- </div>
- <button id="fp-settings-logout" type="button">Cerrar sesión</button>
-</section>
-<button id="fp-settings-toggle" type="button" aria-label="Abrir configuración" title="Configuración"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.4 1.5h5.2l.7 2.4a8.5 8.5 0 0 1 1.5.9l2.4-.8 2.6 4.5-1.8 1.8v1.8l1.8 1.8-2.6 4.5-2.4-.8a8.5 8.5 0 1 1-1.5.9l-.7 2.4H9.4l-.7-2.4a8.5 8.5 0 0 1-1.5-.9l-2.4.8-2.6-4.5L4 12.1v-1.8L2.2 8.5l2.6-4.5 2.4.8a8.5 8.5 0 0 1 1.5-.9z"/><circle cx="12" cy="11.2" r="3.1" fill="#14271a"/></svg></button>
-<script>
+<style id="fp-account-view-v2430">
+#mi-cuenta .fp-view-grid button{min-height:44px;border:1px solid #626D68;border-radius:11px;background:#505B56;color:#D0D8D1;padding:10px 8px;font-weight:700}
+#mi-cuenta .fp-view-grid button.active{border-color:#C7FF00;color:#C7FF00;box-shadow:0 0 0 1px #C7FF0040,0 0 12px #C7FF0030}
+#mi-cuenta input{box-sizing:border-box;background:#202723;color:#fff;border:1px solid #626D68;border-radius:10px;padding:12px}
+#mi-cuenta button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:600px){#mi-cuenta .fp-view-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+</style>
+<script id="fp-device-view-v2430">
 (()=>{
- const panel=document.getElementById('fp-settings-panel'),back=document.getElementById('fp-settings-backdrop'),toggle=document.getElementById('fp-settings-toggle'),close=document.getElementById('fp-settings-close');
- if(!panel||!back||!toggle||!close)return;
- const viewBtns=[...document.querySelectorAll('[data-fp-view]')];
- function open(){panel.style.display='block';back.style.display='block';panel.classList.add('open');back.classList.add('open');panel.setAttribute('aria-hidden','false')}
- function shut(){panel.classList.remove('open');back.classList.remove('open');panel.style.display='none';back.style.display='none';panel.setAttribute('aria-hidden','true')}
- window.fpToggleQuickSettings=()=>panel.classList.contains('open')?shut():open();
- toggle.addEventListener('click',e=>{e.preventDefault();window.fpToggleQuickSettings()});close.addEventListener('click',shut);back.addEventListener('click',shut);
- function setView(v){document.body.classList.remove('view-mobile','view-tablet','view-desktop');if(v!=='auto')document.body.classList.add('view-'+v);viewBtns.forEach(b=>b.classList.toggle('active',b.dataset.fpView===v));try{localStorage.setItem('fp_view_mode',v)}catch(e){}}
- viewBtns.forEach(b=>b.addEventListener('click',()=>setView(b.dataset.fpView)));
- let v='auto';try{v=localStorage.getItem('fp_view_mode')||'auto'}catch(e){}setView(v);
- const logoutBtn=document.getElementById('fp-settings-logout');
- if(logoutBtn)logoutBtn.addEventListener('click',async()=>{
-   const btn=logoutBtn;btn.disabled=true;btn.textContent='Cerrando sesión…';
-   try{const c=window.fpSupabaseClient;if(!c)throw new Error('Supabase no está conectado');const {error}=await c.auth.signOut();if(error)throw error;shut();document.body.classList.remove('app-ready','welcome-dismissed','auth-open');location.reload();}
-   catch(e){btn.disabled=false;btn.textContent='Cerrar sesión';alert('No se pudo cerrar sesión: '+(e.message||e));}
- });document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+ const valid=['auto','mobile','tablet','desktop'];
+ let preference='auto';
+ try{const saved=localStorage.getItem('fp_view_mode');if(valid.includes(saved))preference=saved;}catch(_){}
+ const buttons=[...document.querySelectorAll('[data-fp-view]')];
+ const width=()=>Math.max(document.documentElement.clientWidth||0,window.innerWidth||0);
+ function detect(){
+  const w=width();
+  const ua=navigator.userAgent||'';
+  const isPhone=/iPhone|iPod|Android.*Mobile|Windows Phone/i.test(ua);
+  const isTablet=/iPad|Tablet|Android(?!.*Mobile)/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(isPhone||w<700)return 'mobile';
+  if(isTablet||(w>=700&&w<1100))return 'tablet';
+  return 'desktop';
+ }
+ function render(){
+  const detected=detect();const applied=preference==='auto'?detected:preference;
+  document.body.classList.remove('view-mobile','view-tablet','view-desktop');
+  document.body.classList.add('view-'+applied);
+  buttons.forEach(b=>{const active=b.dataset.fpView===preference;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+  const names={mobile:'Móvil / iPhone',tablet:'Tablet',desktop:'Escritorio'};
+  const icons={mobile:'▯',tablet:'▣',desktop:'▤'};
+  const name=document.getElementById('fp-device-name'),detail=document.getElementById('fp-device-detail'),ico=document.getElementById('fp-device-icon'),ex=document.getElementById('fp-view-explanation');
+  if(name)name.textContent=names[detected];if(ico)ico.textContent=icons[detected];
+  if(detail)detail.textContent=`${width()} px de ancho · ${preference==='auto'?'detección automática':'vista manual: '+names[applied]}`;
+  if(ex)ex.textContent=preference==='auto'?'Modo automático activo: la vista se adapta al dispositivo y al tamaño de la ventana.':'Vista manual activa. Selecciona Auto para volver a la detección automática.';
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.fpView;if(!valid.includes(v))return;preference=v;try{localStorage.setItem('fp_view_mode',v)}catch(_){}render();}));
+ window.addEventListener('resize',render,{passive:true});window.addEventListener('orientationchange',render,{passive:true});
+ render();
 })();
 </script>
+<script id="fp-account-controls-v2430">
+(()=>{
+ const $id=id=>document.getElementById(id);
+ const client=()=>window.fpSupabaseClient||null;
+ async function currentUser(){const c=client();if(!c)return null;const {data,error}=await c.auth.getUser();if(error)throw error;return data?.user||null;}
+ async function refreshAccount(){const email=$id('fp-account-email'),uid=$id('fp-account-uid'),status=$id('fp-account-status');try{const u=await currentUser();if(!u){if(email)email.textContent='No hay sesión activa';if(uid)uid.textContent='Inicia sesión para administrar tu cuenta';if(status)status.textContent='Supabase no tiene un usuario autenticado.';return;}if(email)email.textContent=u.email||'Cuenta autenticada';if(uid)uid.textContent='UID: '+u.id;if(status)status.textContent='Cuenta conectada y autenticada.';}catch(e){if(status)status.textContent='No se pudo consultar la cuenta: '+(e.message||e);}}
+ document.querySelector('#nav button[data-tab="mi-cuenta"]')?.addEventListener('click',refreshAccount);
+ window.addEventListener('fp:auth-session',refreshAccount);
+ $id('fp-change-password')?.addEventListener('click',async()=>{const btn=$id('fp-change-password'),msg=$id('fp-password-message'),pw=$id('fp-new-password');btn.disabled=true;msg.textContent='Actualizando…';try{const c=client();if(!c)throw new Error('Supabase no está conectado.');if(!pw.value||pw.value.length<6)throw new Error('La contraseña debe tener al menos 6 caracteres.');const {error}=await c.auth.updateUser({password:pw.value});if(error)throw error;pw.value='';msg.textContent='Contraseña actualizada correctamente.';}catch(e){msg.textContent='No se pudo actualizar: '+(e.message||e);}finally{btn.disabled=false;}});
+ $id('fp-send-recovery')?.addEventListener('click',async()=>{const btn=$id('fp-send-recovery'),msg=$id('fp-recovery-message');btn.disabled=true;msg.textContent='Enviando solicitud…';try{const c=client();if(!c)throw new Error('Supabase no está conectado.');const u=await currentUser();if(!u?.email)throw new Error('No se encontró un correo asociado a la sesión.');const redirectTo=location.origin+location.pathname;const {error}=await c.auth.resetPasswordForEmail(u.email,{redirectTo});if(error)throw error;msg.textContent='Solicitud enviada. Revisa tu correo y sigue el enlace de Supabase.';}catch(e){msg.textContent='No se pudo enviar el enlace: '+(e.message||e);}finally{btn.disabled=false;}});
+ $id('fp-account-logout')?.addEventListener('click',async()=>{const btn=$id('fp-account-logout');btn.disabled=true;btn.textContent='Cerrando sesión…';try{const c=client();if(!c)throw new Error('Supabase no está conectado.');const {error}=await c.auth.signOut();if(error)throw error;document.body.classList.remove('app-ready','welcome-dismissed','auth-open');location.reload();}catch(e){btn.disabled=false;btn.textContent='Cerrar sesión';alert('No se pudo cerrar sesión: '+(e.message||e));}});
+ refreshAccount();
+})();
+</script>
+
+
 
 
 <script>
