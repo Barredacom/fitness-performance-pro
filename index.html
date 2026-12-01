@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- FITNESS PERFORMANCE PRO V24.33 | PORCIONES INTELIGENTES | Base: V24.32 -->
+<!-- FITNESS PERFORMANCE PRO V24.34 | RECETARIO DESPLEGABLE | Base: V24.33 -->
 
 <!-- FITNESS PERFORMANCE PRO V24.26 | MATRIZ DE PRUEBAS FUNCIONALES | Base: V24.25 | Sin cambios funcionales en esta etapa -->
 
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FITNESS PERFORMANCE PRO · V24.33 · Porciones inteligentes</title>
+<title>FITNESS PERFORMANCE PRO · V24.34 · Recetas desplegables</title>
 <style>
 :root{--bg:#858F89;--panel:#626D68;--panel2:#505B56;--line:rgba(208,216,209,.28);--text:#FFFFFF;--muted:#D0D8D1;--green:#C7FF00;--lime:#D8FF32;--blue:#B9E9DC;--orange:#C7FF00;--pink:#B9E9DC;--purple:#B9E9DC;--palette-bg:#858F89;--palette-card:#626D68;--palette-surface:#505B56;--palette-lime:#C7FF00;--palette-lime-soft:#D8FF32;--palette-ice:#B9E9DC}
 *{box-sizing:border-box}body{margin:0;background:var(--palette-bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -816,6 +816,26 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
 @media(max-width:600px){#recetario-pro .rp-cook{padding:14px}#recetario-pro .rp-cook-result{align-items:flex-start}#recetario-pro .rp-cook-result button{width:100%}}
 
 </style>
+
+<style id="rp-v2434-collapsible-recipe-list">
+#recetario-pro .rp-recipes-disclosure{margin:22px 0 8px;border:1px solid rgba(208,216,209,.28);border-radius:16px;background:#505B56;overflow:hidden}
+#recetario-pro .rp-recipes-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;cursor:pointer;list-style:none;min-height:72px}
+#recetario-pro .rp-recipes-summary::-webkit-details-marker,#recetario-pro .rp-category-disclosure>summary::-webkit-details-marker{display:none}
+#recetario-pro .rp-recipes-summary-title{display:grid;gap:3px;min-width:0}
+#recetario-pro .rp-recipes-summary-title strong{font-size:19px;color:#fff}
+#recetario-pro .rp-recipes-summary-title small{font-size:12px;color:#D0D8D1}
+#recetario-pro .rp-recipes-summary-meta{display:flex;align-items:center;gap:12px;flex-shrink:0;color:#C7FF00;font-size:13px}
+#recetario-pro .rp-chevron{display:inline-block;font-size:22px;line-height:1;transition:transform .2s ease;color:#C7FF00}
+#recetario-pro .rp-recipes-disclosure[open]>.rp-recipes-summary .rp-chevron,#recetario-pro .rp-category-disclosure[open]>summary .rp-chevron{transform:rotate(180deg)}
+#recetario-pro .rp-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;padding:0 12px 12px}
+#recetario-pro .rp-category-disclosure{border:1px solid rgba(208,216,209,.2);border-radius:12px;background:#626D68;overflow:hidden}
+#recetario-pro .rp-category-disclosure>summary{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;list-style:none;min-height:52px}
+#recetario-pro .rp-category-name{font-weight:800;color:#C7FF00;flex:1}
+#recetario-pro .rp-category-count{font-size:12px;color:#D0D8D1}
+#recetario-pro .rp-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 10px 10px}
+#recetario-pro .rp-category-grid .rp-recipe{min-width:0}
+@media(max-width:700px){#recetario-pro .rp-category-grid{grid-template-columns:minmax(0,1fr)}#recetario-pro .rp-recipes-summary{padding:14px}#recetario-pro .rp-recipes-summary-title strong{font-size:17px}}
+</style>
 </head><body>
 
 
@@ -1245,7 +1265,13 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
      <div class="rp-cook-hint">Tus resultados aparecerán aquí después de tocar “Buscar recetas con estos ingredientes”.</div>
    </div>
  </div>
-  <div class="rp-results-head"><h3>Recetas disponibles</h3><span id="rp-count" aria-live="polite"></span></div><div class="rp-grid" id="rp-grid"></div>
+  <details class="rp-recipes-disclosure" id="rp-recipes-disclosure">
+   <summary class="rp-recipes-summary">
+    <span class="rp-recipes-summary-title"><strong>Recetas disponibles</strong><small>Explora las preparaciones por categoría</small></span>
+    <span class="rp-recipes-summary-meta"><b id="rp-count" aria-live="polite">30 recetas</b><span class="rp-chevron" aria-hidden="true">⌄</span></span>
+   </summary>
+   <div class="rp-grid" id="rp-grid"></div>
+  </details>
   <div class="rp-own"><h3>Mis recetas</h3><div id="rp-own-list" class="rp-own-list"></div></div>
  </div>
  <dialog id="rp-create-dialog" class="rp-dialog"><form id="rp-create-form"><div class="rp-dialog-head"><h3>Crear mi receta</h3><button type="button" id="rp-close-create" class="rp-x" aria-label="Cerrar">×</button></div><label>Nombre de la receta<input name="name" required maxlength="70" placeholder="Ej.: Panqueques de avena"></label><label>Categoría<select name="category"><option>Desayunos</option><option>Almuerzos</option><option>Cenas</option><option>Snacks</option><option>Postres</option><option>Batidos</option></select></label><label>Ingredientes y cantidades<textarea name="ingredients" required rows="4" placeholder="Avena 50 g, huevo 1 unidad, plátano 80 g"></textarea></label><div class="rp-form-grid"><label>Calorías por porción<input name="kcal" type="number" min="0" step="1" required></label><label>Proteína (g)<input name="protein" type="number" min="0" step="0.1" required></label><label>Carbohidratos (g)<input name="carbs" type="number" min="0" step="0.1" required></label><label>Grasas (g)<input name="fat" type="number" min="0" step="0.1" required></label></div><div class="rp-form-grid"><label>Tiempo (min)<input name="time" type="number" min="0" step="1" value="15"></label><label>Porciones<input name="portions" type="number" min="1" step="1" value="1"></label></div><label>Preparación<textarea name="steps" rows="3" placeholder="Describe los pasos…"></textarea></label><p class="rp-note">Ingresa los valores nutricionales calculados desde las etiquetas o una fuente confiable. La aplicación no inventa macros.</p><button class="rp-primary" type="submit">Guardar receta</button></form></dialog>
@@ -3373,7 +3399,29 @@ input,select,textarea,button{max-width:100%;min-width:0}
  function card(r){return `<article class="rp-recipe"><div class="rp-tag">${esc(r.category)}</div><h4>${esc(r.name)}</h4><p>${esc((r.ingredients||[]).join(' · '))}</p><div class="rp-macros"><span><b>${Number(r.kcal)||0}</b>kcal</span><span><b>${Number(r.protein)||0} g</b>Prot.</span><span><b>${Number(r.carbs)||0} g</b>Carb.</span><span><b>${Number(r.fat)||0} g</b>Gras.</span></div><p>◷ ${Number(r.time)||0} min · ${Number(r.portions)||1} porción(es)</p><div class="rp-card-actions"><button type="button" data-rp-detail="${esc(r.id)}">Ver receta</button><button type="button" data-rp-fav="${esc(r.id)}" aria-label="${isFav(r.id)?'Quitar':'Agregar'} favorito">${isFav(r.id)?'★':'☆'}</button></div></article>`;}
  const aliases={carne:['carne','vacuno','posta','asiento','lomo','carne molida','hamburguesa'],vacuno:['carne','vacuno','posta','asiento','lomo','carne molida'],res:['carne','vacuno','posta'],pollo:['pollo','pechuga de pollo','pollo molido'],pechuga:['pollo','pechuga de pollo'],pescado:['pescado','merluza','reineta','atún','salmon'],atun:['atún','atun'],atun:['atún','atun'],huevo:['huevo','claras'],papas:['papa'],camote:['camote'],pavo:['pavo']};
  const termMatches=(term,r)=>{const t=norm(term);const variants=aliases[t]||[t];const hay=[norm(r.name),...(r.ingredients||[]).map(norm)];return variants.some(v=>hay.some(h=>h.includes(norm(v))||norm(v).includes(h)));};
- function render(){const grid=$('rp-grid');if(!grid)return;const q=norm($('rp-search')?.value);let rows=all().filter(r=>(!favoritesOnly||isFav(r.id))&&(!q||termMatches(q,r)));const sort=$('rp-sort')?.value||'recommended';if(sort==='protein')rows.sort((a,b)=>b.protein-a.protein);if(sort==='calories')rows.sort((a,b)=>a.kcal-b.kcal);if(sort==='time')rows.sort((a,b)=>a.time-b.time);grid.innerHTML=rows.length?rows.map(card).join(''):'<div class="rp-empty">No hay recetas que coincidan. Prueba otra palabra o selecciona “Todas”.</div>';$('rp-count').textContent=`${rows.length} receta(s)`;const fav=$('rp-favorites');if(fav){fav.setAttribute('aria-pressed',String(favoritesOnly));fav.textContent=favoritesOnly?'★ Ver todas':'☆ Favoritas';}renderOwn();}
+ function render(){
+  const grid=$('rp-grid');if(!grid)return;
+  const q=norm($('rp-search')?.value);
+  let rows=all().filter(r=>(!favoritesOnly||isFav(r.id))&&(!q||termMatches(q,r)));
+  const sort=$('rp-sort')?.value||'recommended';
+  if(sort==='protein')rows.sort((a,b)=>b.protein-a.protein);
+  if(sort==='calories')rows.sort((a,b)=>a.kcal-b.kcal);
+  if(sort==='time')rows.sort((a,b)=>a.time-b.time);
+  const disclosure=$('rp-recipes-disclosure');
+  if(disclosure&&(q||favoritesOnly))disclosure.open=true;
+  const categoryOrder=['Desayunos','Almuerzos','Cenas','Snacks','Postres','Batidos'];
+  const groups=categoryOrder.map(category=>({category,items:rows.filter(r=>norm(r.category)===norm(category))})).filter(g=>g.items.length);
+  const otherCategories=[...new Set(rows.map(r=>r.category||'Otras').filter(c=>!categoryOrder.some(x=>norm(x)===norm(c))))];
+  otherCategories.forEach(category=>groups.push({category,items:rows.filter(r=>norm(r.category||'Otras')===norm(category))}));
+  grid.innerHTML=groups.length?groups.map((g,index)=>`<details class="rp-category-disclosure" ${q?'open':''}>
+    <summary><span class="rp-category-name">${esc(g.category)}</span><span class="rp-category-count">${g.items.length} receta(s)</span><span class="rp-chevron" aria-hidden="true">⌄</span></summary>
+    <div class="rp-category-grid">${g.items.map(card).join('')}</div>
+   </details>`).join(''):'<div class="rp-empty">No hay recetas que coincidan. Prueba otra palabra o desactiva “Favoritas”.</div>';
+  $('rp-count').textContent=`${rows.length} receta(s)`;
+  const fav=$('rp-favorites');
+  if(fav){fav.setAttribute('aria-pressed',String(favoritesOnly));fav.textContent=favoritesOnly?'★ Ver todas':'☆ Favoritas';}
+  renderOwn();
+ }
  function renderOwn(){const el=$('rp-own-list');if(!el)return;el.innerHTML=custom.length?custom.map(r=>`<div class="rp-own-row"><strong>${esc(r.name)}</strong><span>${esc(r.category)} · ${r.kcal} kcal · ${r.protein} g proteína</span><button type="button" data-rp-detail="${esc(r.id)}">Ver receta</button></div>`).join(''):'<div class="rp-empty">Todavía no has creado recetas. Pulsa “Crear mi receta” para agregar la primera.</div>';}
  const mealTargets={
   'Desayunos':{kcal:400,protein:30,label:'Desayuno'},
