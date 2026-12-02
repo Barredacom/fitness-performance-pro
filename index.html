@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- FITNESS PERFORMANCE PRO V24.35 | BUSCADOR AMPLIADO DE INGREDIENTES | Base: V24.34 -->
+<!-- FITNESS PERFORMANCE PRO V24.36 | TURNOS CONFIGURABLES · PERFIL POR CUENTA · ELIMINACIÓN SEGURA | Base: V24.35 -->
 
 <!-- FITNESS PERFORMANCE PRO V24.26 | MATRIZ DE PRUEBAS FUNCIONALES | Base: V24.25 | Sin cambios funcionales en esta etapa -->
 
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FITNESS PERFORMANCE PRO · V24.35 · Buscador ampliado de ingredientes</title>
+<title>FITNESS PERFORMANCE PRO · V24.36 · Buscador ampliado de ingredientes</title>
 <style>
 :root{--bg:#858F89;--panel:#626D68;--panel2:#505B56;--line:rgba(208,216,209,.28);--text:#FFFFFF;--muted:#D0D8D1;--green:#C7FF00;--lime:#D8FF32;--blue:#B9E9DC;--orange:#C7FF00;--pink:#B9E9DC;--purple:#B9E9DC;--palette-bg:#858F89;--palette-card:#626D68;--palette-surface:#505B56;--palette-lime:#C7FF00;--palette-lime-soft:#D8FF32;--palette-ice:#B9E9DC}
 *{box-sizing:border-box}body{margin:0;background:var(--palette-bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -903,7 +903,7 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
   <button type="button" data-tab="suplementos"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3a5 5 0 0 0-7 7l10 10a5 5 0 0 0 7-7z" transform="translate(3 0) rotate(0 12 12)"/><path d="m8 8 8 8" stroke="#101510" stroke-width="1.5"/></svg> Suplementos</button>
   <button type="button" data-tab="peso"><svg class="nav-icon nav-icon-body" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3h9A2.5 2.5 0 0 1 19 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18.5v-13Zm2.2 0v5.1h9.6V5.5a.3.3 0 0 0-.3-.3h-9a.3.3 0 0 0-.3.3Zm4.8 1.1a2.6 2.6 0 0 1 2.4 1.6h-4.8A2.6 2.6 0 0 1 12 6.6ZM7.2 13v5.5a.3.3 0 0 0 .3.3h9a.3.3 0 0 0 .3-.3V13H7.2Zm1.2 1.2h2v2h-2v-2Zm5.2 0h2v2h-2v-2Z"/></svg> Peso y medidas</button>
 <button type="button" data-tab="historial"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v2H4zm0 7h16v2H4zm0 7h10v2H4z"/><path d="M2 3h2v18H2z"/></svg> Historial</button>
-  <button type="button" data-tab="turnos"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h2v3h10V2h2v3h2v17H3V5h2zm0 7v11h14V9z"/><path d="M7 11h3v3H7zm5 0h3v3h-3zm-5 5h3v2H7zm5 0h3v2h-3z"/></svg> Turnos 7×7</button>
+  <button type="button" data-tab="turnos"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h2v3h10V2h2v3h2v17H3V5h2zm0 7v11h14V9z"/><path d="M7 11h3v3H7zm5 0h3v3h-3zm-5 5h3v2H7zm5 0h3v2h-3z"/></svg> Turnos</button>
   <button type="button" data-tab="mi-cuenta"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4Zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5Z"/></svg> Mi cuenta</button>
   <button type="button" data-tab="recetario-pro"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14.2 8l5.8.4-4.5 3.7 1.5 5.6-5-3-5 3 1.5-5.6L4 8.4 9.8 8z"/></svg> Recetario PRO</button>
 </nav></aside>
@@ -914,7 +914,7 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
 <section id="inicio" class="section active">
 <div><div class="eyebrow">DARK ATHLETIC CLINICAL</div><h1>Tu rendimiento, bajo control.</h1>
 <style>#inicio > div:first-child > h1{color:#B9E9DC!important;}</style><div class="muted">Seguimiento de nutrición · entrenamiento · composición corporal</div></div>
-<div class="hero"><div class="heroimg"><div class="eyebrow">FITNESS PERFORMANCE PRO</div><h2>Disciplina, datos<br><span class="green">y constancia.</span></h2><p>Registra tus hábitos y observa cómo avanzas hacia tus objetivos.</p></div><div class="heroStat"><div class="card metric"><small>Peso actual</small><strong id="kWeight">82,3 kg</strong><span class="green">−7,5 kg desde inicio</span></div><div class="card metric"><small>Cintura</small><strong id="kWaist">95 cm</strong><span class="green">Seguimiento</span></div><div class="card metric"><small>Meta final</small><strong>75 kg</strong><span class="green">Meta intermedia 80</span></div><div class="card metric"><small>Calorías hoy</small><strong id="kCal">0</strong><span class="orange">Objetivo 1.800–2.000</span></div></div></div>
+<div class="hero"><div class="heroimg"><div class="eyebrow">FITNESS PERFORMANCE PRO</div><h2>Disciplina, datos<br><span class="green">y constancia.</span></h2><p>Registra tus hábitos y observa cómo avanzas hacia tus objetivos.</p></div><div class="heroStat"><div class="card metric"><small>Peso actual</small><strong id="kWeight">Sin registro</strong><span class="green" id="kWeightMeta">Ingresa tu peso en tu perfil</span></div><div class="card metric"><small>Cintura</small><strong id="kWaist">95 cm</strong><span class="green">Seguimiento</span></div><div class="card metric"><small>Meta final</small><strong id="kTargetWeight">Sin definir</strong><span class="green" id="kTargetMeta">Configura tu objetivo en tu perfil</span></div><div class="card metric"><small>Calorías hoy</small><strong id="kCal">0</strong><span class="orange">Objetivo 1.800–2.000</span></div></div></div>
 
 <style id="premium-clinical-home-v2314">#inicio{--pc-sage:#626D68;--pc-card:#626D68;--pc-deep:#626D68;--pc-lime:#C7FF00;--pc-lime-soft:#C7FF00;--pc-ice:#B9E9DC;--pc-white:#FFFFFF;--pc-muted:#D0D8D1;--pc-orange:#C7FF00;--pc-pink:#C7FF00;--pc-purple:#B9E9DC;color:var(--pc-white);}#inicio .heroimg{border-color:#626D68;box-shadow:none;background-image:linear-gradient(90deg,rgba(5,8,6,.88),rgba(5,8,6,.35)),url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80');}#inicio .heroStat .card,#inicio .pc-card{background:#626D68;border:1px solid #626D68;box-shadow:none;border-radius:17px;color:#FFFFFF;}#inicio .heroStat .metric small,#inicio .pc-muted{color:#D0D8D1;}#inicio .heroStat .green,#inicio .pc-lime{color:#C7FF00;}#inicio .heroStat .orange,#inicio .pc-orange{color:#C7FF00;}#inicio .pc-dashboard{display:grid;gap:13px;margin-top:14px;}#inicio .pc-section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;}#inicio .pc-kicker{font-size:10px;letter-spacing:2px;font-weight:800;color:#B9E9DC;}#inicio .pc-title{font-size:21px;font-weight:800;margin:3px 0 2px;}#inicio .pc-sub{font-size:12px;color:#D0D8D1;}#inicio .pc-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}#inicio .pc-card{padding:14px;min-width:0;}#inicio .pc-card-title{font-size:15px;font-weight:800;margin-bottom:4px;}#inicio .pc-card-sub{font-size:11px;color:#D0D8D1;margin-bottom:12px;}#inicio .pc-live-chart{min-height:112px;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;}#inicio .pc-live-chart svg{width:100%;height:auto;display:block;max-height:190px;}#inicio .pc-macro-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px;}#inicio .pc-macro{background:rgba(80,91,86,.32);border:1px solid rgba(185,233,220,.24);border-radius:10px;padding:7px 5px;text-align:center;min-width:0;}#inicio .pc-macro b{display:block;font-size:14px;color:#FFFFFF;}#inicio .pc-macro small{display:block;font-size:9px;color:#D0D8D1;}#inicio .pc-macro em{display:block;font-size:10px;font-style:normal;color:#B9E9DC;}#inicio .pc-goal-value{font-size:10px;color:#D0D8D1;text-align:right;}#inicio .pc-goal-track i{transition:width .25s ease;}#inicio .pc-chart-empty{height:112px;border:1px dashed #D0D8D1;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:#D0D8D1;font-size:11px;background:rgba(80,91,86,.28);}#inicio .pc-ring-wrap{display:flex;align-items:center;justify-content:center;gap:15px;min-height:112px;}#inicio .pc-ring{width:94px;height:94px;border-radius:50%;background:conic-gradient(#C7FF00 0 25%,#626D68 25% 100%);display:grid;place-items:center;position:relative;flex:none;}#inicio .pc-ring:before{content:'';position:absolute;inset:9px;background:#626D68;border-radius:50%;}#inicio .pc-ring span{position:relative;font-size:20px;font-weight:800;}#inicio .pc-ring-note{font-size:11px;color:#D0D8D1;line-height:1.5;}#inicio .pc-legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}#inicio .pc-chip{font-size:10px;padding:5px 8px;border-radius:99px;background:#626D68;border:1px solid #626D68;color:#FFFFFF;}#inicio .pc-habit{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid rgba(208,216,209,.22);}#inicio .pc-habit:first-of-type{border-top:0;}#inicio .pc-habit-icon{width:34px;height:34px;border-radius:10px;background:#626D68;display:grid;place-items:center;color:#B9E9DC;font-size:18px;flex:none;}#inicio .pc-habit strong{display:block;font-size:13px;}#inicio .pc-habit small{font-size:10px;color:#D0D8D1;}#inicio .pc-goals{display:grid;gap:11px;}#inicio .pc-goal{display:grid;grid-template-columns:82px auto minmax(55px,1fr) 34px;gap:8px;align-items:center;font-size:12px;}#inicio .pc-goal-track{height:9px;border-radius:99px;background:#626D68;overflow:hidden;}#inicio .pc-goal-track i{height:100%;display:block;background:#C7FF00;width:0;border-radius:99px;}#inicio .pc-note{font-size:10px;color:#D0D8D1;margin-top:9px;}@media (max-width:700px){#inicio .pc-grid2{grid-template-columns:1fr;gap:9px;}#inicio .pc-card{padding:12px;}#inicio .pc-title{font-size:19px;}#inicio .pc-chart-empty{height:96px;}}</style>
 
@@ -1137,7 +1137,7 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
 <style id="measure-history-modal-v2134">.measure-history-launch{width:100%;min-height:66px;margin-top:12px;padding:12px 18px;border:0;border-radius:20px;background:linear-gradient(105deg,#C7FF00 0%,#C7FF00 78%,#C7FF00 100%);color:#505B56;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;box-shadow:0 0 24px rgba(164,255,40,.12);text-align:left;font:inherit;transition:filter .15s,transform .15s;}.measure-history-launch:active{transform:scale(.99);filter:brightness(.94);}.measure-history-title{font-size:clamp(15px,3.2vw,21px);font-weight:900;letter-spacing:.035em;line-height:1.15;}.measure-history-count{font-size:clamp(13px,2.7vw,17px);font-weight:800;white-space:nowrap;background:rgba(8,13,8,.12);padding:7px 11px;border-radius:999px;}.measure-history-dialog{width:min(100%,620px);}.measure-history-dialog #measureList{margin-top:16px;max-height:min(58dvh,520px);overflow-y:auto;padding-right:3px;}.body-swipe-knob{display:grid!important;place-items:center!important;padding:0!important;line-height:0!important;}.body-swipe-arrow-icon{display:block;width:25px;height:25px;fill:#505B56;flex:none;pointer-events:none;}@media (max-width:480px){.measure-history-launch{min-height:60px;padding:10px 14px;border-radius:17px;}.measure-history-title{font-size:15px;}.measure-history-count{padding:6px 9px;}}</style>
 <style id="turnos-7x7-solid-neon-v2153">.shift-live-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:0 0 16px;}.shift-live-card{border-color:#C7FF00;box-shadow:0 0 25px rgba(166,255,0,.09);}.shift-live-kicker{font-size:10px;font-weight:900;letter-spacing:2px;color:#C7FF00;}.shift-live-main{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:12px 0 4px;}.shift-live-main strong{font-size:clamp(25px,5vw,38px);line-height:1;color:#C7FF00;}.shift-live-main span{font-size:13px;color:#D0D8D1;font-weight:800;}.shift-live-meta{font-size:12px;color:#626D68;line-height:1.5;margin-top:6px;}.shift-countdown-label{font-size:10px;letter-spacing:1.6px;color:#626D68;font-weight:900;margin-top:20px;}.shift-countdown{font-size:clamp(27px,5vw,38px);font-weight:950;letter-spacing:1px;color:#C7FF00;font-variant-numeric:tabular-nums;margin-top:4px;text-shadow:0 0 18px #C7FF0038;}.shift-calendar-card{border-color:#505B56;}.shift-calendar-card .calendar-cell.is-selected{border-color:#C7FF00;box-shadow:0 0 0 1px #C7FF00,0 0 16px #C7FF0030;}.shift-calendar-card .calendar-cell.is-today{outline:2px solid #B9E9DC;outline-offset:-3px;}.shift-calendar-card .shift-selected strong{color:#C7FF00;}.shift-calendar-card .shift-next{color:#C7FF00;border-color:#626D68;}@media (max-width:650px){.shift-live-card{padding:15px;}.shift-live-main{align-items:flex-start;flex-direction:column;gap:7px;}.shift-countdown{font-size:31px;}}</style>
 <section id="turnos" class="section">
- <div class="sectionHead"><h2>Calendario rotativo 7×7</h2><span class="pill">Descanso → Noche → Descanso → Día</span></div>
+ <div class="sectionHead"><h2>Calendario de turnos</h2><span class="pill" id="shiftCalendarType">Sistema de turnos configurado en tu perfil</span></div>
  <div class="shift-live-grid">
   <article class="shift-live-card">
    <div class="shift-live-kicker">ESTADO LABORAL ACTUAL</div>
@@ -1155,7 +1155,7 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
   <div id="calendar" aria-label="Calendario mensual de turnos"></div>
   <div class="shift-selected" id="calendarSelected" aria-live="polite"></div>
   <div class="shift-next" id="calendarNextShift"></div>
-  <p class="muted shift-note">Jornada día: 07:00–19:00 · Jornada noche: 19:00–07:00. La secuencia 7×7 se calcula automáticamente con la referencia definida. El lunes se mantiene como descanso físico fijo y no modifica la rotación laboral.</p>
+  <p class="muted shift-note">El calendario se calcula con el sistema, fecha de inicio y horario definidos en tu perfil. Puedes actualizar estos datos desde la configuración de tu cuenta.</p>
  </div>
 </section>
 
@@ -1244,9 +1244,13 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
  <div class="card" style="margin:14px 0;padding:16px;border-color:#a84b4b">
   <div class="eyebrow" style="color:#ff7777">ZONA DE PELIGRO</div>
   <h2 style="margin:6px 0">Eliminar mi cuenta</h2>
-  <p class="muted" style="font-size:12px">La eliminación permanente requiere reautenticación y una función segura del servidor que elimine la cuenta y sus datos asociados. Esa función todavía no está desplegada en este proyecto.</p>
-  <button type="button" id="fp-delete-account" disabled style="width:100%;opacity:.55;cursor:not-allowed">Eliminación no disponible todavía</button>
-  <div class="muted" style="font-size:11px;margin-top:8px">No se simulará una eliminación ni se borrarán datos desde el navegador.</div>
+  <p class="muted" style="font-size:12px">La eliminación requiere confirmar tu contraseña y que esté desplegada la función segura <code>delete-user-account</code> en Supabase. La solicitud no borrará datos desde el navegador.</p>
+  <label style="display:block;margin:10px 0 6px">Confirma tu contraseña
+   <input id="fp-delete-password" type="password" autocomplete="current-password" placeholder="Contraseña actual" style="width:100%;margin-top:6px">
+  </label>
+  <label style="display:flex;gap:8px;align-items:center;font-size:12px;margin:10px 0"><input id="fp-delete-confirm" type="checkbox"> Entiendo que esta acción es permanente y elimina mi cuenta.</label>
+  <button type="button" id="fp-delete-account" style="width:100%;border:1px solid #ff7777;color:#ff9999">Eliminar permanentemente mi cuenta</button>
+  <div class="muted" id="fp-delete-message" role="status" style="font-size:11px;margin-top:8px">Disponible después de desplegar la función segura en Supabase.</div>
  </div>
 </section>
 
@@ -1277,7 +1281,7 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
  <dialog id="rp-create-dialog" class="rp-dialog"><form id="rp-create-form"><div class="rp-dialog-head"><h3>Crear mi receta</h3><button type="button" id="rp-close-create" class="rp-x" aria-label="Cerrar">×</button></div><label>Nombre de la receta<input name="name" required maxlength="70" placeholder="Ej.: Panqueques de avena"></label><label>Categoría<select name="category"><option>Desayunos</option><option>Almuerzos</option><option>Cenas</option><option>Snacks</option><option>Postres</option><option>Batidos</option></select></label><label>Ingredientes y cantidades<textarea name="ingredients" required rows="4" placeholder="Avena 50 g, huevo 1 unidad, plátano 80 g"></textarea></label><div class="rp-form-grid"><label>Calorías por porción<input name="kcal" type="number" min="0" step="1" required></label><label>Proteína (g)<input name="protein" type="number" min="0" step="0.1" required></label><label>Carbohidratos (g)<input name="carbs" type="number" min="0" step="0.1" required></label><label>Grasas (g)<input name="fat" type="number" min="0" step="0.1" required></label></div><div class="rp-form-grid"><label>Tiempo (min)<input name="time" type="number" min="0" step="1" value="15"></label><label>Porciones<input name="portions" type="number" min="1" step="1" value="1"></label></div><label>Preparación<textarea name="steps" rows="3" placeholder="Describe los pasos…"></textarea></label><p class="rp-note">Ingresa los valores nutricionales calculados desde las etiquetas o una fuente confiable. La aplicación no inventa macros.</p><button class="rp-primary" type="submit">Guardar receta</button></form></dialog>
  <dialog id="rp-detail-dialog" class="rp-dialog"><div id="rp-detail-content"></div><button type="button" id="rp-close-detail" class="rp-primary">Cerrar</button></dialog>
 </section>
-<div class="footer">FITNESS PERFORMANCE PRO · V24.33 · Porciones inteligentes</div>
+<div class="footer">FITNESS PERFORMANCE PRO · V24.36 · Turnos configurables y perfil por cuenta</div>
 </main></div>
 <script id="fp-user-storage-v2429">
 /* V24.29: almacenamiento local aislado por UID. No lee ni migra la clave global antigua. */
@@ -1990,21 +1994,38 @@ function renderExercises(){renderTrainingPlan()}
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initTrainingPlan,{once:true});
  else initTrainingPlan();
-const SHIFT_CYCLE=[{name:'Descanso',label:'Descanso laboral',short:'DESCANSO',cls:'shift-rest',hours:'Sin jornada laboral'},{name:'Noche',label:'Turno noche',short:'NOCHE',cls:'shift-night',hours:'19:00–07:00'},{name:'Descanso',label:'Descanso laboral',short:'DESCANSO',cls:'shift-rest',hours:'Sin jornada laboral'},{name:'Día',label:'Turno día',short:'DÍA',cls:'shift-day',hours:'07:00–19:00'}];
-const shiftReferenceDate='2026-11-03'; // Referencia fija: 03–09 nov descanso; 10–16 nov noche.
+let fpShiftConfig=null;
+const LEGACY_SHIFT_CYCLE=[{name:'Descanso',label:'Descanso laboral',short:'DESCANSO',cls:'shift-rest',hours:'Sin jornada laboral'},{name:'Noche',label:'Turno noche',short:'NOCHE',cls:'shift-night',hours:'19:00–07:00'},{name:'Descanso',label:'Descanso laboral',short:'DESCANSO',cls:'shift-rest',hours:'Sin jornada laboral'},{name:'Día',label:'Turno día',short:'DÍA',cls:'shift-day',hours:'07:00–19:00'}];
+const legacyShiftReferenceDate='2026-11-03';
 let calendarView=new Date(new Date().getFullYear(),new Date().getMonth(),1,12),calendarSelectedDate=localDateISO(new Date());
 function localDateISO(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function getShiftConfig(){
+ const p=fpShiftConfig||window.fpCurrentProfile||window.fpSupabaseClient?.auth?.user?.user_metadata?.fp_profile||{};
+ const q=p.shift||{};
+ if(q.type)return q;
+ return {type:'legacy',mode:'day',startDate:legacyShiftReferenceDate,startTime:'07:00',endTime:'19:00',workDays:7,restDays:7};
+}
 function shiftForDate(dateString){
- const anchor=new Date(shiftReferenceDate+'T12:00:00'),date=new Date(dateString+'T12:00:00');
- const days=Math.floor((date-anchor)/86400000),block=((Math.floor(days/7)%4)+4)%4;
- return {...SHIFT_CYCLE[block],block,dayInBlock:((days%7)+7)%7+1};
+ const cfg=getShiftConfig(),date=new Date(dateString+'T12:00:00');
+ if(cfg.type==='none')return {name:'Sin turno',label:'Sin turno rotativo',short:'LIBRE',cls:'shift-rest',hours:'Horario no configurado',block:0,dayInBlock:1,worked:false};
+ if(cfg.type==='5x2'){
+   const anchor=new Date((cfg.startDate||dateString)+'T12:00:00'),weekday=(date.getDay()+6)%7,anchorWeekday=(anchor.getDay()+6)%7;
+   const delta=Math.floor((date-anchor)/86400000),relative=((weekday-anchorWeekday+7)%7);
+   const worked=relative<5;
+   return {name:worked?(cfg.mode==='night'?'Noche':'Día'):'Descanso',label:worked?'Jornada laboral':'Descanso laboral',short:worked?(cfg.mode==='night'?'NOCHE':'DÍA'):'DESCANSO',cls:worked?(cfg.mode==='night'?'shift-night':'shift-day'):'shift-rest',hours:worked?`${cfg.startTime||'07:00'}–${cfg.endTime||'19:00'}`:'Sin jornada laboral',block:0,dayInBlock:worked?relative+1:relative-4,worked};
+ }
+ const work=Number(cfg.workDays)||(cfg.type==='4x4'?4:7),rest=Number(cfg.restDays)||(cfg.type==='4x4'?4:7),cycle=work+rest;
+ const anchor=new Date((cfg.startDate||legacyShiftReferenceDate)+'T12:00:00'),days=Math.floor((date-anchor)/86400000),pos=((days%cycle)+cycle)%cycle,worked=pos<work;
+ const mode=cfg.mode||'day',label=worked?(mode==='night'?'Turno noche':'Turno día'):'Descanso laboral';
+ return {name:worked?(mode==='night'?'Noche':'Día'):'Descanso',label,short:worked?(mode==='night'?'NOCHE':'DÍA'):'DESCANSO',cls:worked?(mode==='night'?'shift-night':'shift-day'):'shift-rest',hours:worked?`${cfg.startTime||'07:00'}–${cfg.endTime||'19:00'}`:'Sin jornada laboral',block:Math.floor(days/cycle),dayInBlock:worked?pos+1:pos-work+1,worked};
 }
 function changeCalendarMonth(delta){calendarView=new Date(calendarView.getFullYear(),calendarView.getMonth()+delta,1,12);renderCalendar()}
 function selectCalendarDate(dateString){calendarSelectedDate=dateString;renderCalendar()}
 function blockBounds(dateString){
- const d=new Date(dateString+'T12:00:00'),sh=shiftForDate(dateString);
+ const d=new Date(dateString+'T12:00:00'),sh=shiftForDate(dateString),cfg=getShiftConfig();
+ const blockLength=cfg.type==='5x2'? (sh.worked?5:2) : (cfg.type==='none'?1:(Number(cfg.workDays)||(cfg.type==='4x4'?4:7))+(Number(cfg.restDays)||(cfg.type==='4x4'?4:7)));
  const start=new Date(d);start.setDate(start.getDate()-(sh.dayInBlock-1));
- const end=new Date(start);end.setDate(end.getDate()+6);
+ const end=new Date(start);end.setDate(end.getDate()+blockLength-1);
  const next=new Date(end);next.setDate(next.getDate()+1);
  return {start,end,next,nextShift:shiftForDate(localDateISO(next))};
 }
@@ -2023,7 +2044,7 @@ function renderCalendar(){
  html+='</div>';$('calendar').innerHTML=html;
  const sel=shiftForDate(calendarSelectedDate),bounds=blockBounds(calendarSelectedDate);
  const fmt=d=>d.toLocaleDateString('es-CL',{day:'numeric',month:'short'});
- $('calendarSelected').innerHTML=`<strong>Fecha seleccionada:</strong> ${new Date(calendarSelectedDate+'T12:00:00').toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}<br><b>Estado:</b> ${sel.label} · ${sel.hours}<br><b>Bloque:</b> ${fmt(bounds.start)} al ${fmt(bounds.end)} · Día ${sel.dayInBlock} de 7`;
+ $('calendarSelected').innerHTML=`<strong>Fecha seleccionada:</strong> ${new Date(calendarSelectedDate+'T12:00:00').toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}<br><b>Estado:</b> ${sel.label} · ${sel.hours}<br><b>Bloque:</b> ${fmt(bounds.start)} al ${fmt(bounds.end)} · Día ${sel.dayInBlock}`;
  $('calendarNextShift').innerHTML=`<strong>Próximo cambio:</strong> ${fmt(bounds.next)} · ${bounds.nextShift.label} (${bounds.nextShift.hours})`;
 }
 function updateShiftLivePanel(){
@@ -3163,6 +3184,35 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElement
      <label>Equipamiento<select name="equipment"><option value="full_gym">Gimnasio completo</option><option value="dumbbells">Mancuernas y equipo básico</option><option value="bodyweight">Peso corporal</option><option value="mixed">Equipamiento mixto</option></select></label>
     </div>
    </section>
+   <section class="fpob-card" id="fpob-shift-card">
+    <h2>04 · Configura tu sistema de turno</h2>
+    <div class="fpob-grid">
+     <label>Sistema de turno
+      <select name="shiftType" id="fpob-shift-type">
+       <option value="none">Sin turno rotativo</option><option value="4x4">4×4</option><option value="7x7" selected>7×7</option><option value="5x2">5×2</option><option value="custom">Personalizado</option>
+      </select>
+     </label>
+     <label>Jornada
+      <select name="shiftMode" id="fpob-shift-mode"><option value="day">Día</option><option value="night">Noche</option></select>
+     </label>
+     <label>Fecha de inicio del ciclo
+      <input name="shiftStartDate" id="fpob-shift-start" type="date" required>
+     </label>
+     <label>Hora de entrada
+      <input name="shiftStartTime" id="fpob-shift-start-time" type="time" value="07:00" required>
+     </label>
+     <label>Hora de salida
+      <input name="shiftEndTime" id="fpob-shift-end-time" type="time" value="19:00" required>
+     </label>
+     <label id="fpob-custom-work-wrap" hidden>Días trabajados por ciclo
+      <input name="shiftWorkDays" id="fpob-custom-work" type="number" min="1" max="30" value="7">
+     </label>
+     <label id="fpob-custom-rest-wrap" hidden>Días de descanso por ciclo
+      <input name="shiftRestDays" id="fpob-custom-rest" type="number" min="1" max="30" value="7">
+     </label>
+    </div>
+    <p class="fpob-note">Para 4×4 y 7×7, la fecha indicada corresponde al primer día trabajado. En 5×2, corresponde al primer día laboral de la semana. El horario se aplicará a todos los días trabajados.</p>
+   </section>
    <div class="fpob-actions"><button class="fpob-primary" type="submit">Generar mi propuesta →</button></div>
    <div class="fpob-error" id="fpob-error" role="alert"></div>
    <p class="fpob-note">Los cálculos son estimaciones iniciales, no indicaciones médicas. Podrás revisar y ajustar el plan. Los datos se guardan en los metadatos de tu cuenta Supabase; no se modifican tus módulos actuales.</p>
@@ -3206,6 +3256,20 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElement
    if(activeUser && needsOnboarding(activeUser)){show();}
    else {hide();}
  }
+ const shiftType=$('fpob-shift-type'),shiftMode=$('fpob-shift-mode'),shiftStart=$('fpob-shift-start-time'),shiftEnd=$('fpob-shift-end-time');
+ function syncShiftFields(){
+   const type=shiftType?.value||'none',custom=type==='custom';
+   $('fpob-custom-work-wrap').hidden=!custom;$('fpob-custom-rest-wrap').hidden=!custom;
+   if(type==='5x2'){$('fpob-custom-work-wrap').hidden=false;$('fpob-custom-rest-wrap').hidden=false;$('fpob-custom-work').value=5;$('fpob-custom-rest').value=2;}
+   if(type==='4x4'){$('fpob-custom-work').value=4;$('fpob-custom-rest').value=4;}
+   if(type==='7x7'){$('fpob-custom-work').value=7;$('fpob-custom-rest').value=7;}
+   if(type==='none'){shiftMode.value='day';shiftMode.disabled=true;}else{shiftMode.disabled=false;}
+   if(shiftMode.value==='night'){shiftStart.value='19:00';shiftEnd.value='07:00';}
+   else if(type!=='none'){shiftStart.value='07:00';shiftEnd.value='19:00';}
+ }
+ shiftType?.addEventListener('change',syncShiftFields);shiftMode?.addEventListener('change',syncShiftFields);
+ const startDateInput=$('fpob-shift-start');if(startDateInput&&!startDateInput.value){const d=new Date();startDateInput.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+ syncShiftFields();
  document.querySelectorAll('#fp-onboarding [data-goal]').forEach(btn=>{
    btn.addEventListener('click',()=>{
      selectedGoal=btn.dataset.goal;
@@ -3230,9 +3294,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElement
  $('fpob-form').addEventListener('submit',e=>{
    e.preventDefault();showError('fpob-error','');
    const f=new FormData(e.currentTarget);
-   const p={name:String(f.get('name')||'').trim(),sex:f.get('sex'),age:Number(f.get('age')),height:Number(f.get('height')),weight:Number(f.get('weight')),targetWeight:f.get('targetWeight')?Number(f.get('targetWeight')):null,goal:selectedGoal,experience:f.get('experience'),activity:f.get('activity'),days:Number(f.get('days')),duration:Number(f.get('duration')),place:f.get('place'),equipment:f.get('equipment')};
+   const p={name:String(f.get('name')||'').trim(),sex:f.get('sex'),age:Number(f.get('age')),height:Number(f.get('height')),weight:Number(f.get('weight')),targetWeight:f.get('targetWeight')?Number(f.get('targetWeight')):null,goal:selectedGoal,experience:f.get('experience'),activity:f.get('activity'),days:Number(f.get('days')),duration:Number(f.get('duration')),place:f.get('place'),equipment:f.get('equipment'),shift:{type:String(f.get('shiftType')||'none'),mode:String(f.get('shiftMode')||'day'),startDate:String(f.get('shiftStartDate')||''),startTime:String(f.get('shiftStartTime')||'07:00'),endTime:String(f.get('shiftEndTime')||'19:00'),workDays:Number(f.get('shiftWorkDays')||7),restDays:Number(f.get('shiftRestDays')||7)}};
    if(!p.name||!p.sex||!Number.isFinite(p.age)||!Number.isFinite(p.height)||!Number.isFinite(p.weight)){showError('fpob-error','Completa los campos obligatorios.');return;}
-   if(p.age<16||p.age>100||p.height<120||p.height>230||p.weight<35||p.weight>300||(p.targetWeight!==null&&(p.targetWeight<35||p.targetWeight>300))){showError('fpob-error','Revisa edad, estatura y peso.');return;}
+   if(p.age<16||p.age>100||p.height<120||p.height>230||p.weight<35||p.weight>300||(p.targetWeight!==null&&(p.targetWeight<35||p.targetWeight>300))){showError('fpob-error','Revisa edad, estatura y peso.');return;} if(!p.shift.startDate||!p.shift.startTime||!p.shift.endTime||p.shift.startTime===p.shift.endTime){showError('fpob-error','Completa la fecha de inicio y un horario válido para tu turno.');return;} if(p.shift.type==='custom'&&(p.shift.workDays<1||p.shift.restDays<1)){showError('fpob-error','Indica días trabajados y días de descanso válidos.');return;}
    p.plan=calculate(p);pendingProfile=p;
    $('fpob-summary').textContent='Objetivo: '+goalNames[p.goal]+'. Rutina inicial: '+p.days+' días por semana, '+p.duration+' minutos por sesión. Experiencia: '+({beginner:'Principiante',intermediate:'Intermedio',advanced:'Avanzado'}[p.experience])+'.';
    $('fpob-kcal').textContent=p.plan.kcal.toLocaleString('es-CL');
@@ -3549,6 +3613,67 @@ input,select,textarea,button{max-width:100%;min-width:0}
   $('rp-create-form')?.addEventListener('submit',e=>{e.preventDefault();const form=e.currentTarget,fd=new FormData(form),name=String(fd.get('name')||'').trim(),ingredients=String(fd.get('ingredients')||'').split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean);if(!name||!ingredients.length){alert('Completa el nombre y los ingredientes.');return;}const recipe={id:'user-'+Date.now(),name,category:String(fd.get('category')||'Snacks'),ingredients,kcal:Number(fd.get('kcal'))||0,protein:Number(fd.get('protein'))||0,carbs:Number(fd.get('carbs'))||0,fat:Number(fd.get('fat'))||0,time:Number(fd.get('time'))||0,portions:Number(fd.get('portions'))||1,steps:String(fd.get('steps')||'')};custom.unshift(recipe);if(!write(KEY,custom)){custom.shift();alert('No se pudo guardar en este navegador. Revisa el almacenamiento disponible.');return;}form.reset();closeDialog('rp-create-dialog');favoritesOnly=false;render();$('rp-own-list')?.scrollIntoView({behavior:'smooth',block:'nearest'});});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();window.addEventListener('pageshow',init);
+})();
+</script>
+
+<script id="fp-v2436-account-shifts">
+(()=>{
+ const $=id=>document.getElementById(id),client=()=>window.fpSupabaseClient||null;
+ const fmtKg=v=>Number(v).toLocaleString('es-CL',{minimumFractionDigits:1,maximumFractionDigits:1})+' kg';
+ function applyProfile(p){
+   if(!p||typeof p!=='object')return;
+   window.fpCurrentProfile=p;fpShiftConfig=p.shift||null;
+   const weight=Number(p.weight),target=Number(p.targetWeight);
+   if($('kWeight')){$('kWeight').textContent=Number.isFinite(weight)&&weight>0?fmtKg(weight):'Sin registro';}
+   if($('kWeightMeta'))$('kWeightMeta').textContent=Number.isFinite(weight)&&weight>0?'Peso inicial del perfil':'Ingresa tu peso en tu perfil';
+   if($('kTargetWeight'))$('kTargetWeight').textContent=Number.isFinite(target)&&target>0?fmtKg(target):'Sin definir';
+   if($('kTargetMeta'))$('kTargetMeta').textContent=Number.isFinite(target)&&target>0?'Objetivo personal':'Configura tu objetivo en tu perfil';
+   const cfg=p.shift||{},label=cfg.type==='custom'?`${cfg.workDays||7}×${cfg.restDays||7}`:(cfg.type||'Sin turno').toUpperCase();
+   if($('shiftCalendarType'))$('shiftCalendarType').textContent=label+' · '+(cfg.startTime||'07:00')+'–'+(cfg.endTime||'19:00');
+   if(typeof renderCalendar==='function')renderCalendar();
+   if(typeof updateShiftLivePanel==='function')updateShiftLivePanel();
+   if(typeof renderHistory==='function')renderHistory();
+ }
+ async function loadProfile(){
+   const c=client();if(!c)return;
+   try{
+     const {data:{user},error:userError}=await c.auth.getUser();if(userError||!user)return;
+     let p=user.user_metadata?.fp_profile||null;
+     const {data,error}=await c.from('fp_perfiles').select('perfil').eq('user_id',user.id).maybeSingle();
+     if(!error&&data?.perfil)p=data.perfil;
+     if(p)applyProfile(p);
+     else{
+       if($('kWeight'))$('kWeight').textContent='Sin registro';
+       if($('kWeightMeta'))$('kWeightMeta').textContent='Completa tu perfil para registrar tu peso';
+       if($('kTargetWeight'))$('kTargetWeight').textContent='Sin definir';
+     }
+   }catch(e){console.warn('No fue posible cargar el perfil personal:',e);}
+ }
+ window.addEventListener('fp:profile-ready',e=>applyProfile(e.detail?.profile));
+ window.addEventListener('fp:auth-session',()=>setTimeout(loadProfile,0));
+ document.addEventListener('DOMContentLoaded',loadProfile);
+ loadProfile();
+
+ $('fp-delete-account')?.addEventListener('click',async()=>{
+   const c=client(),msg=$('fp-delete-message'),btn=$('fp-delete-account');
+   if(!c){msg.textContent='Supabase no está conectado.';return;}
+   const {data:{user},error:userError}=await c.auth.getUser();
+   if(userError||!user?.email){msg.textContent='No se pudo verificar la sesión. Vuelve a iniciar sesión.';return;}
+   const password=$('fp-delete-password')?.value||'';
+   if(!password||!$('fp-delete-confirm')?.checked){msg.textContent='Ingresa tu contraseña y marca la confirmación.';return;}
+   if(!confirm('¿Confirmas la eliminación permanente de tu cuenta y de los datos asociados? Esta acción no se puede deshacer.'))return;
+   btn.disabled=true;msg.textContent='Verificando identidad…';
+   try{
+     const {error:reauthError}=await c.auth.signInWithPassword({email:user.email,password});
+     if(reauthError)throw new Error('No se pudo reautenticar: '+reauthError.message);
+     msg.textContent='Solicitando eliminación segura…';
+     const {data,error}=await c.functions.invoke('delete-user-account',{body:{confirmation:'DELETE_MY_ACCOUNT'}});
+     if(error)throw error;
+     if(data?.error)throw new Error(data.error);
+     await c.auth.signOut();msg.textContent='Cuenta eliminada. Cerrando sesión…';location.reload();
+   }catch(e){msg.textContent='No se pudo eliminar la cuenta. Verifica que la función delete-user-account esté desplegada y configurada en Supabase. '+(e.message||e);}
+   finally{btn.disabled=false;}
+ });
 })();
 </script>
 </body></html>
