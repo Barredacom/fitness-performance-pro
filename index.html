@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- FITNESS PERFORMANCE PRO V24.34 | RECETARIO DESPLEGABLE | Base: V24.33 -->
+<!-- FITNESS PERFORMANCE PRO V24.35 | BUSCADOR AMPLIADO DE INGREDIENTES | Base: V24.34 -->
 
 <!-- FITNESS PERFORMANCE PRO V24.26 | MATRIZ DE PRUEBAS FUNCIONALES | Base: V24.25 | Sin cambios funcionales en esta etapa -->
 
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FITNESS PERFORMANCE PRO · V24.34 · Recetas desplegables</title>
+<title>FITNESS PERFORMANCE PRO · V24.35 · Buscador ampliado de ingredientes</title>
 <style>
 :root{--bg:#858F89;--panel:#626D68;--panel2:#505B56;--line:rgba(208,216,209,.28);--text:#FFFFFF;--muted:#D0D8D1;--green:#C7FF00;--lime:#D8FF32;--blue:#B9E9DC;--orange:#C7FF00;--pink:#B9E9DC;--purple:#B9E9DC;--palette-bg:#858F89;--palette-card:#626D68;--palette-surface:#505B56;--palette-lime:#C7FF00;--palette-lime-soft:#D8FF32;--palette-ice:#B9E9DC}
 *{box-sizing:border-box}body{margin:0;background:var(--palette-bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -3397,12 +3397,33 @@ input,select,textarea,button{max-width:100%;min-width:0}
  const getFav=()=>read(FAV,[]);
  const isFav=id=>getFav().includes(id);
  function card(r){return `<article class="rp-recipe"><div class="rp-tag">${esc(r.category)}</div><h4>${esc(r.name)}</h4><p>${esc((r.ingredients||[]).join(' · '))}</p><div class="rp-macros"><span><b>${Number(r.kcal)||0}</b>kcal</span><span><b>${Number(r.protein)||0} g</b>Prot.</span><span><b>${Number(r.carbs)||0} g</b>Carb.</span><span><b>${Number(r.fat)||0} g</b>Gras.</span></div><p>◷ ${Number(r.time)||0} min · ${Number(r.portions)||1} porción(es)</p><div class="rp-card-actions"><button type="button" data-rp-detail="${esc(r.id)}">Ver receta</button><button type="button" data-rp-fav="${esc(r.id)}" aria-label="${isFav(r.id)?'Quitar':'Agregar'} favorito">${isFav(r.id)?'★':'☆'}</button></div></article>`;}
- const aliases={carne:['carne','vacuno','posta','asiento','lomo','carne molida','hamburguesa'],vacuno:['carne','vacuno','posta','asiento','lomo','carne molida'],res:['carne','vacuno','posta'],pollo:['pollo','pechuga de pollo','pollo molido'],pechuga:['pollo','pechuga de pollo'],pescado:['pescado','merluza','reineta','atún','salmon'],atun:['atún','atun'],atun:['atún','atun'],huevo:['huevo','claras'],papas:['papa'],camote:['camote'],pavo:['pavo']};
- const termMatches=(term,r)=>{const t=norm(term);const variants=aliases[t]||[t];const hay=[norm(r.name),...(r.ingredients||[]).map(norm)];return variants.some(v=>hay.some(h=>h.includes(norm(v))||norm(v).includes(h)));};
+ // Buscador ampliado: reconoce alimentos habituales, variantes y sinónimos en todo el catálogo.
+ const aliases={
+  carne:['carne','vacuno','res','posta','asiento','lomo','filete','molida','carne molida'],vacuno:['carne','vacuno','res','posta','asiento','lomo','filete','carne molida'],res:['carne','vacuno','res','posta','asiento'],posta:['carne','vacuno','posta'],
+  pollo:['pollo','pechuga','trutro','tuto','pollo molido'],pechuga:['pollo','pechuga','pechuga de pollo'],trutro:['pollo','trutro'],
+  pescado:['pescado','merluza','reineta','salmon','atun','jurel','congrio'],salmon:['salmon','pescado'],atun:['atun','pescado'],merluza:['merluza','pescado'],reineta:['reineta','pescado'],pavo:['pavo'],cerdo:['cerdo','chancho','pulpa de cerdo'],chancho:['cerdo','chancho'],
+  huevo:['huevo','huevos','clara','claras'],claras:['clara','claras','huevo'],
+  papa:['papa','papas','patata'],papas:['papa','papas','patata'],patata:['papa','papas'],camote:['camote','batata'],
+  tomate:['tomate','tomates'],cebolla:['cebolla','cebollin'],zanahoria:['zanahoria'],brocoli:['brocoli'],coliflor:['coliflor'],espinaca:['espinaca'],lechuga:['lechuga'],pepino:['pepino'],pimenton:['pimenton','pimiento'],zapallo:['zapallo','zapallo italiano','calabaza'],zapalloitaliano:['zapallo italiano','zapallito italiano','zucchini'],zucchini:['zapallo italiano','zucchini'],ajo:['ajo'],champiñon:['champinon','champiñon','hongos'],champinon:['champinon','champiñon','hongos'],palta:['palta','aguacate'],
+  arroz:['arroz','arroz integral'],quinoa:['quinoa','quinua'],avena:['avena'],fideos:['fideos','pasta','tallarines'],pasta:['pasta','fideos','tallarines'],tallarines:['tallarines','fideos','pasta'],pan:['pan','marraqueta','hallulla'],tortilla:['tortilla','wrap'],
+  leche:['leche'],yogur:['yogur','yoghurt'],yoghurt:['yogur','yoghurt'],quesillo:['quesillo','queso fresco'],queso:['queso','quesillo'],
+  platano:['platano','banana'],banana:['banana','platano'],manzana:['manzana'],frutilla:['frutilla','fresa'],fresa:['frutilla','fresa'],naranja:['naranja'],limon:['limon'],
+  lentejas:['lentejas','lenteja'],garbanzos:['garbanzos','garbanzo'],porotos:['porotos','frijoles'],frijoles:['porotos','frijoles'],
+  almendras:['almendras','almendra'],nueces:['nueces','nuez'],mani:['mani','cacahuate'],
+  aceite:['aceite','aceite de oliva'],cacao:['cacao','chocolate amargo'],proteina:['proteina','whey']
+ };
+ const normalizeFood=s=>norm(s).replace(/\s+/g,' ').trim().replace(/([a-zñ]{4,})s$/,'$1');
+ const splitFoodTerms=value=>normalizeFood(value).split(/[,;\n]+|\s+(?:y|con|mas)\s+/).map(x=>x.trim()).filter(Boolean);
+ const termMatches=(term,r)=>{
+  const t=normalizeFood(term);if(!t)return false;
+  const variants=(aliases[t]||[t]).map(normalizeFood);
+  const hay=[r.name,...(r.ingredients||[]),...(r.amounts||[])].map(normalizeFood).filter(Boolean);
+  return variants.some(v=>hay.some(h=>h===v||h.includes(v)||v.includes(h)));
+ };
  function render(){
   const grid=$('rp-grid');if(!grid)return;
-  const q=norm($('rp-search')?.value);
-  let rows=all().filter(r=>(!favoritesOnly||isFav(r.id))&&(!q||termMatches(q,r)));
+  const q=splitFoodTerms($('rp-search')?.value||'');
+  let rows=all().filter(r=>(!favoritesOnly||isFav(r.id))&&(!q.length||q.some(term=>termMatches(term,r))));
   const sort=$('rp-sort')?.value||'recommended';
   if(sort==='protein')rows.sort((a,b)=>b.protein-a.protein);
   if(sort==='calories')rows.sort((a,b)=>a.kcal-b.kcal);
@@ -3500,7 +3521,7 @@ input,select,textarea,button{max-width:100%;min-width:0}
  function cookSearch(){
   const input=$('rp-ingredients'),out=$('rp-cook-results');
   if(!input||!out)return;
-  const terms=norm(input.value).split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean);
+  const terms=splitFoodTerms(input.value);
   if(!terms.length){
    out.innerHTML='<div class="rp-cook-hint">Primero escribe uno o más ingredientes separados por coma. Ejemplo: pollo, arroz, manzana.</div>';
    input.focus();return;
