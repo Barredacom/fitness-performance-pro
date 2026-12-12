@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- FITNESS PERFORMANCE PRO V24.39 | CORRECCIÓN BLOQUES Y PRÓXIMO CAMBIO 7X7 | Base: V24.37 -->
+<!-- FITNESS PERFORMANCE PRO V24.40 | CORRECCIÓN BLOQUES Y PRÓXIMO CAMBIO 7X7 | Base: V24.37 -->
 
 <!-- FITNESS PERFORMANCE PRO V24.26 | MATRIZ DE PRUEBAS FUNCIONALES | Base: V24.25 | Sin cambios funcionales en esta etapa -->
 
@@ -2002,6 +2002,11 @@ function localDateISO(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padSt
 function getShiftConfig(){
  const p=fpShiftConfig||window.fpCurrentProfile||window.fpSupabaseClient?.auth?.user?.user_metadata?.fp_profile||{};
  const q=p.shift||{};
+ // Normaliza perfiles 7x7 antiguos: antes guardaban solo 7 días trabajados + 7 de descanso.
+ // La rotación real de esta cuenta es descanso → noche → descanso → día (28 días).
+ if(q.type==='7x7'){
+   return {...q,mode:'rotating',rotation:q.rotation||'rest-night-rest-day',startDate:q.rotation==='rest-night-rest-day'?(q.startDate||legacyShiftReferenceDate):legacyShiftReferenceDate,startTime:'07:00',endTime:'19:00',workDays:7,restDays:7};
+ }
  if(q.type)return q;
  return {type:'legacy',mode:'day',startDate:legacyShiftReferenceDate,startTime:'07:00',endTime:'19:00',workDays:7,restDays:7};
 }
