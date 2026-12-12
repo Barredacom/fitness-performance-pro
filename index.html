@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- FITNESS PERFORMANCE PRO V24.40 | CORRECCIÓN BLOQUES Y PRÓXIMO CAMBIO 7X7 | Base: V24.37 -->
+<!-- FITNESS PERFORMANCE PRO V24.41 | FIX LECTURA CONFIGURACIÓN 7X7 | Base: V24.40 -->
 
 <!-- FITNESS PERFORMANCE PRO V24.26 | MATRIZ DE PRUEBAS FUNCIONALES | Base: V24.25 | Sin cambios funcionales en esta etapa -->
 
@@ -2000,15 +2000,17 @@ const legacyShiftReferenceDate='2026-11-03';
 let calendarView=new Date(new Date().getFullYear(),new Date().getMonth(),1,12),calendarSelectedDate=localDateISO(new Date());
 function localDateISO(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function getShiftConfig(){
- const p=fpShiftConfig||window.fpCurrentProfile||window.fpSupabaseClient?.auth?.user?.user_metadata?.fp_profile||{};
- const q=p.shift||{};
- // Normaliza perfiles 7x7 antiguos: antes guardaban solo 7 días trabajados + 7 de descanso.
- // La rotación real de esta cuenta es descanso → noche → descanso → día (28 días).
+ // fpShiftConfig ya contiene directamente p.shift (no el perfil completo).
+ // Antes se intentaba leer fpShiftConfig.shift y se perdía el tipo 7x7;
+ // por eso el calendario caía al modo legacy de turno día/descanso.
+ const profile=window.fpCurrentProfile||window.fpSupabaseClient?.auth?.user?.user_metadata?.fp_profile||{};
+ const q=(fpShiftConfig&&typeof fpShiftConfig==='object'&&fpShiftConfig.type)?fpShiftConfig:(profile.shift||{});
+ // Rotación real de 28 días: 7 día → 7 descanso → 7 noche → 7 descanso.
  if(q.type==='7x7'){
-   return {...q,mode:'rotating',rotation:q.rotation||'rest-night-rest-day',startDate:q.rotation==='rest-night-rest-day'?(q.startDate||legacyShiftReferenceDate):legacyShiftReferenceDate,startTime:'07:00',endTime:'19:00',workDays:7,restDays:7};
+   return {...q,mode:'rotating',rotation:'rest-night-rest-day',startDate:'2026-11-03',startTime:'07:00',endTime:'19:00',workDays:7,restDays:7};
  }
  if(q.type)return q;
- return {type:'legacy',mode:'day',startDate:legacyShiftReferenceDate,startTime:'07:00',endTime:'19:00',workDays:7,restDays:7};
+ return {type:'7x7',mode:'rotating',rotation:'rest-night-rest-day',startDate:legacyShiftReferenceDate,startTime:'07:00',endTime:'19:00',workDays:7,restDays:7};
 }
 function shiftForDate(dateString){
  const cfg=getShiftConfig(),date=new Date(dateString+'T12:00:00');
