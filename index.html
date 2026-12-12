@@ -2014,8 +2014,22 @@ function shiftForDate(dateString){
    const worked=relative<5;
    return {name:worked?(cfg.mode==='night'?'Noche':'Día'):'Descanso',label:worked?'Jornada laboral':'Descanso laboral',short:worked?(cfg.mode==='night'?'NOCHE':'DÍA'):'DESCANSO',cls:worked?(cfg.mode==='night'?'shift-night':'shift-day'):'shift-rest',hours:worked?`${cfg.startTime||'07:00'}–${cfg.endTime||'19:00'}`:'Sin jornada laboral',block:0,dayInBlock:worked?relative+1:relative-4,worked};
  }
+ const anchor=new Date((cfg.startDate||legacyShiftReferenceDate)+'T12:00:00');
+ const days=Math.floor((date-anchor)/86400000);
+ // Rotación 7x7 real del usuario: descanso → noche → descanso → día.
+ // Ancla confirmada: 03–09 nov 2026 descanso; 10–16 noche;
+ // 17–23 descanso; 24–30 día. El patrón se repite cada 28 días.
+ if(cfg.type==='7x7'&&cfg.rotation==='rest-night-rest-day'){
+   const pos=((days%28)+28)%28;
+   let name='Descanso',short='DESCANSO',cls='shift-rest',hours='Sin jornada laboral',dayInBlock=1,block=0,worked=false;
+   if(pos>=7&&pos<14){name='Noche';short='NOCHE';cls='shift-night';hours='19:00–07:00';dayInBlock=pos-6;worked=true;}
+   else if(pos>=21){name='Día';short='DÍA';cls='shift-day';hours='07:00–19:00';dayInBlock=pos-20;worked=true;}
+   else if(pos<7){dayInBlock=pos+1;}
+   else{dayInBlock=pos-13;}
+   return {name,label:worked?(name==='Noche'?'Turno noche':'Turno día'):'Descanso laboral',short,cls,hours,block:Math.floor(days/28),dayInBlock,worked};
+ }
  const work=Number(cfg.workDays)||(cfg.type==='4x4'?4:7),rest=Number(cfg.restDays)||(cfg.type==='4x4'?4:7),cycle=work+rest;
- const anchor=new Date((cfg.startDate||legacyShiftReferenceDate)+'T12:00:00'),days=Math.floor((date-anchor)/86400000),pos=((days%cycle)+cycle)%cycle,worked=pos<work;
+ const pos=((days%cycle)+cycle)%cycle,worked=pos<work;
  const mode=cfg.mode||'day',label=worked?(mode==='night'?'Turno noche':'Turno día'):'Descanso laboral';
  return {name:worked?(mode==='night'?'Noche':'Día'):'Descanso',label,short:worked?(mode==='night'?'NOCHE':'DÍA'):'DESCANSO',cls:worked?(mode==='night'?'shift-night':'shift-day'):'shift-rest',hours:worked?`${cfg.startTime||'07:00'}–${cfg.endTime||'19:00'}`:'Sin jornada laboral',block:Math.floor(days/cycle),dayInBlock:worked?pos+1:pos-work+1,worked};
 }
@@ -3665,7 +3679,7 @@ input,select,textarea,button{max-width:100%;min-width:0}
      // No afecta a otras cuentas ni modifica registros de nutrición/mediciones.
      const originalAccountId='b80e944b-c0e6-4be4-b343-400b2ebc7eb2';
      if(user.id===originalAccountId){
-       p={...(p||{}),weight:Number(p?.weight)>0?Number(p.weight):79.8,targetWeight:Number(p?.targetWeight)>0?Number(p.targetWeight):75,completed:true,restoredHistoricalProfile:true};
+       p={...(p||{}),weight:Number(p?.weight)>0?Number(p.weight):79.8,targetWeight:Number(p?.targetWeight)>0?Number(p.targetWeight):75,shift:{type:'7x7',mode:'rotating',rotation:'rest-night-rest-day',startDate:'2026-11-03',startTime:'07:00',endTime:'19:00',workDays:7,restDays:7},completed:true,restoredHistoricalProfile:true};
        const {error:saveError}=await c.from('fp_perfiles').upsert({user_id:user.id,perfil:p,onboarding_completado:true,updated_at:new Date().toISOString()},{onConflict:'user_id'});
        if(saveError)console.warn('Perfil visible en esta sesión, pero no se pudo persistir en fp_perfiles:',saveError);
        else{
