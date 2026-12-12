@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- FITNESS PERFORMANCE PRO V24.38 | PERFIL HISTÓRICO PERSISTENTE Y CALENDARIO 7X7 | Base: V24.37 -->
+<!-- FITNESS PERFORMANCE PRO V24.39 | CORRECCIÓN BLOQUES Y PRÓXIMO CAMBIO 7X7 | Base: V24.37 -->
 
 <!-- FITNESS PERFORMANCE PRO V24.26 | MATRIZ DE PRUEBAS FUNCIONALES | Base: V24.25 | Sin cambios funcionales en esta etapa -->
 
@@ -2037,7 +2037,12 @@ function changeCalendarMonth(delta){calendarView=new Date(calendarView.getFullYe
 function selectCalendarDate(dateString){calendarSelectedDate=dateString;renderCalendar()}
 function blockBounds(dateString){
  const d=new Date(dateString+'T12:00:00'),sh=shiftForDate(dateString),cfg=getShiftConfig();
- const blockLength=cfg.type==='5x2'? (sh.worked?5:2) : (cfg.type==='none'?1:(Number(cfg.workDays)||(cfg.type==='4x4'?4:7))+(Number(cfg.restDays)||(cfg.type==='4x4'?4:7)));
+ // Cada tramo laboral o de descanso es un bloque independiente.
+ // En 7x7 no se debe sumar trabajo + descanso (14), porque eso
+ // desplaza el próximo cambio una semana y desincroniza el panel en vivo.
+ const workDays=Number(cfg.workDays)||(cfg.type==='4x4'?4:7);
+ const restDays=Number(cfg.restDays)||(cfg.type==='4x4'?4:7);
+ const blockLength=cfg.type==='none'?1:(sh.worked?workDays:restDays);
  const start=new Date(d);start.setDate(start.getDate()-(sh.dayInBlock-1));
  const end=new Date(start);end.setDate(end.getDate()+blockLength-1);
  const next=new Date(end);next.setDate(next.getDate()+1);
