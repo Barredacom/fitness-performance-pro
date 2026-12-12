@@ -836,6 +836,15 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
 #recetario-pro .rp-category-grid .rp-recipe{min-width:0}
 @media(max-width:700px){#recetario-pro .rp-category-grid{grid-template-columns:minmax(0,1fr)}#recetario-pro .rp-recipes-summary{padding:14px}#recetario-pro .rp-recipes-summary-title strong{font-size:17px}}
 </style>
+
+<!-- FITNESS PERFORMANCE PRO V24.42 | PWA / iOS HOME SCREEN -->
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#050505">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FITNESS PRO">
+<link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 </head><body>
 
 
@@ -3739,5 +3748,15 @@ input,select,textarea,button{max-width:100%;min-width:0}
    finally{btn.disabled=false;}
  });
 })();
+</script>
+
+<!-- FITNESS PERFORMANCE PRO V24.42 | Registro PWA -->
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./service-worker.js', { scope: './' })
+      .catch(function (error) { console.warn('No se pudo registrar el modo PWA:', error); });
+  });
+}
 </script>
 </body></html>
