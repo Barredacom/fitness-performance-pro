@@ -4,7 +4,7 @@
 <!-- FITNESS PERFORMANCE PRO V24.26 | MATRIZ DE PRUEBAS FUNCIONALES | Base: V24.25 | Sin cambios funcionales en esta etapa -->
 
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FITNESS PERFORMANCE PRO · V24.44 · Historial diario unificado</title>
+<title>FITNESS PERFORMANCE PRO · V24.45 · Respaldo y sincronización en la nube</title>
 <style>
 :root{--bg:#858F89;--panel:#626D68;--panel2:#505B56;--line:rgba(208,216,209,.28);--text:#FFFFFF;--muted:#D0D8D1;--green:#C7FF00;--lime:#D8FF32;--blue:#B9E9DC;--orange:#C7FF00;--pink:#B9E9DC;--purple:#B9E9DC;--palette-bg:#858F89;--palette-card:#626D68;--palette-surface:#505B56;--palette-lime:#C7FF00;--palette-lime-soft:#D8FF32;--palette-ice:#B9E9DC}
 *{box-sizing:border-box}body{margin:0;background:var(--palette-bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -1290,7 +1290,7 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
  <dialog id="rp-create-dialog" class="rp-dialog"><form id="rp-create-form"><div class="rp-dialog-head"><h3>Crear mi receta</h3><button type="button" id="rp-close-create" class="rp-x" aria-label="Cerrar">×</button></div><label>Nombre de la receta<input name="name" required maxlength="70" placeholder="Ej.: Panqueques de avena"></label><label>Categoría<select name="category"><option>Desayunos</option><option>Almuerzos</option><option>Cenas</option><option>Snacks</option><option>Postres</option><option>Batidos</option></select></label><label>Ingredientes y cantidades<textarea name="ingredients" required rows="4" placeholder="Avena 50 g, huevo 1 unidad, plátano 80 g"></textarea></label><div class="rp-form-grid"><label>Calorías por porción<input name="kcal" type="number" min="0" step="1" required></label><label>Proteína (g)<input name="protein" type="number" min="0" step="0.1" required></label><label>Carbohidratos (g)<input name="carbs" type="number" min="0" step="0.1" required></label><label>Grasas (g)<input name="fat" type="number" min="0" step="0.1" required></label></div><div class="rp-form-grid"><label>Tiempo (min)<input name="time" type="number" min="0" step="1" value="15"></label><label>Porciones<input name="portions" type="number" min="1" step="1" value="1"></label></div><label>Preparación<textarea name="steps" rows="3" placeholder="Describe los pasos…"></textarea></label><p class="rp-note">Ingresa los valores nutricionales calculados desde las etiquetas o una fuente confiable. La aplicación no inventa macros.</p><button class="rp-primary" type="submit">Guardar receta</button></form></dialog>
  <dialog id="rp-detail-dialog" class="rp-dialog"><div id="rp-detail-content"></div><button type="button" id="rp-close-detail" class="rp-primary">Cerrar</button></dialog>
 </section>
-<div class="footer">FITNESS PERFORMANCE PRO · V24.44 · Historial diario unificado</div>
+<div class="footer">FITNESS PERFORMANCE PRO · V24.45 · Respaldo y sincronización en la nube</div>
 </main></div>
 <script id="fp-user-storage-v2429">
 /* V24.29: almacenamiento local aislado por UID. No lee ni migra la clave global antigua. */
@@ -3812,7 +3812,7 @@ input,select,textarea,button{max-width:100%;min-width:0}
 })();
 </script>
 
-<!-- FITNESS PERFORMANCE PRO V24.42 | Registro PWA -->
+<!-- FITNESS PERFORMANCE PRO V24.45 | Registro PWA -->
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
@@ -3821,4 +3821,103 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+
+<script id="fp-cloud-sync-v245">
+/* V24.45: respaldo y sincronización por usuario en public.fp_datos_usuario.
+   Mantiene localStorage como caché y no modifica la autenticación existente. */
+(()=>{
+ const TABLE='fp_datos_usuario';
+ const KEYS=['fppro_v2','fp_custom_foods_v1','fp_smart_meals_v1','fitness_performance_supplements_daily_v1','fppro_v2_weight_history_seeded'];
+ const originalGet=window.fpUserStorageGet;
+ const originalSet=window.fpUserStorageSet;
+ const originalRemove=window.fpUserStorageRemove;
+ let activeUid=null,readyUid=null,bootPromise=null,writeTimer=null,writing=false,lastError='';
+ const client=()=>window.fpSupabaseClient||null;
+ const readLocal=()=>{const out={};for(const k of KEYS){try{const v=originalGet(k);if(v!==null&&v!==undefined)out[k]=JSON.parse(v);}catch(e){console.warn('No se pudo leer '+k+' para respaldo:',e);}}return out;};
+ const writeLocal=payload=>{for(const k of KEYS){if(!Object.prototype.hasOwnProperty.call(payload||{},k))continue;try{originalSet(k,JSON.stringify(payload[k]));}catch(e){console.error('No se pudo restaurar localmente '+k,e);throw e;}}};
+ const mergeArrays=(remote,local)=>{
+  const a=Array.isArray(remote)?remote:[],b=Array.isArray(local)?local:[],out=[],idx=new Map();
+  for(const item of [...a,...b]){
+   if(!item||typeof item!=='object'){out.push(item);continue;}
+   const id=item.id!==undefined&&item.id!==null?String(item.id):null;
+   if(id===null){out.push(item);continue;}
+   if(idx.has(id))out[idx.get(id)]={...out[idx.get(id)],...item};
+   else{idx.set(id,out.length);out.push(item);}
+  }
+  return out;
+ };
+ const mergeValue=(remote,local,key)=>{
+  if(Array.isArray(remote)||Array.isArray(local))return mergeArrays(remote,local);
+  if(remote&&local&&typeof remote==='object'&&typeof local==='object'){
+   const out={...remote};for(const k of Object.keys(local))out[k]=Object.prototype.hasOwnProperty.call(remote,k)?mergeValue(remote[k],local[k],k):local[k];return out;
+  }
+  return local!==undefined?local:remote;
+ };
+ const mergePayload=(remote,local)=>{const out={...(remote||{})};for(const k of KEYS){if(Object.prototype.hasOwnProperty.call(local||{},k))out[k]=Object.prototype.hasOwnProperty.call(remote||{},k)?mergeValue(remote[k],local[k],k):local[k];}return out;};
+ async function pushSnapshot(uid,payload){
+  const c=client();if(!c||!uid||activeUid!==uid)throw new Error('Sesión Supabase no disponible para sincronizar.');
+  const row={user_id:uid,payload,schema_version:1,updated_at:new Date().toISOString()};
+  const {error}=await c.from(TABLE).upsert(row,{onConflict:'user_id'});
+  if(error)throw error;
+  lastError='';window.dispatchEvent(new CustomEvent('fp:cloud-sync',{detail:{status:'synced',userId:uid,updatedAt:row.updated_at}}));
+ }
+ async function bootstrap(user){
+  const uid=user?.id||null;activeUid=uid;readyUid=null;
+  if(!uid){if(writeTimer)clearTimeout(writeTimer);writeTimer=null;return;}
+  const c=client();if(!c)return;
+  if(bootPromise&&bootPromise.uid===uid)return bootPromise.promise;
+  const promise=(async()=>{
+   try{
+    const {data,error}=await c.from(TABLE).select('payload,schema_version').eq('user_id',uid).maybeSingle();
+    if(error)throw error;
+    if(activeUid!==uid)return;
+    const local=readLocal();
+    let merged;
+    if(data&&data.payload&&typeof data.payload==='object'){
+      merged=mergePayload(data.payload,local);
+      writeLocal(merged);
+    }else{
+      // Primera copia: solo se crea la fila cuando todavía no existe.
+      merged=local;
+      await pushSnapshot(uid,merged);
+    }
+    if(activeUid!==uid)return;
+    readyUid=uid;
+    // Si había datos locales adicionales, deja una copia consolidada en la nube.
+    if(data){await pushSnapshot(uid,merged);}
+    window.dispatchEvent(new CustomEvent('fp:cloud-sync',{detail:{status:'ready',userId:uid}}));
+   }catch(err){
+    lastError=err?.message||String(err);
+    console.error('Sincronización inicial V24.45 no completada; se conserva la copia local:',err);
+    window.dispatchEvent(new CustomEvent('fp:cloud-sync',{detail:{status:'error',userId:uid,message:lastError}}));
+   }
+  })();
+  bootPromise={uid,promise};
+  try{return await promise;}finally{if(bootPromise?.promise===promise)bootPromise=null;}
+ }
+ function schedulePush(){
+  if(!activeUid||readyUid!==activeUid||writing)return;
+  if(writeTimer)clearTimeout(writeTimer);
+  const uid=activeUid;
+  writeTimer=setTimeout(async()=>{
+   writeTimer=null;if(activeUid!==uid||readyUid!==uid)return;
+   writing=true;
+   try{await pushSnapshot(uid,readLocal());}
+   catch(err){lastError=err?.message||String(err);console.error('No se pudo sincronizar con Supabase; los datos siguen guardados localmente:',err);window.dispatchEvent(new CustomEvent('fp:cloud-sync',{detail:{status:'error',userId:uid,message:lastError}}));}
+   finally{writing=false;}
+  },900);
+ }
+ window.fpUserStorageGet=(key)=>originalGet(key);
+ window.fpUserStorageSet=(key,value)=>{const result=originalSet(key,value);if(KEYS.includes(key))schedulePush();return result;};
+ window.fpUserStorageRemove=(key)=>{const result=originalRemove(key);if(KEYS.includes(key))schedulePush();return result;};
+ window.fpCloudSyncNow=async()=>{if(!activeUid)return false;try{await pushSnapshot(activeUid,readLocal());return true;}catch(e){lastError=e?.message||String(e);return false;}};
+ window.addEventListener('fp:auth-session',e=>{const user=e.detail?.user||null;bootstrap(user);});
+ // La conexión Supabase puede emitir la sesión inicial antes de que este módulo se registre.
+ // Consultarla explícitamente evita perder el primer evento en la carga de la PWA.
+ try{const c=client();if(c?.auth?.getSession)c.auth.getSession().then(({data,error})=>{if(error)throw error;bootstrap(data?.session?.user||null);}).catch(err=>console.warn('No se pudo comprobar la sesión inicial para sincronización:',err));}catch(err){console.warn('No se pudo iniciar la sincronización automática:',err);}
+ window.addEventListener('online',()=>{if(activeUid&&readyUid===activeUid)schedulePush();});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&activeUid&&readyUid===activeUid)schedulePush();});
+})();
+</script>
+
 </body></html>
