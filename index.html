@@ -4,7 +4,7 @@
 <!-- FITNESS PERFORMANCE PRO V24.26 | MATRIZ DE PRUEBAS FUNCIONALES | Base: V24.25 | Sin cambios funcionales en esta etapa -->
 
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FITNESS PERFORMANCE PRO · V24.45 · Respaldo y sincronización en la nube</title>
+<title>FITNESS PERFORMANCE PRO · V24.46 · Corrección de suplementos y sincronización</title>
 <style>
 :root{--bg:#858F89;--panel:#626D68;--panel2:#505B56;--line:rgba(208,216,209,.28);--text:#FFFFFF;--muted:#D0D8D1;--green:#C7FF00;--lime:#D8FF32;--blue:#B9E9DC;--orange:#C7FF00;--pink:#B9E9DC;--purple:#B9E9DC;--palette-bg:#858F89;--palette-card:#626D68;--palette-surface:#505B56;--palette-lime:#C7FF00;--palette-lime-soft:#D8FF32;--palette-ice:#B9E9DC}
 *{box-sizing:border-box}body{margin:0;background:var(--palette-bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -1290,7 +1290,7 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
  <dialog id="rp-create-dialog" class="rp-dialog"><form id="rp-create-form"><div class="rp-dialog-head"><h3>Crear mi receta</h3><button type="button" id="rp-close-create" class="rp-x" aria-label="Cerrar">×</button></div><label>Nombre de la receta<input name="name" required maxlength="70" placeholder="Ej.: Panqueques de avena"></label><label>Categoría<select name="category"><option>Desayunos</option><option>Almuerzos</option><option>Cenas</option><option>Snacks</option><option>Postres</option><option>Batidos</option></select></label><label>Ingredientes y cantidades<textarea name="ingredients" required rows="4" placeholder="Avena 50 g, huevo 1 unidad, plátano 80 g"></textarea></label><div class="rp-form-grid"><label>Calorías por porción<input name="kcal" type="number" min="0" step="1" required></label><label>Proteína (g)<input name="protein" type="number" min="0" step="0.1" required></label><label>Carbohidratos (g)<input name="carbs" type="number" min="0" step="0.1" required></label><label>Grasas (g)<input name="fat" type="number" min="0" step="0.1" required></label></div><div class="rp-form-grid"><label>Tiempo (min)<input name="time" type="number" min="0" step="1" value="15"></label><label>Porciones<input name="portions" type="number" min="1" step="1" value="1"></label></div><label>Preparación<textarea name="steps" rows="3" placeholder="Describe los pasos…"></textarea></label><p class="rp-note">Ingresa los valores nutricionales calculados desde las etiquetas o una fuente confiable. La aplicación no inventa macros.</p><button class="rp-primary" type="submit">Guardar receta</button></form></dialog>
  <dialog id="rp-detail-dialog" class="rp-dialog"><div id="rp-detail-content"></div><button type="button" id="rp-close-detail" class="rp-primary">Cerrar</button></dialog>
 </section>
-<div class="footer">FITNESS PERFORMANCE PRO · V24.45 · Respaldo y sincronización en la nube</div>
+<div class="footer">FITNESS PERFORMANCE PRO · V24.46 · Corrección de suplementos y sincronización</div>
 </main></div>
 <script id="fp-user-storage-v2429">
 /* V24.29: almacenamiento local aislado por UID. No lee ni migra la clave global antigua. */
@@ -2664,7 +2664,8 @@ document.addEventListener('DOMContentLoaded',smartRefreshMeals);smartRefreshMeal
  const dateKey=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),g=t=>p.find(x=>x.type===t)?.value;return `${g('year')}-${g('month')}-${g('day')}`};
  const timeNow=()=>new Intl.DateTimeFormat('es-CL',{timeZone:'America/Santiago',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());
  const load=()=>{try{return JSON.parse(window.fpUserStorageGet(STORE)||'{}')}catch(_){return {}}};
- const save=data=>window.fpUserStorageSet(STORE,JSON.stringify(data));
+ // Nombre específico para no ocultar la función global save() de la base principal.
+ const saveDailyStore=data=>window.fpUserStorageSet(STORE,JSON.stringify(data));
  function render(){
   const all=load(),key=dateKey(),day=all[key]||{},container=document.getElementById('suppDayHistory');
   supplements.forEach(x=>{
@@ -2687,8 +2688,8 @@ document.addEventListener('DOMContentLoaded',smartRefreshMeals);smartRefreshMeal
   const all=load(),key=dateKey();all[key]=all[key]||{};
   const stamp=new Date(),clock=timeNow();
   if(checked)all[key][x.id]={time:clock,dose:x.dose};else delete all[key][x.id];
-  save(all);
   try{
+   saveDailyStore(all);
    if(!Array.isArray(db.supplements))db.supplements=[];
    let target=db.supplements.find(z=>String(z.id)===String('daily-'+x.id));
    if(!target){target={id:'daily-'+x.id,name:x.name,dose:x.dose,done:false,date:null,consumedAt:null,consumedTime:null,log:[]};db.supplements.push(target);}
@@ -3812,7 +3813,7 @@ input,select,textarea,button{max-width:100%;min-width:0}
 })();
 </script>
 
-<!-- FITNESS PERFORMANCE PRO V24.45 | Registro PWA -->
+<!-- FITNESS PERFORMANCE PRO V24.46 | Registro PWA -->
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
@@ -3823,7 +3824,7 @@ if ('serviceWorker' in navigator) {
 </script>
 
 <script id="fp-cloud-sync-v245">
-/* V24.45: respaldo y sincronización por usuario en public.fp_datos_usuario.
+/* V24.46: corrección de suplementos y respaldo/sincronización por usuario en public.fp_datos_usuario.
    Mantiene localStorage como caché y no modifica la autenticación existente. */
 (()=>{
  const TABLE='fp_datos_usuario';
