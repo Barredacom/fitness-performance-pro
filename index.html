@@ -2375,17 +2375,41 @@ window.fpSupabaseClient = client;
       }
     } catch (error) {
       const msg = error?.message || 'Error desconocido';
-      const diagnostico = [
-        'Tipo: ' + (error?.name || 'No identificado'),
+      const projectUrl = (urlInput.value || '').trim().replace(/\/$/, '');
+      let networkProbe = 'No ejecutada';
+
+      // Prueba de solo lectura: verifica si la PWA puede alcanzar Supabase Auth.
+      // No envía correo, contraseña ni modifica datos.
+      try {
+        const probeResponse = await fetch(projectUrl + '/auth/v1/settings', {
+          method: 'GET',
+          headers: { 'apikey': (keyInput.value || '').trim() },
+          cache: 'no-store'
+        });
+        networkProbe = 'HTTP ' + probeResponse.status;
+      } catch (probeError) {
+        networkProbe = (probeError?.name || 'Error') + ': ' + (probeError?.message || 'sin detalle');
+      }
+
+      console.error('FITNESS PRO - Error de autenticación:', error);
+      const diagnostic = [
+        'Auth: ' + (error?.name || 'No identificado'),
         'Mensaje: ' + msg,
-        'Código: ' + (error?.code || 'Sin código'),
-        'Estado: ' + (error?.status || 'Sin estado'),
-        'Modo instalado: ' + (navigator.standalone ? 'Sí' : 'No'),
+        'Prueba Supabase: ' + networkProbe,
+        'Internet: ' + (navigator.onLine ? 'Sí' : 'No'),
+        'Modo PWA: ' + (navigator.standalone ? 'Sí' : 'No'),
         'Service Worker: ' + (navigator.serviceWorker?.controller ? 'Activo' : 'No activo')
       ].join(' | ');
 
-      console.error('FITNESS PRO - Diagnóstico de acceso:', error);
-      message('Diagnóstico: ' + diagnostico, true);
+      if (error?.status === 400 && msg.toLowerCase().includes('invalid login')) {
+        message('Correo o contraseña incorrectos.', true);
+      } else if (msg.toLowerCase().includes('already registered')) {
+        message('Este correo ya tiene una cuenta. Usa Iniciar sesión.', true);
+      } else if (msg.toLowerCase().includes('password')) {
+        message('Revisa la contraseña. Debe tener al menos 6 caracteres.', true);
+      } else {
+        message('Diagnóstico PWA: ' + diagnostic, true);
+      }
     } finally {
       busy = false;
       $('sb-login').disabled = false;
