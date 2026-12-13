@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- FITNESS PERFORMANCE PRO V24.41 | FIX LECTURA CONFIGURACIÓN 7X7 | Base: V24.40 -->
+<!-- FITNESS PERFORMANCE PRO V24.44 | HISTORIAL DIARIO UNIFICADO | Base: V24.43 -->
 
 <!-- FITNESS PERFORMANCE PRO V24.26 | MATRIZ DE PRUEBAS FUNCIONALES | Base: V24.25 | Sin cambios funcionales en esta etapa -->
 
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FITNESS PERFORMANCE PRO · V24.38 · Perfil y calendario 7×7</title>
+<title>FITNESS PERFORMANCE PRO · V24.44 · Historial diario unificado</title>
 <style>
 :root{--bg:#858F89;--panel:#626D68;--panel2:#505B56;--line:rgba(208,216,209,.28);--text:#FFFFFF;--muted:#D0D8D1;--green:#C7FF00;--lime:#D8FF32;--blue:#B9E9DC;--orange:#C7FF00;--pink:#B9E9DC;--purple:#B9E9DC;--palette-bg:#858F89;--palette-card:#626D68;--palette-surface:#505B56;--palette-lime:#C7FF00;--palette-lime-soft:#D8FF32;--palette-ice:#B9E9DC}
 *{box-sizing:border-box}body{margin:0;background:var(--palette-bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -1290,7 +1290,7 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
  <dialog id="rp-create-dialog" class="rp-dialog"><form id="rp-create-form"><div class="rp-dialog-head"><h3>Crear mi receta</h3><button type="button" id="rp-close-create" class="rp-x" aria-label="Cerrar">×</button></div><label>Nombre de la receta<input name="name" required maxlength="70" placeholder="Ej.: Panqueques de avena"></label><label>Categoría<select name="category"><option>Desayunos</option><option>Almuerzos</option><option>Cenas</option><option>Snacks</option><option>Postres</option><option>Batidos</option></select></label><label>Ingredientes y cantidades<textarea name="ingredients" required rows="4" placeholder="Avena 50 g, huevo 1 unidad, plátano 80 g"></textarea></label><div class="rp-form-grid"><label>Calorías por porción<input name="kcal" type="number" min="0" step="1" required></label><label>Proteína (g)<input name="protein" type="number" min="0" step="0.1" required></label><label>Carbohidratos (g)<input name="carbs" type="number" min="0" step="0.1" required></label><label>Grasas (g)<input name="fat" type="number" min="0" step="0.1" required></label></div><div class="rp-form-grid"><label>Tiempo (min)<input name="time" type="number" min="0" step="1" value="15"></label><label>Porciones<input name="portions" type="number" min="1" step="1" value="1"></label></div><label>Preparación<textarea name="steps" rows="3" placeholder="Describe los pasos…"></textarea></label><p class="rp-note">Ingresa los valores nutricionales calculados desde las etiquetas o una fuente confiable. La aplicación no inventa macros.</p><button class="rp-primary" type="submit">Guardar receta</button></form></dialog>
  <dialog id="rp-detail-dialog" class="rp-dialog"><div id="rp-detail-content"></div><button type="button" id="rp-close-detail" class="rp-primary">Cerrar</button></dialog>
 </section>
-<div class="footer">FITNESS PERFORMANCE PRO · V24.38 · Perfil y calendario 7×7</div>
+<div class="footer">FITNESS PERFORMANCE PRO · V24.44 · Historial diario unificado</div>
 </main></div>
 <script id="fp-user-storage-v2429">
 /* V24.29: almacenamiento local aislado por UID. No lee ni migra la clave global antigua. */
@@ -2117,6 +2117,8 @@ function renderHistory(){
  dayWorkouts.forEach(x=>addEvent(x.time||'',6,x.routine||'Entrenamiento','Actividad física',`${Number(x.minutes)||0} minutos registrados`,x.notes||'Sesión guardada en Entrenamiento'));
  daySuppLogs.forEach(x=>addEvent(x.time||'',7,x.name||'Suplemento','Suplemento',`Consumo confirmado${x.dose?' · '+x.dose:''}`,x.status||'Confirmado'));
  daySuppCurrent.forEach(x=>addEvent(x.consumedTime||x.time||'',7,x.name||'Suplemento','Suplemento',`Consumo confirmado${x.dose?' · '+x.dose:''}`,'Registro de suplemento'));
+ const dayWater=(Array.isArray(db.hydration)?db.hydration:[]).filter(x=>String(x.date||'')===date);
+ dayWater.forEach(x=>addEvent(x.time||'',8,'Hidratación','Agua',`${Math.round(Number(x.ml)||0)} ml registrados`,'Consumo de agua'));
  dayMeasures.forEach(x=>addEvent(x.time||'',8,'Control corporal','Peso y medidas',[x.weight?`${x.weight} kg`:null,x.waist?`${x.waist} cm de cintura`:null].filter(Boolean).join(' · '),'Medición registrada'));
  addEvent('00:00',0,'Turno laboral', 'Turno',shift.label||shift.name,shift.hours||'');
  events.sort((a,b)=>(a.time||'').localeCompare(b.time||'')||a.rank-b.rank);
@@ -2128,6 +2130,7 @@ function renderHistory(){
   ['PROTEÍNA',totals.p.toFixed(1)+' g','Consumida'],
   ['ENTRENAMIENTO',dayWorkouts.reduce((a,x)=>a+(Number(x.minutes)||0),0)+' min','Registrados'],
   ['SUPLEMENTOS',daySuppLogs.length+daySuppCurrent.length,'Confirmados'],
+  ['AGUA',dayWater.reduce((n,x)=>n+(Number(x.ml)||0),0)>=1000?(dayWater.reduce((n,x)=>n+(Number(x.ml)||0),0)/1000).toLocaleString('es-CL',{maximumFractionDigits:2})+' L':Math.round(dayWater.reduce((n,x)=>n+(Number(x.ml)||0),0))+' ml','Hidratación registrada'],
   ['PESO',dayMeasures.filter(x=>x.weight).map(x=>x.weight+' kg').join(', ')||'—','Registro del día'],
   ['CINTURA',dayMeasures.filter(x=>x.waist).map(x=>x.waist+' cm').join(', ')||'—','Registro del día']
  ].map(x=>`<div class="history-kpi"><span>${x[0]}</span><strong>${x[1]}</strong><small>${x[2]}</small></div>`).join('');
@@ -2178,7 +2181,7 @@ function importData(e){
  r.onerror=()=>{alert('No se pudo leer el archivo de respaldo. Los datos actuales no fueron modificados.');e.target.value='';};
  r.readAsText(f);
 }
-function clearAll(){if(confirm('¿Borrar todos los registros?')){db={foods:[],workouts:[],supplements:[],measures:[]};save()}}
+function clearAll(){if(confirm('¿Borrar todos los registros?')){db={foods:[],workouts:[],supplements:[],measures:[],hydration:[]};save()}}
 // GLOBAL SHIFT STATUS PRO + LIVE CLOCK · America/Santiago
 function chileNowParts(){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const get=t=>parts.find(p=>p.type===t)?.value;return `${get('year')}-${get('month')}-${get('day')}`}
 function updateGlobalShiftClock(){const now=new Date();const timeEl=document.getElementById('liveClock'),dateEl=document.getElementById('liveDate'),shiftEl=document.getElementById('todayShift');if(timeEl)timeEl.textContent=new Intl.DateTimeFormat('es-CL',{timeZone:'America/Santiago',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);if(dateEl)dateEl.textContent=new Intl.DateTimeFormat('es-CL',{timeZone:'America/Santiago',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);if(shiftEl){const sh=shiftForDate(chileNowParts());shiftEl.className='pill shift-pill '+sh.cls;shiftEl.textContent='● '+sh.name;}}
@@ -2682,12 +2685,21 @@ document.addEventListener('DOMContentLoaded',smartRefreshMeals);smartRefreshMeal
  }
  function setConfirmed(x,checked){
   const all=load(),key=dateKey();all[key]=all[key]||{};
-  if(checked)all[key][x.id]={time:timeNow(),dose:x.dose};else delete all[key][x.id];
+  const stamp=new Date(),clock=timeNow();
+  if(checked)all[key][x.id]={time:clock,dose:x.dose};else delete all[key][x.id];
   save(all);
   try{
-   const target=(Array.isArray(db.supplements)?db.supplements:[]).find(z=>String(z.name||'').toLowerCase()===String(x.name||'').toLowerCase()||(x.id==='suppWhey'&&String(z.name||'').toLowerCase().includes('proteína')));
-   if(target&&typeof toggleSupp==='function')toggleSupp(target.id,checked);
-  }catch(err){console.error('No se pudo sincronizar el suplemento con el registro principal',err);}
+   if(!Array.isArray(db.supplements))db.supplements=[];
+   let target=db.supplements.find(z=>String(z.id)===String('daily-'+x.id));
+   if(!target){target={id:'daily-'+x.id,name:x.name,dose:x.dose,done:false,date:null,consumedAt:null,consumedTime:null,log:[]};db.supplements.push(target);}
+   if(!Array.isArray(target.log))target.log=[];
+   target.name=x.name;target.dose=x.dose;target.done=!!checked;
+   if(checked){target.log=target.log.filter(l=>!(String(l.date)===key&&String(l.status)==='ON'));target.date=key;target.consumedAt=stamp.toISOString();target.consumedTime=clock;target.log.push({date:key,time:clock,at:stamp.toISOString(),dose:x.dose,status:'ON'});}
+   else{target.log=target.log.map(l=>String(l.date)===key&&String(l.status)==='ON'?{...l,status:'OFF / corrección'}:l);target.consumedAt=null;target.consumedTime=null;target.log.push({date:key,time:clock,at:stamp.toISOString(),dose:x.dose,status:'OFF / corrección'});}
+   if(x.id==='suppWhey'&&checked){db.foods=(Array.isArray(db.foods)?db.foods:[]).filter(f=>!(f.fromSupplementId===target.id&&f.date===key));db.foods.push({id:'protein-'+key+'-'+target.id,n:'Whey Protein (suplemento)',k:130,p:24,c:3,f:2.5,g:34,qty:34,meal:'Suplemento',date:key,fromSupplementId:target.id});}
+   else if(x.id==='suppWhey'&&!checked)db.foods=(Array.isArray(db.foods)?db.foods:[]).filter(f=>!(f.fromSupplementId===target.id&&f.date===key));
+   save();
+  }catch(err){console.error('No se pudo guardar el suplemento en el historial principal:',err);}
   render();
  }
  supplements.forEach(x=>{
@@ -2705,7 +2717,7 @@ document.addEventListener('DOMContentLoaded',smartRefreshMeals);smartRefreshMeal
   thumb.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='End'){e.preventDefault();if(!thumb.disabled)confirm()}});
  });
  document.getElementById('suppDayHistory')?.addEventListener('click',e=>{const row=e.target.closest('[data-supp-undo]');if(!row)return;const x=supplements.find(s=>s.id===row.dataset.suppUndo);if(x)setConfirmed(x,false)});
- render();window.addEventListener('pageshow',render);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+  render();window.addEventListener('fp:auth-session',()=>render());window.addEventListener('pageshow',render);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 })();
 </script>
 
