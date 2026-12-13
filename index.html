@@ -860,7 +860,7 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
   </div>
   <div id="sb-config" style="margin-top:16px;display:grid;gap:10px">
     <label style="display:grid;gap:6px;color:#b8c6d2;font-size:12px">Project URL
-      <input id="sb-url" type="url" value="https://elzdypqxalenicwkexr.supabase.co" placeholder="https://xxxx.supabase.co" style="padding:12px;border-radius:10px;background:#0b1117;color:#edf4f8;border:1px solid #30404d">
+      <input id="sb-url" type="url" value="https://elzdypqxalenicwvkexr.supabase.co" placeholder="https://xxxx.supabase.co" style="padding:12px;border-radius:10px;background:#0b1117;color:#edf4f8;border:1px solid #30404d">
     </label>
     <label style="display:grid;gap:6px;color:#b8c6d2;font-size:12px">Publishable key (sb_publishable_â€¦)
       <input id="sb-key" type="password" autocomplete="off" placeholder="Pega aquí tu clave publicable" style="padding:12px;border-radius:10px;background:#0b1117;color:#edf4f8;border:1px solid #30404d">
@@ -2219,6 +2219,19 @@ try{preview()}catch(e){console.error('Error al inicializar la vista previa nutri
       return {};
     }
   })();
+
+  // Corrige automáticamente la URL antigua con un carácter omitido.
+  // Conserva la clave pública y el resto de la configuración guardada.
+  const incorrectProjectUrl = 'https://elzdypqxalenicwkexr.supabase.co';
+  const correctProjectUrl = 'https://elzdypqxalenicwvkexr.supabase.co';
+  if ((saved.url || '').trim().replace(/\/$/, '') === incorrectProjectUrl) {
+    saved.url = correctProjectUrl;
+    try {
+      localStorage.setItem('fp_supabase_config', JSON.stringify(saved));
+    } catch (error) {
+      console.warn('No se pudo actualizar la URL guardada de Supabase:', error);
+    }
+  }
 
   if (saved.url) urlInput.value = saved.url;
   if (saved.key) keyInput.value = saved.key;
