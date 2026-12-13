@@ -2374,19 +2374,18 @@ window.fpSupabaseClient = client;
         message(successText);
       }
     } catch (error) {
-      const msg = error.message || 'Error desconocido';
+      const msg = error?.message || 'Error desconocido';
+      const diagnostico = [
+        'Tipo: ' + (error?.name || 'No identificado'),
+        'Mensaje: ' + msg,
+        'Código: ' + (error?.code || 'Sin código'),
+        'Estado: ' + (error?.status || 'Sin estado'),
+        'Modo instalado: ' + (navigator.standalone ? 'Sí' : 'No'),
+        'Service Worker: ' + (navigator.serviceWorker?.controller ? 'Activo' : 'No activo')
+      ].join(' | ');
 
-      if (error.status === 400 && msg.toLowerCase().includes('invalid login')) {
-        message('Correo o contraseña incorrectos.', true);
-      } else if (msg.toLowerCase().includes('already registered')) {
-        message('Este correo ya tiene una cuenta. Usa Iniciar sesión.', true);
-      } else if (msg.toLowerCase().includes('password')) {
-        message('Revisa la contraseña. Debe tener al menos 6 caracteres.', true);
-      } else if (msg.toLowerCase().includes('fetch')) {
-        message('Error de red. Revisa internet y vuelve a intentarlo.', true);
-      } else {
-        message('Error Supabase: ' + msg, true);
-      }
+      console.error('FITNESS PRO - Diagnóstico de acceso:', error);
+      message('Diagnóstico: ' + diagnostico, true);
     } finally {
       busy = false;
       $('sb-login').disabled = false;
