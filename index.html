@@ -2376,26 +2376,40 @@ window.fpSupabaseClient = client;
     } catch (error) {
       const msg = error?.message || 'Error desconocido';
       const projectUrl = (urlInput.value || '').trim().replace(/\/$/, '');
-      let networkProbe = 'No ejecutada';
+      let healthProbe = 'No ejecutada';
+      let settingsProbe = 'No ejecutada';
+      const supabaseLibrary = typeof window.supabase?.createClient === 'function' ? 'Cargada' : 'No cargada';
 
-      // Prueba de solo lectura: verifica si la PWA puede alcanzar Supabase Auth.
+      // Diagnóstico de solo lectura para separar conectividad básica y CORS/API key.
       // No envía correo, contraseña ni modifica datos.
       try {
-        const probeResponse = await fetch(projectUrl + '/auth/v1/settings', {
+        const healthResponse = await fetch(projectUrl + '/auth/v1/health', {
+          method: 'GET',
+          cache: 'no-store'
+        });
+        healthProbe = 'HTTP ' + healthResponse.status;
+      } catch (probeError) {
+        healthProbe = (probeError?.name || 'Error') + ': ' + (probeError?.message || 'sin detalle');
+      }
+
+      try {
+        const settingsResponse = await fetch(projectUrl + '/auth/v1/settings', {
           method: 'GET',
           headers: { 'apikey': (keyInput.value || '').trim() },
           cache: 'no-store'
         });
-        networkProbe = 'HTTP ' + probeResponse.status;
+        settingsProbe = 'HTTP ' + settingsResponse.status;
       } catch (probeError) {
-        networkProbe = (probeError?.name || 'Error') + ': ' + (probeError?.message || 'sin detalle');
+        settingsProbe = (probeError?.name || 'Error') + ': ' + (probeError?.message || 'sin detalle');
       }
 
       console.error('FITNESS PRO - Error de autenticación:', error);
       const diagnostic = [
         'Auth: ' + (error?.name || 'No identificado'),
         'Mensaje: ' + msg,
-        'Prueba Supabase: ' + networkProbe,
+        'Biblioteca Supabase: ' + supabaseLibrary,
+        'Prueba Auth health: ' + healthProbe,
+        'Prueba Auth settings: ' + settingsProbe,
         'Internet: ' + (navigator.onLine ? 'Sí' : 'No'),
         'Modo PWA: ' + (navigator.standalone ? 'Sí' : 'No'),
         'Service Worker: ' + (navigator.serviceWorker?.controller ? 'Activo' : 'No activo')
