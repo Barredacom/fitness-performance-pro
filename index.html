@@ -845,6 +845,7 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
 <meta name="apple-mobile-web-app-title" content="FITNESS PRO">
 <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<meta name="fp-version" content="V24.64">
 </head><body>
 
 
@@ -965,30 +966,32 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
     <span class="nutrition-intel-chip">ALIMENTO + GRAMOS → MACROS</span>
   </div>
 
-  <div class="nutrition-intel-card">
+  <div class="nutrition-intel-card nutrition-register-v2464">
     <div class="nutrition-card-kicker"><span>＋</span> REGISTRAR ALIMENTACIÓN</div>
-    <div class="nutrition-form-grid">
+    <div class="nutrition-form-grid nutrition-form-grid-v2464">
       <label class="nutrition-field nutrition-field-wide">ALIMENTO
         <select id="food"></select>
       </label>
+      <div class="nutrition-meta-row-v2464">
+        <label class="nutrition-field nutrition-date-field">FECHA
+          <div class="date-display-card" id="dateDisplayCard" role="button" tabindex="0" aria-label="Seleccionar fecha">
+            <span class="date-display-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 2v4M17 2v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2Z"/><path d="M7 13h2M12 13h2M7 17h2M12 17h2"/></svg></span>
+            <span class="date-display-divider" aria-hidden="true"></span>
+            <span class="date-display-text" id="dateDisplayText">Nov 15, 2026</span>
+            <input id="foodDate" type="date" onchange="updateDateDisplay();renderMealMiniSummary()" aria-label="Seleccionar fecha">
+          </div>
+        </label>
+        <label class="nutrition-field nutrition-meal-field">COMIDA
+          <select id="meal"><option>Desayuno</option><option>Almuerzo</option><option>Cena</option><option>Colación</option></select>
+        </label>
+      </div>
       <div class="nutrition-field nutrition-quantity-field">
-        <div class="nutrition-quantity-head"><label for="grams" id="quantityLabel">GRAMOS</label><div class="nutrition-unit-switch" role="group" aria-label="Unidad de cantidad"><button type="button" class="active" id="unitGrams" aria-pressed="true" onclick="setNutritionUnit('g')">g</button><button type="button" id="unitMl" aria-pressed="false" onclick="setNutritionUnit('ml')">ml</button><button type="button" id="unitPieces" aria-pressed="false" onclick="setNutritionUnit('unit')">ud</button></div></div>
+        <div class="nutrition-quantity-head"><label for="grams" id="quantityLabel">CANTIDAD</label><div class="nutrition-unit-switch" role="group" aria-label="Unidad de cantidad"><button type="button" class="active" id="unitGrams" aria-pressed="true" onclick="setNutritionUnit('g')">g</button><button type="button" id="unitMl" aria-pressed="false" onclick="setNutritionUnit('ml')">ml</button><button type="button" id="unitPieces" aria-pressed="false" onclick="setNutritionUnit('unit')">ud</button></div></div>
         <div class="nutrition-qty-main"><button type="button" class="nutrition-qty-step" onclick="adjustNutritionQty(-1)" aria-label="Disminuir cantidad">−</button><div class="nutrition-qty-value"><input id="grams" type="number" value="100" min="1" max="1000" step="1" inputmode="decimal" aria-label="Cantidad de alimento"><span id="nutritionQtyUnit">g</span></div><button type="button" class="nutrition-qty-step" onclick="adjustNutritionQty(1)" aria-label="Aumentar cantidad">＋</button></div>
         <div class="nutrition-qty-presets" id="nutritionQtyPresets"><button type="button" onclick="setNutritionQtyPreset(50)">50 <span>g</span></button><button type="button" class="selected" onclick="setNutritionQtyPreset(100)">100 <span>g</span></button><button type="button" onclick="setNutritionQtyPreset(150)">150 <span>g</span></button><button type="button" onclick="setNutritionQtyPreset(200)">200 <span>g</span></button></div>
         <input id="quantityRange" class="nutrition-quantity-range" type="range" min="1" max="1000" step="1" value="100" aria-label="Ajustar cantidad de alimento">
         <div class="nutrition-range-labels"><span>1</span><span>1000</span></div>
       </div>
-      <label class="nutrition-field nutrition-meal-field">COMIDA
-        <select id="meal"><option>Desayuno</option><option>Almuerzo</option><option>Cena</option><option>Colación</option></select>
-      </label>
-      <label class="nutrition-field nutrition-date-field">FECHA
-        <div class="date-display-card" id="dateDisplayCard" role="button" tabindex="0" aria-label="Seleccionar fecha">
-          <span class="date-display-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 2v4M17 2v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2Z"/><path d="M7 13h2M12 13h2M7 17h2M12 17h2"/></svg></span>
-          <span class="date-display-divider" aria-hidden="true"></span>
-          <span class="date-display-text" id="dateDisplayText">Nov 15, 2026</span>
-          <input id="foodDate" type="date" onchange="updateDateDisplay();renderMealMiniSummary()" aria-label="Seleccionar fecha">
-        </div>
-      </label>
       <details class="nutrition-control-panel" id="nutritionControlPanel">
         <summary><span>⌁ CONTROL NUTRICIONAL · COMIDAS DEL DÍA</span><span class="nutrition-panel-chevron">⌄</span></summary>
         <div class="nutrition-control-content" aria-live="polite">
@@ -998,20 +1001,18 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
         </div>
       </details>
     </div>
-  </div>
-
-  <div class="nutrition-intel-card nutrition-summary-card-v2323">
-    <div class="nutrition-card-kicker"><span>⌁</span> RESUMEN NUTRICIONAL · ALIMENTO SELECCIONADO</div>
-    <div class="nutrition-preview-title">VALORES NUTRICIONALES ESTIMADOS</div>
-    <div class="nutrition-macro-grid nutrition-macro-grid-v23">
-      <div class="nutrition-macro nutrition-macro-v23"><small>CALORÍAS</small><b id="previewK">0 kcal</b></div>
-      <div class="nutrition-macro nutrition-macro-v23"><small>PROTEÍNA</small><b id="previewP">0 g</b></div>
-      <div class="nutrition-macro nutrition-macro-v23"><small>CARBOHIDRATOS</small><b id="previewC">0 g</b></div>
-      <div class="nutrition-macro nutrition-macro-v23"><small>GRASAS</small><b id="previewF">0 g</b></div>
-      <b id="previewCF" style="display:none">0 / 0 g</b>
-    </div>
-    <div class="nutrition-actions nutrition-actions-v22">
-      <button class="nutrition-primary-action" type="button" onclick="addFoodToMeal()">＋ AGREGAR ALIMENTO</button>
+    <div class="nutrition-intel-card nutrition-summary-card-v2323 nutrition-summary-inline-v2464">
+      <div class="nutrition-card-kicker"><span>⌁</span> APORTE NUTRICIONAL</div>
+      <div class="nutrition-macro-grid nutrition-macro-grid-v23">
+        <div class="nutrition-macro nutrition-macro-v23"><small>CALORÍAS</small><b id="previewK">0 kcal</b></div>
+        <div class="nutrition-macro nutrition-macro-v23"><small>PROTEÍNA</small><b id="previewP">0 g</b></div>
+        <div class="nutrition-macro nutrition-macro-v23"><small>CARBOHIDRATOS</small><b id="previewC">0 g</b></div>
+        <div class="nutrition-macro nutrition-macro-v23"><small>GRASAS</small><b id="previewF">0 g</b></div>
+        <b id="previewCF" style="display:none">0 / 0 g</b>
+      </div>
+      <div class="nutrition-actions nutrition-actions-v22">
+        <button class="nutrition-primary-action" type="button" onclick="addFoodToMeal()">＋ AGREGAR ALIMENTO</button>
+      </div>
     </div>
   </div>
     <style id="nutrition-meal-swipe-v22">.nutrition-meal-swipe-wrap{margin-top:12px;}.nutrition-meal-swipe-track{position:relative;display:flex;align-items:center;min-height:76px;padding:7px;border:1px solid #626D68;border-radius:17px;background:linear-gradient(145deg,#505B56,#505B56);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 8px 24px rgba(0,0,0,.18);transition:border-color .2s ease,box-shadow .2s ease;}.nutrition-meal-swipe-progress{position:absolute;inset:5px auto 5px 5px;width:var(--swipe-progress,0%);border-radius:12px;background:linear-gradient(90deg,rgba(166,255,40,.08),rgba(166,255,40,.2));pointer-events:none;transition:width .06s linear;}.nutrition-meal-swipe-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0 72px;text-align:center;pointer-events:none;transition:opacity .18s ease;}.nutrition-meal-swipe-title{font-size:clamp(10px,2.7vw,13px);letter-spacing:1.5px;font-weight:950;color:#C7FF00;}.nutrition-meal-swipe-subtitle{font-size:clamp(10px,2.5vw,12px);color:#626D68;}.nutrition-meal-swipe-thumb{position:absolute;left:7px;top:7px;bottom:7px;width:58px;border:1px solid #C7FF00;border-radius:12px;background:#505B56;color:#C7FF00;font-size:22px;font-weight:900;box-shadow:0 0 15px rgba(166,255,40,.12);display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;z-index:2;transition:left .08s linear,transform .16s ease,background .18s ease,color .18s ease,box-shadow .18s ease;}.nutrition-meal-swipe-thumb:active{cursor:grabbing;transform:scale(.97);}.nutrition-meal-swipe-track.is-unlocked{border-color:#C7FF00;box-shadow:0 0 0 1px rgba(166,255,40,.13),0 0 22px rgba(166,255,40,.08);}.nutrition-meal-swipe-track.is-unlocked .nutrition-meal-swipe-thumb{background:#C7FF00;color:#505B56;}.nutrition-meal-swipe-track.is-unlocked .nutrition-meal-swipe-copy{opacity:.72;}.nutrition-meal-swipe-track.is-completed .nutrition-meal-swipe-title{color:#C7FF00;}@media (max-width:520px){.nutrition-meal-swipe-track{min-height:72px;}.nutrition-meal-swipe-copy{padding:0 64px;}.nutrition-meal-swipe-title{font-size:9px;letter-spacing:1.1px;}.nutrition-meal-swipe-subtitle{font-size:10px;}.nutrition-meal-swipe-thumb{width:56px;}}@media (prefers-reduced-motion:reduce){.nutrition-meal-swipe-thumb,.nutrition-meal-swipe-copy,.nutrition-meal-swipe-progress{transition:none!important;}}</style>
@@ -4275,4 +4276,18 @@ if ('serviceWorker' in navigator) {
 #inicio .fp-donut-card span.green,#inicio .fp-donut-card span.orange{font-size:9px!important;}
 @media(max-width:380px){#inicio .heroStat.fp-donut-grid{gap:9px!important;}#inicio .heroStat .fp-donut-card{max-width:158px!important;padding:9px 5px!important;}#inicio .fp-donut{width:88px!important;height:88px!important;}#inicio .fp-donut:before{inset:7px!important;}#inicio .fp-donut span{font-size:19px!important;}}
 </style>
-</body></html>
+
+<style id="fp-v2464-registro-nutricional-reorganizado">
+/* V24.64: reorganización visual del registro; se conservan los IDs y handlers originales. */
+#nutricion .nutrition-register-v2464{padding:clamp(13px,2.8vw,20px)!important;}
+#nutricion .nutrition-register-v2464>.nutrition-card-kicker{margin-bottom:13px!important;}
+#nutricion .nutrition-form-grid-v2464{display:flex!important;flex-direction:column!important;gap:12px!important;overflow:visible!important;}
+#nutricion .nutrition-form-grid-v2464>.nutrition-field-wide{width:100%!important;}
+#nutricion .nutrition-meta-row-v2464{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:10px!important;width:100%!important;align-items:end!important;}
+#nutricion .nutrition-meta-row-v2464 .nutrition-field{min-width:0!important;width:100%!important;}
+#nutricion .nutrition-meta-row-v2464 .date-display-card,
+#nutricion .nutrition-meta-row-v2464 #meal{height:56px!important;min-height:56px!important;max-height:56px!important;border-radius:13px!important;box-sizing:border-box!important;font-size:clamp(13px,3.4vw,17px)!important;}
+#nutricion .nutrition-meta-row-v2464 .date-display-card{padding:7px 9px!important;gap:7px!important;}
+#nutricion .nutrition-meta-row-v2464 .date-display-icon{flex-basis:25px!important;}
+#nutricion .nutrition-meta-row-v2464 .date-display-text{font-size:clamp(11px,2.8vw,14px)!important;}
+#nutricion .nutrition-meta-row-v2464 .nutrition-field{font-size:11px!importa
