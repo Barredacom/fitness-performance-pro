@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- FITNESS PERFORMANCE PRO V24.47 | MENÚ CINEMATOGRÁFICO | Base: V24.46 -->
+<!-- FITNESS PERFORMANCE PRO V24.48 | MENÚ CINEMATIC PRO | Base: V24.46 -->
 
 <!-- FITNESS PERFORMANCE PRO V24.26 | MATRIZ DE PRUEBAS FUNCIONALES | Base: V24.25 | Sin cambios funcionales en esta etapa -->
 
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FITNESS PERFORMANCE PRO · V24.47 · Menú cinematográfico + sincronización</title>
+<title>FITNESS PERFORMANCE PRO · V24.48 · Menú Cinematic PRO + sincronización</title>
 <style>
 :root{--bg:#858F89;--panel:#626D68;--panel2:#505B56;--line:rgba(208,216,209,.28);--text:#FFFFFF;--muted:#D0D8D1;--green:#C7FF00;--lime:#D8FF32;--blue:#B9E9DC;--orange:#C7FF00;--pink:#B9E9DC;--purple:#B9E9DC;--palette-bg:#858F89;--palette-card:#626D68;--palette-surface:#505B56;--palette-lime:#C7FF00;--palette-lime-soft:#D8FF32;--palette-ice:#B9E9DC}
 *{box-sizing:border-box}body{margin:0;background:var(--palette-bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -1290,7 +1290,7 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
  <dialog id="rp-create-dialog" class="rp-dialog"><form id="rp-create-form"><div class="rp-dialog-head"><h3>Crear mi receta</h3><button type="button" id="rp-close-create" class="rp-x" aria-label="Cerrar">×</button></div><label>Nombre de la receta<input name="name" required maxlength="70" placeholder="Ej.: Panqueques de avena"></label><label>Categoría<select name="category"><option>Desayunos</option><option>Almuerzos</option><option>Cenas</option><option>Snacks</option><option>Postres</option><option>Batidos</option></select></label><label>Ingredientes y cantidades<textarea name="ingredients" required rows="4" placeholder="Avena 50 g, huevo 1 unidad, plátano 80 g"></textarea></label><div class="rp-form-grid"><label>Calorías por porción<input name="kcal" type="number" min="0" step="1" required></label><label>Proteína (g)<input name="protein" type="number" min="0" step="0.1" required></label><label>Carbohidratos (g)<input name="carbs" type="number" min="0" step="0.1" required></label><label>Grasas (g)<input name="fat" type="number" min="0" step="0.1" required></label></div><div class="rp-form-grid"><label>Tiempo (min)<input name="time" type="number" min="0" step="1" value="15"></label><label>Porciones<input name="portions" type="number" min="1" step="1" value="1"></label></div><label>Preparación<textarea name="steps" rows="3" placeholder="Describe los pasos…"></textarea></label><p class="rp-note">Ingresa los valores nutricionales calculados desde las etiquetas o una fuente confiable. La aplicación no inventa macros.</p><button class="rp-primary" type="submit">Guardar receta</button></form></dialog>
  <dialog id="rp-detail-dialog" class="rp-dialog"><div id="rp-detail-content"></div><button type="button" id="rp-close-detail" class="rp-primary">Cerrar</button></dialog>
 </section>
-<div class="footer">FITNESS PERFORMANCE PRO · V24.47 · Menú cinematográfico + sincronización</div>
+<div class="footer">FITNESS PERFORMANCE PRO · V24.48 · Menú Cinematic PRO + sincronización</div>
 </main></div>
 <script id="fp-user-storage-v2429">
 /* V24.29: almacenamiento local aislado por UID. No lee ni migra la clave global antigua. */
@@ -3954,6 +3954,42 @@ if ('serviceWorker' in navigator) {
 @media(max-width:380px){#fp-section-menu .fp-menu-card{min-height:92px;padding:12px 10px;gap:9px}#fp-section-menu .fp-menu-icon{width:38px;height:38px;flex-basis:38px;font-size:19px}#fp-section-menu .fp-menu-copy b{font-size:13px}#fp-section-menu .fp-menu-copy small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){#fp-section-menu,#fp-section-menu .fp-menu-card{transition:none;animation:none}}
 </style>
+
+<style id="fp-menu-cinematic-pro-v248">
+/* V24.48 — reconstrucción visual del menú: paneles diagonales, no tarjetas */
+#fp-section-menu{background:#080b09!important;color:#f5f7f3!important;isolation:isolate;}
+#fp-section-menu:before{background:linear-gradient(90deg,rgba(3,6,4,.94),rgba(4,8,5,.72) 58%,rgba(4,7,5,.9)),url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=85') center/cover!important;filter:saturate(.58) contrast(1.12)!important;}
+#fp-section-menu:after{content:"";position:fixed;z-index:0;right:-22vw;top:12%;width:54vw;height:72%;background:linear-gradient(150deg,rgba(199,255,0,.16),rgba(199,255,0,0));clip-path:polygon(38% 0,100% 0,62% 100%,0 100%);pointer-events:none;}
+#fp-section-menu .fp-menu-inner{width:min(100%,1060px)!important;margin:0 auto!important;padding:calc(25px + env(safe-area-inset-top)) clamp(18px,5vw,54px) calc(26px + env(safe-area-inset-bottom))!important;}
+#fp-section-menu .fp-menu-brand{margin-bottom:clamp(35px,7vh,70px)!important;align-items:flex-start!important;text-transform:uppercase;}
+#fp-section-menu .fp-menu-brand strong{font-size:clamp(16px,3.8vw,23px)!important;letter-spacing:2.2px!important;font-weight:950!important;max-width:65%;}
+#fp-section-menu .fp-menu-brand>span{font-size:10px!important;line-height:1.5;max-width:30%;text-align:right;}
+#fp-section-menu .fp-menu-kicker{font-size:10px!important;letter-spacing:5px!important;margin-bottom:13px!important;text-shadow:0 0 18px #c7ff0066;}
+#fp-section-menu h2{font-size:clamp(42px,11vw,82px)!important;line-height:.88!important;letter-spacing:-2.8px!important;font-weight:1000!important;max-width:760px;margin-bottom:17px!important;text-shadow:0 5px 25px #0009;}
+#fp-section-menu h2 em{color:#c7ff00!important;text-shadow:0 0 25px #c7ff0044;}
+#fp-section-menu .fp-menu-lead{max-width:430px!important;font-size:13px!important;line-height:1.55;color:#d4dbd3!important;margin-bottom:30px!important;}
+#fp-section-menu .fp-menu-grid{display:grid!important;grid-template-columns:1fr!important;gap:8px!important;max-width:760px;margin-left:0!important;}
+#fp-section-menu .fp-menu-card{min-height:76px!important;height:76px!important;padding:0 19px!important;gap:16px!important;border:0!important;border-radius:0!important;background:linear-gradient(105deg,rgba(199,255,0,.96) 0 7px,rgba(23,30,24,.91) 7px,rgba(12,17,13,.82) 100%)!important;clip-path:polygon(0 0,96% 0,100% 50%,96% 100%,0 100%)!important;box-shadow:inset 0 0 0 1px rgba(220,255,160,.14),0 8px 22px #0005!important;position:relative!important;overflow:hidden!important;animation:fpProPanelIn .62s cubic-bezier(.2,.8,.2,1) both!important;}
+#fp-section-menu .fp-menu-card:nth-child(even){margin-left:clamp(14px,5vw,48px)!important;background:linear-gradient(105deg,rgba(199,255,0,.96) 0 7px,rgba(38,48,39,.92) 7px,rgba(15,20,16,.86) 100%)!important;}
+#fp-section-menu .fp-menu-card:before{content:"";position:absolute;inset:0 auto 0 7px;width:42%;background:linear-gradient(110deg,transparent,rgba(199,255,0,.09),transparent);transform:skewX(-24deg) translateX(-130%);transition:transform .5s ease;}
+#fp-section-menu .fp-menu-card:after{content:""!important;position:absolute!important;right:7%;top:-35px!important;width:70px!important;height:145px!important;background:#c7ff00!important;opacity:.07!important;transform:skewX(-25deg)!important;transition:opacity .3s,transform .3s!important;}
+#fp-section-menu .fp-menu-card:active{transform:translateX(4px) scale(.985)!important;background:linear-gradient(105deg,#c7ff00 0 7px,rgba(48,62,39,.96) 7px,rgba(12,17,13,.9) 100%)!important;}
+#fp-section-menu .fp-menu-card:active:before,#fp-section-menu .fp-menu-card:hover:before{transform:skewX(-24deg) translateX(260%);}
+#fp-section-menu .fp-menu-card:hover:after{opacity:.18!important;transform:skewX(-25deg) translateX(-8px)!important;}
+#fp-section-menu .fp-menu-icon{width:42px!important;height:42px!important;flex:0 0 42px!important;border-radius:0!important;clip-path:polygon(18% 0,100% 0,82% 100%,0 100%)!important;background:#c7ff00!important;color:#101510!important;font-size:21px!important;}
+#fp-section-menu .fp-menu-copy{display:flex!important;flex-direction:column;justify-content:center;gap:4px;}
+#fp-section-menu .fp-menu-copy b{font-size:clamp(15px,4vw,19px)!important;letter-spacing:.5px!important;text-transform:uppercase!important;font-weight:950!important;line-height:1.05!important;}
+#fp-section-menu .fp-menu-copy small{font-size:10px!important;letter-spacing:1.6px!important;text-transform:uppercase!important;color:#b9c3b8!important;margin:0!important;}
+#fp-section-menu .fp-menu-arrow{font-size:32px!important;font-weight:300!important;margin-left:auto!important;color:#c7ff00!important;z-index:2;}
+#fp-section-menu .fp-menu-foot{max-width:760px;margin-top:25px!important;padding-top:13px;border-top:1px solid #c7ff0033;font-size:9px!important;letter-spacing:2.5px!important;color:#aeb8ad!important;}
+#fp-section-menu .fp-menu-foot span:last-child{color:#c7ff00!important;}
+#fp-menu-reopen{border-radius:0!important;clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%)!important;padding:13px 22px 13px 17px!important;background:#c7ff00!important;color:#101510!important;border:0!important;box-shadow:0 0 28px #c7ff0050!important;}
+@keyframes fpProPanelIn{from{opacity:0;transform:translateX(-28px) skewX(-3deg)}to{opacity:1;transform:translateX(0) skewX(0)}}
+@media(min-width:760px){#fp-section-menu .fp-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px 14px!important;}#fp-section-menu .fp-menu-card:nth-child(even){margin-left:24px!important;}#fp-section-menu .fp-menu-card:nth-child(4n+1){margin-right:22px!important;}#fp-section-menu .fp-menu-card{height:88px!important;}}
+@media(max-width:390px){#fp-section-menu .fp-menu-inner{padding-left:15px!important;padding-right:15px!important;}#fp-section-menu .fp-menu-brand{margin-bottom:36px!important;}#fp-section-menu .fp-menu-card{height:70px!important;min-height:70px!important;padding:0 13px!important;gap:12px!important;}#fp-section-menu .fp-menu-icon{width:38px!important;height:38px!important;flex-basis:38px!important;}#fp-section-menu .fp-menu-copy b{font-size:14px!important;}#fp-section-menu .fp-menu-copy small{font-size:9px!important;letter-spacing:1px!important;}}
+@media(prefers-reduced-motion:reduce){#fp-section-menu .fp-menu-card{animation:none!important;transition:none!important;}}
+</style>
+
 <div id="fp-section-menu" aria-hidden="true">
  <div class="fp-menu-inner">
   <div class="fp-menu-brand"><strong>FITNESS <span>PERFORMANCE PRO</span></strong><span style="color:#C7FF00;font-size:11px;letter-spacing:2px;font-weight:900">BY ARIEL BARREDA</span></div>
@@ -3971,7 +4007,7 @@ if ('serviceWorker' in navigator) {
    <button class="fp-menu-card" data-open-tab="recetario-pro"><span class="fp-menu-icon">✦</span><span class="fp-menu-copy"><b>Recetario PRO</b><small>Recetas y porciones</small></span><span class="fp-menu-arrow">›</span></button>
    <button class="fp-menu-card" data-open-tab="mi-cuenta"><span class="fp-menu-icon">◎</span><span class="fp-menu-copy"><b>Mi cuenta</b><small>Perfil y configuración</small></span><span class="fp-menu-arrow">›</span></button>
   </div>
-  <div class="fp-menu-foot"><span>DISCIPLINA · DATOS · CONSTANCIA</span><span>V24.47</span></div>
+  <div class="fp-menu-foot"><span>DISCIPLINA · DATOS · CONSTANCIA</span><span>V24.48</span></div>
  </div>
 </div>
 <button id="fp-menu-reopen" type="button" aria-label="Volver al menú de secciones"><span>☰</span> MENÚ</button>
