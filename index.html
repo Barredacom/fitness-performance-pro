@@ -4027,12 +4027,12 @@ if ('serviceWorker' in navigator) {
 @media(prefers-reduced-motion:reduce){#fp-section-menu .fp-menu-card{animation:none!important;}}
 </style>
 
-<style id="fp-v2450-logo-hide-section-nav">
-/* V24.51: logo transparente oficial a ancho completo y navegación horizontal oculta. */
+<style id="fp-v2452-logo-centered">
+/* V24.52: logo oficial reducido y centrado para que se vea completo en iPhone. */
 #nav{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;overflow:hidden!important;margin:0!important;padding:0!important;border:0!important;}
-#fp-section-menu .fp-menu-brand-logo{display:block!important;position:relative!important;width:100vw!important;max-width:100vw!important;margin:0 0 clamp(24px,5vw,42px) calc(50% - 50vw)!important;padding:0!important;overflow:visible!important;background:transparent!important;}
-#fp-section-menu .fp-menu-brand-logo img{display:block!important;width:100vw!important;max-width:100vw!important;height:auto!important;max-height:none!important;object-fit:contain!important;object-position:center center!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;}
-@media(max-width:600px){#fp-section-menu .fp-menu-brand-logo{margin-bottom:24px!important;}}
+#fp-section-menu .fp-menu-brand-logo{display:flex!important;position:relative!important;align-items:center!important;justify-content:center!important;width:100%!important;max-width:100%!important;margin:0 auto clamp(24px,5vw,42px)!important;padding:0 0!important;overflow:visible!important;background:transparent!important;}
+#fp-section-menu .fp-menu-brand-logo img{display:block!important;width:min(86vw,620px)!important;max-width:86vw!important;height:auto!important;max-height:none!important;margin:0 auto!important;object-fit:contain!important;object-position:center center!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;}
+@media(max-width:600px){#fp-section-menu .fp-menu-brand-logo{margin-bottom:24px!important;}#fp-section-menu .fp-menu-brand-logo img{width:84vw!important;max-width:84vw!important;}}
 </style>
 <div id="fp-section-menu" aria-hidden="true">
  <div class="fp-menu-inner">
@@ -4051,7 +4051,7 @@ if ('serviceWorker' in navigator) {
    <button class="fp-menu-card" data-open-tab="recetario-pro"><span class="fp-menu-icon">✦</span><span class="fp-menu-copy"><b>Recetario PRO</b><small>Recetas y porciones</small></span><span class="fp-menu-arrow">›</span></button>
    <button class="fp-menu-card" data-open-tab="mi-cuenta"><span class="fp-menu-icon">◎</span><span class="fp-menu-copy"><b>Mi cuenta</b><small>Perfil y configuración</small></span><span class="fp-menu-arrow">›</span></button>
   </div>
-  <div class="fp-menu-foot"><span>DISCIPLINA · DATOS · CONSTANCIA</span><span>V24.51</span></div>
+  <div class="fp-menu-foot"><span>DISCIPLINA · DATOS · CONSTANCIA</span><span>V24.52</span></div>
  </div>
 </div>
 <button id="fp-menu-reopen" type="button" aria-label="Volver al menú de secciones"><span>☰</span> MENÚ</button>
