@@ -2634,15 +2634,16 @@ document.addEventListener('DOMContentLoaded',smartRefreshMeals);smartRefreshMeal
  if(!panel||document.getElementById('nutritionDrawerButton'))return;
  document.body.appendChild(panel); /* sacar el panel del contenedor para evitar recortes por overflow */
  const backdrop=document.createElement('div');backdrop.id='nutritionDrawerBackdrop';backdrop.setAttribute('aria-hidden','true');document.body.appendChild(backdrop);
- const btn=document.createElement('button');btn.id='nutritionDrawerButton';btn.type='button';btn.title='Abrir control nutricional';btn.setAttribute('aria-label','Abrir control nutricional');btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="4.5"/><path d="M3 4v6M1.5 7h3M3 10v10M21 4v16M18.5 4v5a2.5 2.5 0 0 0 5 0V4"/></svg>';document.body.appendChild(btn);
+ const btn=document.createElement('button');btn.id='nutritionDrawerButton';btn.type='button';btn.title='Abrir control nutricional';btn.setAttribute('aria-label','Abrir control nutricional');btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="4.5"/><path d="M3 4v6M1.5 7h3M3 10v10M21 4v16M18.5 4v5a2.5 2.5 0 0 0 5 0V4"/></svg><span class="nutrition-drawer-label">NUTRICIÓN</span>';document.body.appendChild(btn);
+ const forceF7Button=()=>{const st=btn.style;[['position','fixed'],['left','14px'],['right','auto'],['bottom','calc(16px + env(safe-area-inset-bottom))'],['width','auto'],['min-width','154px'],['height','54px'],['min-height','54px'],['padding','0 25px 0 17px'],['display',document.querySelector('.section.active')?.id==='nutricion'?'flex':'none'],['align-items','center'],['justify-content','center'],['gap','10px'],['border','0'],['border-radius','0'],['clip-path','polygon(0 0,90% 0,100% 50%,90% 100%,0 100%)'],['background','#C7FF00'],['color','#101510'],['box-shadow','0 0 28px #C7FF0050'],['z-index','2147483000'],['font-size','15px'],['font-weight','1000'],['letter-spacing','1.4px'],['text-transform','uppercase'],['backdrop-filter','none']].forEach(([k,v])=>st.setProperty(k,v,'important'));};forceF7Button();
  const summary=panel.querySelector('summary');
- const open=()=>{panel.open=true;backdrop.classList.add('active');btn.setAttribute('aria-label','Cerrar control nutricional');btn.title='Cerrar control nutricional';btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';document.body.style.overflow='hidden';};
- const close=()=>{panel.open=false;backdrop.classList.remove('active');btn.setAttribute('aria-label','Abrir control nutricional');btn.title='Abrir control nutricional';btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="4.5"/><path d="M3 4v6M1.5 7h3M3 10v10M21 4v16M18.5 4v5a2.5 2.5 0 0 0 5 0V4"/></svg>';document.body.style.overflow='';};window.fpCloseNutritionDrawer=close;
+ const open=()=>{panel.open=true;backdrop.classList.add('active');btn.setAttribute('aria-label','Cerrar control nutricional');btn.title='Cerrar control nutricional';btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="nutrition-drawer-label">CERRAR</span>';forceF7Button();document.body.style.overflow='hidden';};
+ const close=()=>{panel.open=false;backdrop.classList.remove('active');btn.setAttribute('aria-label','Abrir control nutricional');btn.title='Abrir control nutricional';btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="4.5"/><path d="M3 4v6M1.5 7h3M3 10v10M21 4v16M18.5 4v5a2.5 2.5 0 0 0 5 0V4"/></svg><span class="nutrition-drawer-label">NUTRICIÓN</span>';forceF7Button();document.body.style.overflow='';};window.fpCloseNutritionDrawer=close;
  btn.addEventListener('click',()=>panel.open?close():open());backdrop.addEventListener('click',close);
  if(summary)summary.addEventListener('click',e=>{e.preventDefault();close();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.open)close();});
  panel.open=false;
- const syncButton=()=>{const activeSection=document.querySelector('.section.active');const nutritionActive=activeSection?.id==='nutricion';btn.classList.toggle('visible',nutritionActive);btn.style.display=nutritionActive?'grid':'none';};
+ const syncButton=()=>{const activeSection=document.querySelector('.section.active');const nutritionActive=activeSection?.id==='nutricion';btn.classList.toggle('visible',nutritionActive);forceF7Button();};
  syncButton();
  // Sincroniza el botón ante cambios de sección, carga/auth y modificaciones de clases.
  const observer=new MutationObserver(syncButton);
@@ -3181,24 +3182,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElement
 <\/script>
 
 
-<style id="fp-nutrition-drawer-f7-v2453">
-/* V24.53 — acceso al control nutricional con el mismo lenguaje visual del botón MENÚ */
-#nutritionDrawerButton{
- position:fixed!important;left:14px!important;right:auto!important;bottom:calc(16px + env(safe-area-inset-bottom))!important;
- width:auto!important;min-width:154px!important;height:54px!important;min-height:54px!important;padding:0 25px 0 17px!important;
- display:none!important;place-items:center!important;grid-auto-flow:column!important;grid-template-columns:22px auto!important;gap:10px!important;
- border:0!important;border-radius:0!important;clip-path:polygon(0 0,90% 0,100% 50%,90% 100%,0 100%)!important;
- background:#C7FF00!important;color:#101510!important;box-shadow:0 0 28px #C7FF0050!important;
- font-size:15px!important;font-weight:1000!important;letter-spacing:1.4px!important;text-transform:uppercase!important;
- backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transition:transform .18s ease,filter .18s ease!important;
-}
-#nutritionDrawerButton.visible{display:grid!important;}
-#nutritionDrawerButton:after{content:'NUTRICIÓN';display:block;white-space:nowrap;line-height:1;}
-#nutritionDrawerButton[aria-label='Cerrar control nutricional']:after{content:'CERRAR';}
-#nutritionDrawerButton svg{width:22px!important;height:22px!important;stroke:#101510!important;fill:none!important;stroke-width:2.2!important;stroke-linecap:square!important;stroke-linejoin:miter!important;}
-#nutritionDrawerButton:active{transform:scale(.96)!important;filter:brightness(.92)!important;}
-@media(max-width:600px){#nutritionDrawerButton{left:14px!important;bottom:calc(16px + env(safe-area-inset-bottom))!important;min-width:150px!important;height:54px!important;min-height:54px!important;padding:0 23px 0 16px!important;}}
-@media(prefers-reduced-motion:reduce){#nutritionDrawerButton{transition:none!important;}}
+<style id="fp-nutrition-drawer-f7-v2454">
+#nutritionDrawerButton{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;width:auto!important;min-width:154px!important;height:54px!important;min-height:54px!important;padding:0 25px 0 17px!important;border:0!important;border-radius:0!important;clip-path:polygon(0 0,90% 0,100% 50%,90% 100%,0 100%)!important;background:#C7FF00!important;color:#101510!important;box-shadow:0 0 28px #C7FF0050!important;font-size:15px!important;font-weight:1000!important;letter-spacing:1.4px!important;text-transform:uppercase!important;z-index:2147483000!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#nutritionDrawerButton:not(.visible){display:none!important}
+#nutritionDrawerButton svg{display:block!important;flex:0 0 22px!important;width:22px!important;height:22px!important;stroke:#101510!important;fill:none!important;stroke-width:2.2!important;stroke-linecap:square!important;stroke-linejoin:miter!important}
+#nutritionDrawerButton .nutrition-drawer-label{display:block!important;white-space:nowrap!important;line-height:1!important;color:#101510!important}
+#nutritionDrawerButton:after{content:none!important}
+#nutritionDrawerButton:active{transform:scale(.96)!important;filter:brightness(.92)!important}
+@media(max-width:600px){#nutritionDrawerButton{left:14px!important;bottom:calc(16px + env(safe-area-inset-bottom))!important;min-width:154px!important;height:54px!important;min-height:54px!important;padding:0 25px 0 17px!important}}
+@media(prefers-reduced-motion:reduce){#nutritionDrawerButton{transition:none!important}}
 </style>
 </body></html>`;
   w.document.open();w.document.write(report);w.document.close();
