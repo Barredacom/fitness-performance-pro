@@ -4,7 +4,7 @@
 <!-- FITNESS PERFORMANCE PRO V24.26 | MATRIZ DE PRUEBAS FUNCIONALES | Base: V24.25 | Sin cambios funcionales en esta etapa -->
 
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FITNESS PERFORMANCE PRO · V24.60 · KPI compactos</title>
+<title>FITNESS PERFORMANCE PRO · V24.61 · KPI círculos referencia</title>
 <style>
 :root{--bg:#858F89;--panel:#626D68;--panel2:#505B56;--line:rgba(208,216,209,.28);--text:#FFFFFF;--muted:#D0D8D1;--green:#C7FF00;--lime:#D8FF32;--blue:#B9E9DC;--orange:#C7FF00;--pink:#B9E9DC;--purple:#B9E9DC;--palette-bg:#858F89;--palette-card:#626D68;--palette-surface:#505B56;--palette-lime:#C7FF00;--palette-lime-soft:#D8FF32;--palette-ice:#B9E9DC}
 *{box-sizing:border-box}body{margin:0;background:var(--palette-bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -3267,26 +3267,26 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElement
 </style>
 
 
-<style id="fp-v2460-kpi-circulares">
-/* V24.60: cuatro indicadores individuales circulares en Inicio */
+<style id="fp-v2461-kpi-circulos-referencia">
+/* V24.61: cuatro métricas circulares siguiendo la referencia visual del usuario */
 #inicio .heroStat{
   display:grid!important;
   grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  gap:12px!important;
+  gap:14px 18px!important;
   align-items:center!important;
   justify-items:center!important;
 }
 #inicio .heroStat .card.metric{
   box-sizing:border-box!important;
-  width:min(100%,146px)!important;
+  width:min(100%,132px)!important;
   aspect-ratio:1/1!important;
   min-height:0!important;
-  padding:12px 8px!important;
+  padding:10px 7px!important;
   margin:0 auto!important;
-  border:5px solid #C7FF00!important;
+  border:4px solid #C7FF00!important;
   border-radius:50%!important;
   background:#626D68!important;
-  box-shadow:0 0 0 3px rgba(199,255,0,.12), inset 0 0 16px rgba(0,0,0,.10)!important;
+  box-shadow:0 0 0 2px rgba(199,255,0,.12),0 0 10px rgba(199,255,0,.16)!important;
   display:flex!important;
   flex-direction:column!important;
   justify-content:center!important;
@@ -3321,9 +3321,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElement
   overflow-wrap:anywhere!important;
 }
 @media(max-width:380px){
-  #inicio .heroStat{gap:8px!important;}
-  #inicio .heroStat .card.metric{width:min(100%,132px)!important;border-width:4px!important;padding:9px 6px!important;}
-  #inicio .heroStat .metric strong{font-size:18px!important;}
+  #inicio .heroStat{gap:10px 12px!important;}
+  #inicio .heroStat .card.metric{width:min(100%,124px)!important;border-width:4px!important;padding:8px 5px!important;}
+  #inicio .heroStat .metric strong{font-size:17px!important;}
 }
 @media(prefers-reduced-motion:no-preference){
   #inicio .heroStat .card.metric{transition:transform .2s ease,box-shadow .2s ease!important;}
@@ -4232,18 +4232,18 @@ if ('serviceWorker' in navigator) {
 #inicio .heroStat{
   display:grid!important;
   grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  gap:12px!important;
+  gap:14px 18px!important;
   align-items:center!important;
   justify-items:center!important;
 }
 #inicio .heroStat .card.metric{
   box-sizing:border-box!important;
-  width:min(100%,146px)!important;
+  width:min(100%,132px)!important;
   aspect-ratio:1/1!important;
   min-height:0!important;
-  padding:12px 8px!important;
+  padding:10px 7px!important;
   margin:0 auto!important;
-  border:5px solid #C7FF00!important;
+  border:4px solid #C7FF00!important;
   border-radius:50%!important;
   background:#626D68!important;
   box-shadow:0 0 0 3px rgba(199,255,0,.12), inset 0 0 16px rgba(0,0,0,.10)!important;
