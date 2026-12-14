@@ -4262,4 +4262,17 @@ if ('serviceWorker' in navigator) {
 @media(prefers-reduced-motion:no-preference){#inicio .fp-donut{transition:background .35s ease,transform .2s ease!important;}#inicio .fp-donut-card:active .fp-donut{transform:scale(.97);}}
 </style>
 
+
+<style id="fp-v2463-kpi-donut-mas-compactos">
+/* V24.63: reduce el diámetro de los cuatro KPI circulares sin alterar sus cálculos ni su distribución */
+#inicio .heroStat.fp-donut-grid{gap:12px 14px!important;}
+#inicio .heroStat .fp-donut-card{max-width:172px!important;padding:11px 7px 10px!important;gap:3px!important;}
+#inicio .fp-donut{width:clamp(88px,26vw,108px)!important;height:clamp(88px,26vw,108px)!important;margin:0 auto 5px!important;}
+#inicio .fp-donut:before{inset:8px!important;}
+#inicio .fp-donut span{font-size:clamp(19px,5vw,25px)!important;}
+#inicio .fp-donut-card small{font-size:11px!important;}
+#inicio .fp-donut-card strong{font-size:clamp(14px,4vw,18px)!important;}
+#inicio .fp-donut-card span.green,#inicio .fp-donut-card span.orange{font-size:9px!important;}
+@media(max-width:380px){#inicio .heroStat.fp-donut-grid{gap:9px!important;}#inicio .heroStat .fp-donut-card{max-width:158px!important;padding:9px 5px!important;}#inicio .fp-donut{width:88px!important;height:88px!important;}#inicio .fp-donut:before{inset:7px!important;}#inicio .fp-donut span{font-size:19px!important;}}
+</style>
 </body></html>
