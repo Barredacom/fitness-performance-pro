@@ -4,7 +4,7 @@
 <!-- FITNESS PERFORMANCE PRO V24.26 | MATRIZ DE PRUEBAS FUNCIONALES | Base: V24.25 | Sin cambios funcionales en esta etapa -->
 
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FITNESS PERFORMANCE PRO · V24.67 · Registro nutricional compacto</title>
+<title>FITNESS PERFORMANCE PRO · V24.68 · Registro nutricional compacto</title>
 <style>
 :root{--bg:#858F89;--panel:#626D68;--panel2:#505B56;--line:rgba(208,216,209,.28);--text:#FFFFFF;--muted:#D0D8D1;--green:#C7FF00;--lime:#D8FF32;--blue:#B9E9DC;--orange:#C7FF00;--pink:#B9E9DC;--purple:#B9E9DC;--palette-bg:#858F89;--palette-card:#626D68;--palette-surface:#505B56;--palette-lime:#C7FF00;--palette-lime-soft:#D8FF32;--palette-ice:#B9E9DC}
 *{box-sizing:border-box}body{margin:0;background:var(--palette-bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -3586,6 +3586,76 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElement
 }
 </style>
 
+
+<style id="fp-v2468-nutrition-tight-layout">
+/* V24.68: compacta encabezado, márgenes y controles del registro nutricional.
+   Conserva estructura, orden, paleta, IDs, cálculos y eventos de V24.67. */
+#nutricion .nutrition-intel-head{
+  margin:8px 0 9px!important;gap:8px!important;
+  align-items:center!important;
+}
+#nutricion .nutrition-intel-title{gap:9px!important;min-width:0!important;}
+#nutricion .nutrition-intel-icon{
+  width:36px!important;height:36px!important;flex:0 0 36px!important;
+  border-radius:11px!important;font-size:21px!important;
+}
+#nutricion .nutrition-intel-title h2{
+  font-size:clamp(15px,4.2vw,19px)!important;line-height:1.15!important;
+  letter-spacing:.2px!important;
+}
+#nutricion .nutrition-intel-title p{
+  margin:3px 0 0!important;font-size:11px!important;line-height:1.3!important;
+}
+#nutricion .nutrition-intel-chip{
+  padding:5px 9px!important;font-size:8px!important;letter-spacing:.45px!important;
+  line-height:1.2!important;
+}
+#nutricion .nutrition-register-v2464{
+  margin-top:8px!important;padding:9px!important;border-radius:15px!important;
+}
+#nutricion .nutrition-register-v2464>.nutrition-card-kicker{
+  margin:0 0 7px!important;padding:6px 7px!important;
+  font-size:10px!important;letter-spacing:.5px!important;line-height:1.2!important;
+}
+#nutricion .nutrition-register-v2464>.nutrition-card-kicker span{font-size:17px!important;}
+#nutricion .nutrition-form-grid-v2464{gap:7px!important;}
+#nutricion .nutrition-field{font-size:9px!important;gap:4px!important;letter-spacing:.8px!important;}
+#nutricion .nutrition-field select{
+  height:42px!important;min-height:42px!important;padding:6px 9px!important;
+  font-size:12px!important;border-radius:10px!important;
+}
+#nutricion .nutrition-meta-row-v2464{gap:7px!important;}
+#nutricion .nutrition-meta-row-v2464 .date-display-card,
+#nutricion .nutrition-meta-row-v2464 #meal{
+  height:42px!important;min-height:42px!important;max-height:42px!important;
+  font-size:12px!important;border-radius:10px!important;
+}
+#nutricion .nutrition-meta-row-v2464 .date-display-card{padding:4px 6px!important;gap:4px!important;}
+#nutricion .nutrition-meta-row-v2464 .date-display-icon{flex-basis:19px!important;}
+#nutricion .nutrition-meta-row-v2464 .date-display-text{font-size:10px!important;}
+#nutricion .nutrition-quantity-head{margin:0 0 4px!important;}
+#nutricion .nutrition-unit-switch{transform:scale(.84)!important;}
+#nutricion .nutrition-qty-main{min-height:46px!important;grid-template-columns:30px minmax(0,1fr) 30px!important;gap:4px!important;margin:2px 0 4px!important;}
+#nutricion .nutrition-qty-main .nutrition-qty-step,
+#nutricion .nutrition-qty-value{height:42px!important;min-height:42px!important;border-radius:9px!important;}
+#nutricion .nutrition-qty-main .nutrition-qty-step{font-size:17px!important;}
+#nutricion .nutrition-qty-value input{font-size:clamp(22px,6vw,29px)!important;}
+#nutricion .nutrition-qty-presets{margin-top:4px!important;gap:5px!important;}
+#nutricion .nutrition-qty-presets button{height:31px!important;min-height:31px!important;padding:5px 3px!important;font-size:10px!important;}
+#nutricion .nutrition-quantity-range{height:9px!important;margin:8px 0 5px!important;}
+#nutricion .nutrition-range-labels{font-size:9px!important;}
+#nutricion .nutrition-summary-inline-v2464{margin-top:8px!important;padding:9px!important;}
+#nutricion .nutrition-summary-inline-v2464 .nutrition-card-kicker{margin-bottom:7px!important;font-size:10px!important;}
+#nutricion .nutrition-summary-inline-v2464 .nutrition-macro-grid{gap:6px!important;}
+#nutricion .nutrition-summary-inline-v2464 .nutrition-macro{padding:7px 6px!important;border-radius:10px!important;}
+#nutricion .nutrition-summary-inline-v2464 .nutrition-primary-action{min-height:42px!important;height:42px!important;font-size:12px!important;}
+@media(max-width:390px){
+  #nutricion .nutrition-intel-head{margin:6px 0 7px!important;}
+  #nutricion .nutrition-intel-title h2{font-size:15px!important;}
+  #nutricion .nutrition-register-v2464{padding:8px!important;}
+}
+</style>
+
 </body></html>`;
   w.document.open();w.document.write(report);w.document.close();
  };
@@ -4591,6 +4661,76 @@ if ('serviceWorker' in navigator) {
   #nutricion .nutrition-meta-row-v2464{gap:7px!important;}
   #nutricion .nutrition-meta-row-v2464 .date-display-card{padding:6px!important;}
   #nutricion .nutrition-meta-row-v2464 .date-display-text{font-size:clamp(10px,2.8vw,13px)!important;}
+}
+</style>
+
+
+<style id="fp-v2468-nutrition-tight-layout">
+/* V24.68: compacta encabezado, márgenes y controles del registro nutricional.
+   Conserva estructura, orden, paleta, IDs, cálculos y eventos de V24.67. */
+#nutricion .nutrition-intel-head{
+  margin:8px 0 9px!important;gap:8px!important;
+  align-items:center!important;
+}
+#nutricion .nutrition-intel-title{gap:9px!important;min-width:0!important;}
+#nutricion .nutrition-intel-icon{
+  width:36px!important;height:36px!important;flex:0 0 36px!important;
+  border-radius:11px!important;font-size:21px!important;
+}
+#nutricion .nutrition-intel-title h2{
+  font-size:clamp(15px,4.2vw,19px)!important;line-height:1.15!important;
+  letter-spacing:.2px!important;
+}
+#nutricion .nutrition-intel-title p{
+  margin:3px 0 0!important;font-size:11px!important;line-height:1.3!important;
+}
+#nutricion .nutrition-intel-chip{
+  padding:5px 9px!important;font-size:8px!important;letter-spacing:.45px!important;
+  line-height:1.2!important;
+}
+#nutricion .nutrition-register-v2464{
+  margin-top:8px!important;padding:9px!important;border-radius:15px!important;
+}
+#nutricion .nutrition-register-v2464>.nutrition-card-kicker{
+  margin:0 0 7px!important;padding:6px 7px!important;
+  font-size:10px!important;letter-spacing:.5px!important;line-height:1.2!important;
+}
+#nutricion .nutrition-register-v2464>.nutrition-card-kicker span{font-size:17px!important;}
+#nutricion .nutrition-form-grid-v2464{gap:7px!important;}
+#nutricion .nutrition-field{font-size:9px!important;gap:4px!important;letter-spacing:.8px!important;}
+#nutricion .nutrition-field select{
+  height:42px!important;min-height:42px!important;padding:6px 9px!important;
+  font-size:12px!important;border-radius:10px!important;
+}
+#nutricion .nutrition-meta-row-v2464{gap:7px!important;}
+#nutricion .nutrition-meta-row-v2464 .date-display-card,
+#nutricion .nutrition-meta-row-v2464 #meal{
+  height:42px!important;min-height:42px!important;max-height:42px!important;
+  font-size:12px!important;border-radius:10px!important;
+}
+#nutricion .nutrition-meta-row-v2464 .date-display-card{padding:4px 6px!important;gap:4px!important;}
+#nutricion .nutrition-meta-row-v2464 .date-display-icon{flex-basis:19px!important;}
+#nutricion .nutrition-meta-row-v2464 .date-display-text{font-size:10px!important;}
+#nutricion .nutrition-quantity-head{margin:0 0 4px!important;}
+#nutricion .nutrition-unit-switch{transform:scale(.84)!important;}
+#nutricion .nutrition-qty-main{min-height:46px!important;grid-template-columns:30px minmax(0,1fr) 30px!important;gap:4px!important;margin:2px 0 4px!important;}
+#nutricion .nutrition-qty-main .nutrition-qty-step,
+#nutricion .nutrition-qty-value{height:42px!important;min-height:42px!important;border-radius:9px!important;}
+#nutricion .nutrition-qty-main .nutrition-qty-step{font-size:17px!important;}
+#nutricion .nutrition-qty-value input{font-size:clamp(22px,6vw,29px)!important;}
+#nutricion .nutrition-qty-presets{margin-top:4px!important;gap:5px!important;}
+#nutricion .nutrition-qty-presets button{height:31px!important;min-height:31px!important;padding:5px 3px!important;font-size:10px!important;}
+#nutricion .nutrition-quantity-range{height:9px!important;margin:8px 0 5px!important;}
+#nutricion .nutrition-range-labels{font-size:9px!important;}
+#nutricion .nutrition-summary-inline-v2464{margin-top:8px!important;padding:9px!important;}
+#nutricion .nutrition-summary-inline-v2464 .nutrition-card-kicker{margin-bottom:7px!important;font-size:10px!important;}
+#nutricion .nutrition-summary-inline-v2464 .nutrition-macro-grid{gap:6px!important;}
+#nutricion .nutrition-summary-inline-v2464 .nutrition-macro{padding:7px 6px!important;border-radius:10px!important;}
+#nutricion .nutrition-summary-inline-v2464 .nutrition-primary-action{min-height:42px!important;height:42px!important;font-size:12px!important;}
+@media(max-width:390px){
+  #nutricion .nutrition-intel-head{margin:6px 0 7px!important;}
+  #nutricion .nutrition-intel-title h2{font-size:15px!important;}
+  #nutricion .nutrition-register-v2464{padding:8px!important;}
 }
 </style>
 
