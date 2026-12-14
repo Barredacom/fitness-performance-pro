@@ -4,7 +4,7 @@
 <!-- FITNESS PERFORMANCE PRO V24.26 | MATRIZ DE PRUEBAS FUNCIONALES | Base: V24.25 | Sin cambios funcionales en esta etapa -->
 
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FITNESS PERFORMANCE PRO · V24.62 · KPI donut individuales</title>
+<title>FITNESS PERFORMANCE PRO · V24.66 · Registro nutricional minimalista</title>
 <style>
 :root{--bg:#858F89;--panel:#626D68;--panel2:#505B56;--line:rgba(208,216,209,.28);--text:#FFFFFF;--muted:#D0D8D1;--green:#C7FF00;--lime:#D8FF32;--blue:#B9E9DC;--orange:#C7FF00;--pink:#B9E9DC;--purple:#B9E9DC;--palette-bg:#858F89;--palette-card:#626D68;--palette-surface:#505B56;--palette-lime:#C7FF00;--palette-lime-soft:#D8FF32;--palette-ice:#B9E9DC}
 *{box-sizing:border-box}body{margin:0;background:var(--palette-bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -3403,6 +3403,147 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElement
 }
 </style>
 
+
+<style id="fp-v2466-nutrition-minimal-palette">
+/* V24.66: diseño minimalista aprobado para registro nutricional.
+   Mantiene IDs, handlers, cálculos, registros y estructura funcional de V24.65. */
+#nutricion .nutrition-register-v2464{
+  background:#505B56!important;
+  border:1px solid #718078!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.12)!important;
+  border-radius:20px!important;
+  padding:14px!important;
+}
+#nutricion .nutrition-register-v2464>.nutrition-card-kicker{
+  color:#FFFFFF!important;
+  font-size:13px!important;
+  letter-spacing:.7px!important;
+  margin-bottom:14px!important;
+}
+#nutricion .nutrition-register-v2464>.nutrition-card-kicker span{
+  color:#C7FF00!important;
+}
+#nutricion .nutrition-form-grid-v2464{gap:11px!important;}
+#nutricion .nutrition-field{
+  color:#D5DDD8!important;
+  font-size:10px!important;
+  letter-spacing:1px!important;
+  gap:6px!important;
+}
+#nutricion .nutrition-field select,
+#nutricion .nutrition-field input:not([type="date"]){
+  background:#46514C!important;
+  color:#FFFFFF!important;
+  border:1px solid #78847E!important;
+  border-radius:13px!important;
+  box-shadow:none!important;
+}
+#nutricion .nutrition-field select:focus,
+#nutricion .nutrition-field input:focus{
+  border-color:#C7FF00!important;
+  box-shadow:0 0 0 2px rgba(199,255,0,.10)!important;
+}
+#nutricion .nutrition-meta-row-v2464 .date-display-card,
+#nutricion .nutrition-meta-row-v2464 #meal{
+  background:#46514C!important;
+  border:1px solid #78847E!important;
+  color:#FFFFFF!important;
+  box-shadow:none!important;
+}
+#nutricion .nutrition-date-field .date-display-icon{color:#C7FF00!important;}
+#nutricion .nutrition-date-field .date-display-icon svg{
+  stroke:#C7FF00!important;
+}
+#nutricion .nutrition-quantity-head label{color:#D5DDD8!important;}
+#nutricion .nutrition-unit-switch{
+  background:#46514C!important;
+  border:1px solid #78847E!important;
+}
+#nutricion .nutrition-unit-switch button{color:#B8C2BC!important;}
+#nutricion .nutrition-unit-switch button.active{
+  background:#C7FF00!important;
+  color:#202720!important;
+  box-shadow:none!important;
+}
+#nutricion .nutrition-qty-main .nutrition-qty-step{
+  background:#46514C!important;
+  color:#C7FF00!important;
+  border:1px solid #78847E!important;
+  box-shadow:none!important;
+}
+#nutricion .nutrition-qty-value{
+  background:#46514C!important;
+  border:1px solid #78847E!important;
+  box-shadow:none!important;
+}
+#nutricion .nutrition-qty-presets button{
+  background:#46514C!important;
+  color:#FFFFFF!important;
+  border:1px solid #78847E!important;
+  box-shadow:none!important;
+}
+#nutricion .nutrition-qty-presets button.selected{
+  background:#C7FF00!important;
+  color:#202720!important;
+  border-color:#C7FF00!important;
+  box-shadow:none!important;
+}
+#nutricion .nutrition-quantity-range{accent-color:#C7FF00!important;}
+#nutricion .nutrition-range-labels{color:#C5CEC8!important;}
+#nutricion .nutrition-summary-inline-v2464{
+  background:#46514C!important;
+  border:1px solid #78847E!important;
+  box-shadow:none!important;
+  padding:13px!important;
+}
+#nutricion .nutrition-summary-inline-v2464 .nutrition-card-kicker{
+  color:#FFFFFF!important;
+  font-size:12px!important;
+  letter-spacing:.8px!important;
+}
+#nutricion .nutrition-summary-inline-v2464 .nutrition-card-kicker span{
+  color:#C7FF00!important;
+}
+#nutricion .nutrition-summary-inline-v2464 .nutrition-macro-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;
+}
+#nutricion .nutrition-summary-inline-v2464 .nutrition-macro{
+  background:#505B56!important;
+  border:1px solid #78847E!important;
+  border-radius:13px!important;
+  box-shadow:none!important;
+  padding:11px!important;
+  gap:5px!important;
+}
+#nutricion .nutrition-summary-inline-v2464 .nutrition-macro small{
+  color:#D5DDD8!important;
+  font-size:9px!important;
+}
+#nutricion .nutrition-summary-inline-v2464 .nutrition-macro b{
+  color:#FFFFFF!important;
+  font-size:clamp(16px,4vw,20px)!important;
+}
+#nutricion .nutrition-summary-inline-v2464 .nutrition-macro-k b{
+  color:#C7FF00!important;
+}
+#nutricion .nutrition-summary-inline-v2464 .nutrition-primary-action{
+  background:#C7FF00!important;
+  color:#202720!important;
+  border:0!important;
+  border-radius:13px!important;
+  box-shadow:none!important;
+  min-height:52px!important;
+  font-weight:900!important;
+}
+@media(max-width:390px){
+  #nutricion .nutrition-register-v2464{padding:12px!important;}
+  #nutricion .nutrition-meta-row-v2464{gap:7px!important;}
+  #nutricion .nutrition-summary-inline-v2464 .nutrition-macro{padding:9px!important;}
+}
+</style>
+
 </body></html>`;
   w.document.open();w.document.write(report);w.document.close();
  };
@@ -4275,7 +4416,7 @@ if ('serviceWorker' in navigator) {
    <button class="fp-menu-card" data-open-tab="recetario-pro"><span class="fp-menu-icon">✦</span><span class="fp-menu-copy"><b>Recetario PRO</b><small>Recetas y porciones</small></span><span class="fp-menu-arrow">›</span></button>
    <button class="fp-menu-card" data-open-tab="mi-cuenta"><span class="fp-menu-icon">◎</span><span class="fp-menu-copy"><b>Mi cuenta</b><small>Perfil y configuración</small></span><span class="fp-menu-arrow">›</span></button>
   </div>
-  <div class="fp-menu-foot"><span>DISCIPLINA · DATOS · CONSTANCIA</span><span>V24.60</span></div>
+  <div class="fp-menu-foot"><span>DISCIPLINA · DATOS · CONSTANCIA</span><span>V24.66</span></div>
  </div>
 </div>
 <button id="fp-menu-reopen" type="button" aria-label="Volver al menú de secciones"><span>☰</span> MENÚ</button>
