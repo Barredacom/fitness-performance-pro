@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- FITNESS PERFORMANCE PRO V24.78 | MENÚ CRISTAL DIAGONAL | Base: V24.46 -->
+<!-- FITNESS PERFORMANCE PRO V24.82 | SMART UPDATE PRO | Base visual: V24.81 -->
 
 <!-- FITNESS PERFORMANCE PRO V24.26 | MATRIZ DE PRUEBAS FUNCIONALES | Base: V24.25 | Sin cambios funcionales en esta etapa -->
 
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FITNESS PERFORMANCE PRO · V24.78 · Registro nutricional compacto</title>
+<title>FITNESS PERFORMANCE PRO · V24.82 · NEO GLASS ATHLETIC</title>
 <style>
 :root{--bg:#858F89;--panel:#626D68;--panel2:#505B56;--line:rgba(208,216,209,.28);--text:#FFFFFF;--muted:#D0D8D1;--green:#C7FF00;--lime:#D8FF32;--blue:#B9E9DC;--orange:#C7FF00;--pink:#B9E9DC;--purple:#B9E9DC;--palette-bg:#858F89;--palette-card:#626D68;--palette-surface:#505B56;--palette-lime:#C7FF00;--palette-lime-soft:#D8FF32;--palette-ice:#B9E9DC}
 *{box-sizing:border-box}body{margin:0;background:var(--palette-bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -1088,7 +1088,7 @@ body:not(.welcome-dismissed) #fp-welcome-screen{
 <meta name="apple-mobile-web-app-title" content="FITNESS PRO">
 <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<meta name="fp-version" content="V24.81">
+<meta name="fp-version" content="V24.82">
 </head>
 <body>
 
@@ -4515,11 +4515,23 @@ input,select,textarea,button{max-width:100%;min-width:0}
 </script>
 
 <!-- FITNESS PERFORMANCE PRO V24.47 | Menú cinematográfico -->
-<script>
+<script id="fp-pwa-smart-update-v2482">
+/* V24.82: comprobación de actualizaciones sin alterar Supabase ni datos locales. */
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./service-worker.js', { scope: './' })
-      .catch(function (error) { console.warn('No se pudo registrar el modo PWA:', error); });
+  window.addEventListener('load', async function () {
+    try {
+      const registration = await navigator.serviceWorker.register('./service-worker.js', {
+        scope: './',
+        updateViaCache: 'none'
+      });
+      // Comprueba la versión publicada sin recargar ni interrumpir formularios.
+      await registration.update().catch(() => {});
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') registration.update().catch(() => {});
+      });
+    } catch (error) {
+      console.warn('No se pudo registrar/actualizar la PWA:', error);
+    }
   });
 }
 </script>
@@ -4683,7 +4695,7 @@ if ('serviceWorker' in navigator) {
    <button class="fp-menu-card" data-open-tab="recetario-pro"><span class="fp-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span><span class="fp-menu-copy"><b>Recetario PRO</b><small>Recetas y porciones</small></span><span class="fp-menu-arrow">›</span></button>
    <button class="fp-menu-card" data-open-tab="mi-cuenta"><span class="fp-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/><path d="M3 21h18"/></svg></span><span class="fp-menu-copy"><b>Mi cuenta</b><small>Perfil y configuración</small></span><span class="fp-menu-arrow">›</span></button>
   </div>
-  <div class="fp-menu-foot"><span>DISCIPLINA · DATOS · CONSTANCIA</span><span>V24.81</span></div>
+  <div class="fp-menu-foot"><span>DISCIPLINA · DATOS · CONSTANCIA</span><span>V24.82</span></div>
  </div>
 </div>
 <button id="fp-menu-reopen" type="button" aria-label="Volver al menú de secciones"><span>☰</span> MENÚ</button>
