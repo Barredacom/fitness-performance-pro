@@ -2560,8 +2560,8 @@ renderAll();
 try{preview()}catch(e){console.error('Error al inicializar la vista previa nutricional:',e)}
 </script>
 
-<!-- SUPABASE AUTH INTEGRATION -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- SUPABASE AUTH INTEGRATION | V24.85 FIX CARGA NO BLOQUEANTE -->
+<script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
@@ -2646,6 +2646,16 @@ try{preview()}catch(e){console.error('Error al inicializar la vista previa nutri
     status(signedIn ? 'Sesión activa' : (client ? 'Proyecto conectado' : 'Sin configurar'), !!client);
   }
 
+  async function waitForSupabaseLibrary(timeoutMs = 12000) {
+    const startedAt = Date.now();
+    while (typeof window.supabase?.createClient !== 'function') {
+      if (Date.now() - startedAt >= timeoutMs) {
+        throw new Error('No fue posible cargar Supabase desde la red. Comprueba tu conexión e inténtalo nuevamente.');
+      }
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+  }
+
   async function connect() {
     const url = urlInput.value.trim().replace(/\/$/, '');
     const key = keyInput.value.trim();
@@ -2678,12 +2688,12 @@ try{preview()}catch(e){console.error('Error al inicializar la vista previa nutri
       return;
     }
 
-    if (!window.supabase?.createClient) {
-      message('Supabase JS no se cargó. Revisa tu conexión a internet.', true);
-      return;
-    }
-
     try {
+      if (typeof window.supabase?.createClient !== 'function') {
+        message('Conectando con el servicio de autenticación…');
+        await waitForSupabaseLibrary();
+      }
+
       if (authSubscription) {
         authSubscription.unsubscribe();
         authSubscription = null;
