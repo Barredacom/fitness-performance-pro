@@ -4,7 +4,7 @@
 <!-- FITNESS PERFORMANCE PRO V24.26 | MATRIZ DE PRUEBAS FUNCIONALES | Base: V24.25 | Sin cambios funcionales en esta etapa -->
 
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FITNESS PERFORMANCE PRO · V24.72 · Tarjetas Soft Athletic</title>
+<title>FITNESS PERFORMANCE PRO · V24.73 · Gris Salvia Sin Contorno</title>
 <style>
 :root{--bg:#858F89;--panel:#626D68;--panel2:#505B56;--line:rgba(208,216,209,.28);--text:#FFFFFF;--muted:#D0D8D1;--green:#C7FF00;--lime:#D8FF32;--blue:#B9E9DC;--orange:#C7FF00;--pink:#B9E9DC;--purple:#B9E9DC;--palette-bg:#858F89;--palette-card:#626D68;--palette-surface:#505B56;--palette-lime:#C7FF00;--palette-lime-soft:#D8FF32;--palette-ice:#B9E9DC}
 *{box-sizing:border-box}body{margin:0;background:var(--palette-bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -845,7 +845,7 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
 <meta name="apple-mobile-web-app-title" content="FITNESS PRO">
 <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<meta name="fp-version" content="V24.72">
+<meta name="fp-version" content="V24.73">
 </head><body>
 
 
@@ -4886,4 +4886,23 @@ if ('serviceWorker' in navigator) {
 })();
 </script>
 
+
+<style id="fp-v2473-sage-cards-no-outline">
+/* V24.73 — tarjetas KPI del Inicio en gris salvia uniforme y sin contorno. Solo presentación visual. */
+#inicio .heroStat .fp-donut-card,
+#inicio .heroStat .fp-donut-card:hover,
+#inicio .heroStat .fp-donut-card:focus,
+#inicio .heroStat .fp-donut-card:focus-visible{
+  background:#626D68!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+#inicio .heroStat .fp-donut-card:hover{transform:translateY(-1px)!important;}
+#inicio .heroStat .fp-donut-card:active{transform:scale(.992)!important;}
+#inicio .heroStat .fp-donut-card::before,
+#inicio .heroStat .fp-donut-card::after{border:0!important;outline:0!important;box-shadow:none!important;}
+</style>
 </body></html>
