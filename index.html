@@ -3724,21 +3724,25 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElement
 </script>
 
 
-<style id="fp-v2472-dashboard-cards-soft">
-/* V24.72 — suaviza únicamente los cuatro contenedores KPI del Inicio. No modifica datos, cálculos ni navegación. */
+<style id="fp-v2474-dashboard-cards-sage-uniform">
+/* V24.74 — tarjetas KPI del Inicio con el mismo gris salvia del fondo, sin contorno ni efectos que alteren el tono. */
 #inicio .heroStat .fp-donut-card{
-  background:rgba(98,109,104,.34)!important;
-  border:1px solid rgba(208,216,209,.09)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.045)!important;
-  -webkit-backdrop-filter:blur(10px) saturate(108%)!important;
-  backdrop-filter:blur(10px) saturate(108%)!important;
+  background:#858F8A!important;
+  background-color:#858F8A!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
 }
-#inicio .heroStat .fp-donut-card:hover{
-  border-color:rgba(208,216,209,.15)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 5px 16px rgba(0,0,0,.07)!important;
-  transform:translateY(-1px)!important;
+#inicio .heroStat .fp-donut-card:hover,
+#inicio .heroStat .fp-donut-card:focus,
+#inicio .heroStat .fp-donut-card:active{
+  background:#858F8A!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
 }
-#inicio .heroStat .fp-donut-card:active{transform:scale(.992)!important;}
 </style>
 
 </body></html>`;
