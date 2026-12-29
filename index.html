@@ -4909,7 +4909,45 @@ if ('serviceWorker' in navigator) {
 #inicio .heroStat .fp-donut-card::before,
 #inicio .heroStat .fp-donut-card::after{border:0!important;outline:0!important;box-shadow:none!important;}
 </style>
-</body></html>
+</body>
+<style id="fp-v2477-global-soft-glass">
+/* V24.77 — sistema visual unificado para tarjetas y superficies de toda la app.
+   Se excluyen contenedores hero/fotográficos, controles y botones para preservar su función. */
+:root {
+  --fp-glass-sage: rgba(133, 143, 138, .78);
+  --fp-glass-blur: 10px;
+  --fp-glass-radius: 16px;
+}
+/* Superficies de contenido, métricas, paneles y tarjetas de módulos */
+.card, .body-kpi, .nutrition-intel-card, .nutrition-macro,
+.nutrition-meal-mini, .item, .chart, .calendar-cell,
+.shift-selected, .shift-next, .training-adaptive, .fp-modal,
+.nutrition-intel-chip, .nutrition-meal-stack,
+.nutrition-unit-switch, .view-switch,
+[class*="-card"]:not(.heroimg):not(.tp-hero):not([class*="hero"]),
+[class*="-panel"]:not([class*="hero"]) {
+  background: var(--fp-glass-sage) !important;
+  background-color: var(--fp-glass-sage) !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: blur(var(--fp-glass-blur)) saturate(108%) !important;
+  backdrop-filter: blur(var(--fp-glass-blur)) saturate(108%) !important;
+}
+/* Mantener la jerarquía de lectura y el contraste de los datos */
+.card, .body-kpi, .nutrition-intel-card, .nutrition-macro,
+.nutrition-meal-mini, .item, .chart, .calendar-cell,
+.shift-selected, .shift-next, .training-adaptive, .fp-modal {
+  border-radius: var(--fp-glass-radius);
+}
+/* Estados de interacción sin contornos duros ni cambios de color */
+.card:hover, .body-kpi:hover, .nutrition-macro:hover,
+.item:hover, .calendar-cell:hover {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+</style>
+</html>
 
 <style id="fp-v2475-tarjetas-mismo-gris-fondo">
 /* V24.75: las cuatro tarjetas KPI usan exactamente el gris salvia del fondo.
