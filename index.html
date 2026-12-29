@@ -3724,24 +3724,27 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElement
 </script>
 
 
-<style id="fp-v2474-dashboard-cards-sage-uniform">
-/* V24.74 — tarjetas KPI del Inicio con el mismo gris salvia del fondo, sin contorno ni efectos que alteren el tono. */
+<style id="fp-v2478-donut-cards-match-dashboard">
+/* V24.78 — las cuatro tarjetas circulares adoptan el mismo lenguaje visual de las tarjetas KPI inferiores del Dashboard PRO. */
 #inicio .heroStat .fp-donut-card{
-  background:#858F8A!important;
-  background-color:#858F8A!important;
-  border:0!important;
-  outline:0!important;
+  min-width:0!important;
+  padding:14px 12px!important;
+  border:1px solid rgba(185,233,220,.24)!important;
+  border-radius:14px!important;
+  background:linear-gradient(145deg,rgba(80,91,86,.65),rgba(80,91,86,.28))!important;
+  background-color:rgba(80,91,86,.45)!important;
   box-shadow:none!important;
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
+  outline:0!important;
+  -webkit-backdrop-filter:blur(10px)!important;
+  backdrop-filter:blur(10px)!important;
 }
 #inicio .heroStat .fp-donut-card:hover,
 #inicio .heroStat .fp-donut-card:focus,
 #inicio .heroStat .fp-donut-card:active{
-  background:#858F8A!important;
-  border:0!important;
-  outline:0!important;
+  border-color:rgba(185,233,220,.24)!important;
+  background:linear-gradient(145deg,rgba(80,91,86,.65),rgba(80,91,86,.28))!important;
   box-shadow:none!important;
+  outline:0!important;
 }
 </style>
 
