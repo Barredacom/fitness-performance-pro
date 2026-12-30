@@ -1312,7 +1312,7 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
  <dialog id="rp-create-dialog" class="rp-dialog"><form id="rp-create-form"><div class="rp-dialog-head"><h3>Crear mi receta</h3><button type="button" id="rp-close-create" class="rp-x" aria-label="Cerrar">×</button></div><label>Nombre de la receta<input name="name" required maxlength="70" placeholder="Ej.: Panqueques de avena"></label><label>Categoría<select name="category"><option>Desayunos</option><option>Almuerzos</option><option>Cenas</option><option>Snacks</option><option>Postres</option><option>Batidos</option></select></label><label>Ingredientes y cantidades<textarea name="ingredients" required rows="4" placeholder="Avena 50 g, huevo 1 unidad, plátano 80 g"></textarea></label><div class="rp-form-grid"><label>Calorías por porción<input name="kcal" type="number" min="0" step="1" required></label><label>Proteína (g)<input name="protein" type="number" min="0" step="0.1" required></label><label>Carbohidratos (g)<input name="carbs" type="number" min="0" step="0.1" required></label><label>Grasas (g)<input name="fat" type="number" min="0" step="0.1" required></label></div><div class="rp-form-grid"><label>Tiempo (min)<input name="time" type="number" min="0" step="1" value="15"></label><label>Porciones<input name="portions" type="number" min="1" step="1" value="1"></label></div><label>Preparación<textarea name="steps" rows="3" placeholder="Describe los pasos…"></textarea></label><p class="rp-note">Ingresa los valores nutricionales calculados desde las etiquetas o una fuente confiable. La aplicación no inventa macros.</p><button class="rp-primary" type="submit">Guardar receta</button></form></dialog>
  <dialog id="rp-detail-dialog" class="rp-dialog"><div id="rp-detail-content"></div><button type="button" id="rp-close-detail" class="rp-primary">Cerrar</button></dialog>
 </section>
-<div class="footer">FITNESS PERFORMANCE PRO · V24.48 · Menú Cinematic PRO + sincronización</div>
+<div class="footer">FITNESS PERFORMANCE PRO · V24.80 · Menú Cinematic PRO + sincronización</div>
 </main></div>
 <script id="fp-user-storage-v2429">
 /* V24.29: almacenamiento local aislado por UID. No lee ni migra la clave global antigua. */
@@ -4912,6 +4912,32 @@ if ('serviceWorker' in navigator) {
 #inicio .heroStat .fp-donut-card::before,
 #inicio .heroStat .fp-donut-card::after{border:0!important;outline:0!important;box-shadow:none!important;}
 </style>
+
+<style id="fp-v2480-kpi-cards-match-pc-kpi">
+/* V24.80 — los cuatro indicadores circulares usan exactamente el lenguaje visual de .pc-kpi. */
+#inicio .heroStat .fp-donut-card,
+#inicio .heroStat .fp-donut-card:hover,
+#inicio .heroStat .fp-donut-card:focus,
+#inicio .heroStat .fp-donut-card:focus-visible,
+#inicio .heroStat .fp-donut-card:active {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  border: 1px solid rgba(185,233,220,.24) !important;
+  border-radius: 14px !important;
+  background: linear-gradient(145deg,rgba(80,91,86,.65),rgba(80,91,86,.28)) !important;
+  background-color: rgba(80,91,86,.45) !important;
+  background-image: linear-gradient(145deg,rgba(80,91,86,.65),rgba(80,91,86,.28)) !important;
+  box-shadow: none !important;
+  outline: none !important;
+  -webkit-backdrop-filter: blur(10px) saturate(108%) !important;
+  backdrop-filter: blur(10px) saturate(108%) !important;
+}
+#inicio .heroStat .fp-donut-card::after {
+  /* Evita el destello de animación que cubría la superficie de la tarjeta. */
+  pointer-events: none !important;
+}
+</style>
+
 </body>
 <style id="fp-v2477-global-soft-glass">
 /* V24.77 — sistema visual unificado para tarjetas y superficies de toda la app.
@@ -4951,82 +4977,3 @@ if ('serviceWorker' in navigator) {
 }
 </style>
 </html>
-
-<style id="fp-v2475-tarjetas-mismo-gris-fondo">
-/* V24.75: las cuatro tarjetas KPI usan exactamente el gris salvia del fondo.
-   Este bloque se deja al final para prevalecer sobre estilos anteriores. */
-#inicio .heroStat .fp-donut-card,
-#inicio .heroStat .fp-donut-card:hover,
-#inicio .heroStat .fp-donut-card:focus,
-#inicio .heroStat .fp-donut-card:active {
-  background: #858F8A !important;
-  background-color: #858F8A !important;
-  background-image: none !important;
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-#inicio .heroStat .fp-donut-card::before,
-#inicio .heroStat .fp-donut-card::after {
-  content: none !important;
-  display: none !important;
-}
-#inicio .fp-donut:before {
-  background: #858F8A !important;
-}
-</style>
-
-
-<style id="fp-v2476-tarjetas-soft-glass">
-/* V24.76 — transparencia Soft Glass en las cuatro tarjetas KPI del Inicio.
-   Mantiene el gris salvia como base; sin bordes ni sombras. */
-#inicio .heroStat .fp-donut-card,
-#inicio .heroStat .fp-donut-card:hover,
-#inicio .heroStat .fp-donut-card:focus,
-#inicio .heroStat .fp-donut-card:active {
-  background: rgba(133, 143, 138, 0.78) !important;
-  background-color: rgba(133, 143, 138, 0.78) !important;
-  background-image: none !important;
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-  -webkit-backdrop-filter: blur(10px) saturate(108%) !important;
-  backdrop-filter: blur(10px) saturate(108%) !important;
-}
-#inicio .heroStat .fp-donut-card::before,
-#inicio .heroStat .fp-donut-card::after {
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-}
-</style>
-
-
-
-<style id="fp-v2479-exact-pc-kpi-style">
-/* V24.79 — aplicar a los cuatro KPI circulares el mismo tratamiento CSS real de .pc-kpi. */
-#inicio .hero .heroStat > .card.metric.fp-donut-card{
-  box-sizing:border-box!important;
-  min-width:0!important;
-  padding:12px 10px!important;
-  border:1px solid rgba(185,233,220,.24)!important;
-  border-radius:14px!important;
-  background:linear-gradient(145deg,rgba(80,91,86,.65),rgba(80,91,86,.28))!important;
-  background-color:transparent!important;
-  box-shadow:none!important;
-  outline:none!important;
-  -webkit-backdrop-filter:blur(10px)!important;
-  backdrop-filter:blur(10px)!important;
-}
-#inicio .hero .heroStat > .card.metric.fp-donut-card:hover,
-#inicio .hero .heroStat > .card.metric.fp-donut-card:focus,
-#inicio .hero .heroStat > .card.metric.fp-donut-card:active{
-  border:1px solid rgba(185,233,220,.24)!important;
-  border-radius:14px!important;
-  background:linear-gradient(145deg,rgba(80,91,86,.65),rgba(80,91,86,.28))!important;
-  box-shadow:none!important;
-  outline:none!important;
-}
-</style>
