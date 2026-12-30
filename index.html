@@ -4964,4 +4964,69 @@ if ('serviceWorker' in navigator) {
   background-image: none !important;
   border: 0 !important;
   outline: 0 !important;
-  box-shado
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+#inicio .heroStat .fp-donut-card::before,
+#inicio .heroStat .fp-donut-card::after {
+  content: none !important;
+  display: none !important;
+}
+#inicio .fp-donut:before {
+  background: #858F8A !important;
+}
+</style>
+
+
+<style id="fp-v2476-tarjetas-soft-glass">
+/* V24.76 — transparencia Soft Glass en las cuatro tarjetas KPI del Inicio.
+   Mantiene el gris salvia como base; sin bordes ni sombras. */
+#inicio .heroStat .fp-donut-card,
+#inicio .heroStat .fp-donut-card:hover,
+#inicio .heroStat .fp-donut-card:focus,
+#inicio .heroStat .fp-donut-card:active {
+  background: rgba(133, 143, 138, 0.78) !important;
+  background-color: rgba(133, 143, 138, 0.78) !important;
+  background-image: none !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: blur(10px) saturate(108%) !important;
+  backdrop-filter: blur(10px) saturate(108%) !important;
+}
+#inicio .heroStat .fp-donut-card::before,
+#inicio .heroStat .fp-donut-card::after {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+</style>
+
+
+
+<style id="fp-v2479-exact-pc-kpi-style">
+/* V24.79 — aplicar a los cuatro KPI circulares el mismo tratamiento CSS real de .pc-kpi. */
+#inicio .hero .heroStat > .card.metric.fp-donut-card{
+  box-sizing:border-box!important;
+  min-width:0!important;
+  padding:12px 10px!important;
+  border:1px solid rgba(185,233,220,.24)!important;
+  border-radius:14px!important;
+  background:linear-gradient(145deg,rgba(80,91,86,.65),rgba(80,91,86,.28))!important;
+  background-color:transparent!important;
+  box-shadow:none!important;
+  outline:none!important;
+  -webkit-backdrop-filter:blur(10px)!important;
+  backdrop-filter:blur(10px)!important;
+}
+#inicio .hero .heroStat > .card.metric.fp-donut-card:hover,
+#inicio .hero .heroStat > .card.metric.fp-donut-card:focus,
+#inicio .hero .heroStat > .card.metric.fp-donut-card:active{
+  border:1px solid rgba(185,233,220,.24)!important;
+  border-radius:14px!important;
+  background:linear-gradient(145deg,rgba(80,91,86,.65),rgba(80,91,86,.28))!important;
+  box-shadow:none!important;
+  outline:none!important;
+}
+</style>
