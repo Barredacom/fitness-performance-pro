@@ -1312,7 +1312,7 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
  <dialog id="rp-create-dialog" class="rp-dialog"><form id="rp-create-form"><div class="rp-dialog-head"><h3>Crear mi receta</h3><button type="button" id="rp-close-create" class="rp-x" aria-label="Cerrar">×</button></div><label>Nombre de la receta<input name="name" required maxlength="70" placeholder="Ej.: Panqueques de avena"></label><label>Categoría<select name="category"><option>Desayunos</option><option>Almuerzos</option><option>Cenas</option><option>Snacks</option><option>Postres</option><option>Batidos</option></select></label><label>Ingredientes y cantidades<textarea name="ingredients" required rows="4" placeholder="Avena 50 g, huevo 1 unidad, plátano 80 g"></textarea></label><div class="rp-form-grid"><label>Calorías por porción<input name="kcal" type="number" min="0" step="1" required></label><label>Proteína (g)<input name="protein" type="number" min="0" step="0.1" required></label><label>Carbohidratos (g)<input name="carbs" type="number" min="0" step="0.1" required></label><label>Grasas (g)<input name="fat" type="number" min="0" step="0.1" required></label></div><div class="rp-form-grid"><label>Tiempo (min)<input name="time" type="number" min="0" step="1" value="15"></label><label>Porciones<input name="portions" type="number" min="1" step="1" value="1"></label></div><label>Preparación<textarea name="steps" rows="3" placeholder="Describe los pasos…"></textarea></label><p class="rp-note">Ingresa los valores nutricionales calculados desde las etiquetas o una fuente confiable. La aplicación no inventa macros.</p><button class="rp-primary" type="submit">Guardar receta</button></form></dialog>
  <dialog id="rp-detail-dialog" class="rp-dialog"><div id="rp-detail-content"></div><button type="button" id="rp-close-detail" class="rp-primary">Cerrar</button></dialog>
 </section>
-<div class="footer">FITNESS PERFORMANCE PRO · V24.81 · Menú Cinematic PRO + sincronización</div>
+<div class="footer">FITNESS PERFORMANCE PRO · V24.83 · Menú Cinematic PRO + sincronización</div>
 </main></div>
 <script id="fp-user-storage-v2429">
 /* V24.29: almacenamiento local aislado por UID. No lee ni migra la clave global antigua. */
@@ -3744,7 +3744,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElement
   var mo=new MutationObserver(function(){var r=document.getElementById('inicio');if(r&&r.classList.contains('active'))initInicioMotion();});
   mo.observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
 })();
-</script>
+<\/script>
 </body></html>`;
   w.document.open();w.document.write(report);w.document.close();
  };
