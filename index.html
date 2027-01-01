@@ -3992,6 +3992,485 @@ input,select,textarea,button{
 }
 </style>
 
+
+<style id="fpp-v2492-supplement-section-redesign">
+/* V24.92 · Rediseño específico de Suplementación */
+#suplementos{
+  padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important;
+}
+#suplementos .sectionHead{
+  align-items:center;
+  gap:12px;
+  margin:10px 0 22px!important;
+}
+#suplementos .sectionHead h2{
+  margin:0!important;
+  color:var(--fpp-ice)!important;
+  font-size:clamp(23px,5vw,29px)!important;
+  font-weight:700!important;
+  letter-spacing:-.035em!important;
+}
+#suplementos .sectionHead .pill{
+  background:var(--fpp-surface-deep)!important;
+  border:1px solid rgba(185,233,220,.2)!important;
+  border-radius:999px!important;
+  color:var(--fpp-lime)!important;
+  font-size:10px!important;
+  letter-spacing:.07em!important;
+  padding:8px 12px!important;
+}
+#suplementos .supp-dashboard{
+  display:grid;
+  gap:15px!important;
+  margin-top:12px!important;
+}
+#suplementos .supp-overview{
+  gap:10px!important;
+}
+#suplementos .supp-overview-card{
+  min-width:0;
+  padding:14px 15px!important;
+  border:1px solid rgba(185,233,220,.14)!important;
+  border-radius:15px!important;
+  background:var(--fpp-surface)!important;
+  box-shadow:none!important;
+}
+#suplementos .supp-overview-card small{
+  color:var(--fpp-light-gray)!important;
+  font-size:10px!important;
+  letter-spacing:.11em!important;
+  font-weight:650!important;
+}
+#suplementos .supp-overview-card strong{
+  margin-top:7px!important;
+  color:var(--fpp-lime)!important;
+  font-size:clamp(23px,6vw,29px)!important;
+  font-weight:750!important;
+  letter-spacing:-.035em!important;
+  font-variant-numeric:tabular-nums;
+}
+#suplementos .supp-progress-wrap{
+  padding:15px 16px!important;
+  border:1px solid rgba(185,233,220,.14)!important;
+  border-radius:15px!important;
+  background:var(--fpp-surface-deep)!important;
+  box-shadow:none!important;
+}
+#suplementos .supp-progress-head{
+  color:var(--fpp-light-gray)!important;
+  font-size:11px!important;
+  letter-spacing:.08em;
+  font-weight:700!important;
+}
+#suplementos .supp-progress-head b{color:var(--fpp-lime)!important;font-size:15px;}
+#suplementos .supp-progress-track{
+  height:8px!important;
+  background:rgba(208,216,209,.18)!important;
+  margin-top:12px!important;
+}
+#suplementos .supp-progress-fill{
+  background:var(--fpp-lime)!important;
+  box-shadow:none!important;
+}
+#suplementos .supp-list-title,
+#suplementos .supp-history-title{
+  margin:8px 2px 2px!important;
+  color:var(--fpp-lime)!important;
+  font-size:12px!important;
+  letter-spacing:.14em!important;
+  font-weight:750!important;
+}
+#suplementos .supplement-swipe-list{
+  gap:11px!important;
+  margin:4px 0 20px!important;
+}
+#suplementos .supp-swipe-row{
+  display:grid!important;
+  grid-template-columns:44px minmax(0,1fr) minmax(120px,.95fr)!important;
+  gap:11px!important;
+  min-height:72px!important;
+  padding:11px!important;
+  border:1px solid rgba(185,233,220,.16)!important;
+  border-radius:16px!important;
+  background:var(--fpp-surface)!important;
+  box-shadow:none!important;
+}
+#suplementos .supp-swipe-icon{
+  width:42px!important;height:42px!important;
+  border:1px solid rgba(185,233,220,.24)!important;
+  border-radius:13px!important;
+  background:var(--fpp-surface-deep)!important;
+  color:var(--fpp-lime)!important;
+  font-size:20px!important;
+}
+#suplementos .supp-swipe-name{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  gap:4px!important;
+  min-width:0!important;
+}
+#suplementos .supp-swipe-name strong{
+  color:var(--fpp-white)!important;
+  font-size:14px!important;
+  font-weight:650!important;
+  letter-spacing:0!important;
+  white-space:normal!important;
+  line-height:1.25!important;
+}
+#suplementos .supp-swipe-name small{
+  border:0!important;
+  padding:0!important;
+  color:var(--fpp-ice)!important;
+  font-size:11px!important;
+  font-weight:500!important;
+  line-height:1.3!important;
+  white-space:normal!important;
+}
+#suplementos .supp-confirm-track{
+  height:46px!important;
+  padding:3px!important;
+  border:1px solid rgba(199,255,0,.7)!important;
+  border-radius:999px!important;
+  background:var(--fpp-surface-deep)!important;
+  box-shadow:none!important;
+}
+#suplementos .supp-confirm-track:before{
+  background:rgba(199,255,0,.12)!important;
+}
+#suplementos .supp-confirm-thumb{
+  flex:0 0 38px!important;
+  width:38px!important;height:38px!important;
+  background:var(--fpp-lime)!important;
+  color:var(--fpp-surface-deep)!important;
+  box-shadow:none!important;
+  font-size:23px!important;
+}
+#suplementos .supp-confirm-label{
+  padding:0 43px!important;
+  color:var(--fpp-light-gray)!important;
+  font-size:10px!important;
+  font-weight:650!important;
+  letter-spacing:.015em!important;
+  white-space:normal!important;
+  line-height:1.15!important;
+}
+#suplementos .supp-swipe-row.is-confirmed .supp-confirm-track{
+  border-color:var(--fpp-ice)!important;
+  background:rgba(185,233,220,.08)!important;
+}
+#suplementos .supp-swipe-row.is-confirmed .supp-confirm-label{
+  color:var(--fpp-lime)!important;
+}
+#suplementos .supp-hydration-card,
+#suplementos .supp-day-history,
+#suplementos .supp-history-dropdown{
+  border:1px solid rgba(185,233,220,.16)!important;
+  border-radius:16px!important;
+  background:var(--fpp-surface)!important;
+  box-shadow:none!important;
+}
+#suplementos .supp-hydration-card{padding:16px!important;}
+#suplementos .supp-hydration-head h3{color:var(--fpp-white)!important;font-weight:700!important;}
+#suplementos .supp-hydration-kicker{color:var(--fpp-lime)!important;}
+#suplementos .supp-hydration-entry input,
+#suplementos .supp-hydration-entry select,
+#suplementos .supp-water-presets button,
+#suplementos .supp-water-unit-switch{
+  background:var(--fpp-surface-deep)!important;
+}
+#suplementos .supp-water-presets button.active,
+#suplementos .supp-water-unit-switch button.active{
+  background:var(--fpp-lime)!important;
+  color:var(--fpp-surface-deep)!important;
+}
+#suplementos .supp-water-slider{
+  border-color:rgba(185,233,220,.3)!important;
+  background:var(--fpp-surface-deep)!important;
+}
+#suplementos .supp-water-thumb{background:var(--fpp-lime)!important;box-shadow:none!important;}
+#suplementos .supp-day-history,
+#suplementos .supp-history-dropdown{padding:15px!important;}
+#suplementos .supp-history-dropdown summary{color:var(--fpp-white)!important;font-weight:650!important;}
+#suplementos .supp-history-dropdown summary:after{
+  border-color:rgba(185,233,220,.3)!important;
+  color:var(--fpp-ice)!important;
+}
+@media(max-width:600px){
+  #suplementos .supp-overview{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+  #suplementos .supp-swipe-row{
+    grid-template-columns:42px minmax(0,1fr)!important;
+    grid-template-rows:auto 44px!important;
+    gap:9px 11px!important;
+    padding:11px!important;
+  }
+  #suplementos .supp-swipe-icon{grid-column:1;grid-row:1;}
+  #suplementos .supp-swipe-name{grid-column:2;grid-row:1;}
+  #suplementos .supp-confirm-track{
+    grid-column:1/-1!important;
+    grid-row:2!important;
+    width:100%!important;
+    height:42px!important;
+  }
+  #suplementos .supp-confirm-thumb{
+    flex-basis:34px!important;
+    width:34px!important;height:34px!important;
+  }
+  #suplementos .supp-confirm-label{padding:0 42px!important;font-size:11px!important;}
+}
+@media(max-width:360px){
+  #suplementos .supp-overview-card{padding:12px!important;}
+  #suplementos .supp-swipe-row{gap:8px!important;padding:9px!important;}
+}
+</style>
+
+
+<style id="fpp-v2493-global-unified-design">
+/* FITNESS PERFORMANCE PRO · V24.93 · Unificación visual integral */
+:root{
+  --fpp-bg:#858F89;
+  --fpp-surface:#626D68;
+  --fpp-deep:#505B56;
+  --fpp-lime:#C7FF00;
+  --fpp-lime-bright:#D8FF32;
+  --fpp-ice:#B9E9DC;
+  --fpp-white:#FFFFFF;
+  --fpp-muted:#D0D8D1;
+  --fpp-orange:#FFC56C;
+  --fpp-pink:#FF8D9A;
+  --fpp-violet:#D3C5FF;
+  --fpp-card-radius:17px;
+  --fpp-control-radius:11px;
+  --fpp-border:1px solid rgba(185,233,220,.18);
+  --fpp-elevation:none;
+  --fpp-font:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;
+}
+html,body{font-family:var(--fpp-font)!important;}
+body{background:var(--fpp-bg)!important;color:var(--fpp-white);}
+main{min-width:0;}
+.section{color:var(--fpp-white);}
+.section h1,.section h2,.section h3,.section h4{font-family:var(--fpp-font);letter-spacing:-.025em;}
+.section .muted,.section small{color:var(--fpp-muted);}
+.eyebrow,.section .eyebrow,.section .pc-kicker,.section .nutrition-card-kicker,
+.section .tp-shift-kicker,.section .supp-list-title,.section .history-eyebrow{
+  color:var(--fpp-ice);
+  font-weight:700;
+  letter-spacing:.12em;
+}
+
+/* Un único lenguaje de superficies y tarjetas en todos los módulos. */
+.card,.pc-card,.tp-stat,.nutrition-intel-card,.supp-overview-card,
+.supp-progress-wrap,.body-kpi,.body-chart-kpi,.shift-live-card,
+.shift-calendar-card,.history-calendar-panel,.history-analytics,
+.history-kpis,.history-timeline-wrap,.rp-recipes-disclosure,
+.rp-own,.rp-plan,.rp-cook,.rp-dialog{
+  background:var(--fpp-surface)!important;
+  border:var(--fpp-border)!important;
+  border-radius:var(--fpp-card-radius)!important;
+  box-shadow:var(--fpp-elevation)!important;
+}
+.pc-card,.tp-stat,.nutrition-intel-card,.supp-overview-card,
+.supp-progress-wrap,.body-kpi,.body-chart-kpi,.shift-live-card,
+.shift-calendar-card,.history-calendar-panel,.history-analytics,
+.history-kpis,.history-timeline-wrap,.rp-recipes-disclosure{
+  color:var(--fpp-white);
+}
+.pc-card-title,.nutrition-intel-title h2,.tp-stat strong,
+.supp-overview-card strong,.body-kpi strong,.shift-live-main strong,
+.rp-recipes-summary-title{color:var(--fpp-white);}
+.pc-kpi strong,.pc-kpi-value,.nutrition-macro strong,.tp-stat strong,
+.supp-overview-card strong,.body-kpi strong,.body-chart-kpi strong,
+.shift-countdown,.history-kpi-value{font-variant-numeric:tabular-nums;}
+
+/* Encabezados y etiquetas de sección: misma jerarquía. */
+.sectionHead{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:10px;margin:10px 0 18px;
+}
+.sectionHead h2,.tp-hero h2,.nutrition-intel-title h2,
+.rp-heading h2{
+  color:var(--fpp-ice)!important;
+  font-size:clamp(22px,5vw,29px);
+  line-height:1.15;font-weight:700;
+}
+.sectionHead .pill,.nutrition-intel-chip,.nutrition-card-kicker,
+.tp-shift-tag,.history-period-btn{
+  border-radius:999px;
+}
+.sectionHead .pill,.nutrition-intel-chip{
+  background:var(--fpp-deep)!important;
+  border:1px solid rgba(185,233,220,.18)!important;
+  color:var(--fpp-lime)!important;
+}
+
+/* Hero y banners conservan sus imágenes, pero comparten geometría y acabado. */
+.tp-hero,.nutrition-tp-hero,.supplement-hero-banner,
+.history-hero-banner,.body-start-hero{
+  border-radius:22px!important;
+  overflow:hidden;
+}
+.tp-hero,.nutrition-tp-hero{
+  border:var(--fpp-border)!important;
+  background:var(--fpp-deep)!important;
+  box-shadow:none!important;
+}
+.tp-shift-reco{
+  border:1px solid rgba(185,233,220,.16)!important;
+  border-radius:14px!important;
+  background:rgba(80,91,86,.82)!important;
+}
+.tp-shift-title{color:var(--fpp-white)!important;}
+.tp-shift-desc,.tp-shift-note{color:var(--fpp-muted)!important;}
+.tp-shift-tag{
+  background:rgba(185,233,220,.10)!important;
+  border:1px solid rgba(185,233,220,.20)!important;
+  color:var(--fpp-ice)!important;
+}
+
+/* Acciones, campos y controles: radios, contraste y foco uniformes. */
+button,.rp-primary,.nutrition-actions button,.history-data-action{
+  font-family:var(--fpp-font);
+  border-radius:var(--fpp-control-radius);
+}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--fpp-ice)!important;outline-offset:2px;
+}
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),
+select,textarea,#rp-ingredients{
+  font-family:var(--fpp-font);
+  border-radius:var(--fpp-control-radius);
+}
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]):focus,
+select:focus,textarea:focus{
+  border-color:var(--fpp-ice)!important;
+  box-shadow:0 0 0 2px rgba(185,233,220,.12)!important;
+}
+button.primary,.rp-primary,.nutrition-catalog-action{
+  background:var(--fpp-lime)!important;
+  color:var(--fpp-deep)!important;
+  border:1px solid var(--fpp-lime)!important;
+  box-shadow:none!important;font-weight:750!important;
+}
+button.secondary,.history-data-action{
+  background:var(--fpp-deep)!important;
+  color:var(--fpp-ice)!important;
+  border:1px solid rgba(185,233,220,.22)!important;
+  box-shadow:none!important;
+}
+
+/* Inicio / Dashboard */
+#inicio .pc-dashboard{gap:14px;}
+#inicio .pc-card{padding:15px;}
+#inicio .pc-title{color:var(--fpp-white);}
+#inicio .pc-kicker{color:var(--fpp-ice);}
+#inicio .pc-kpi .value,#inicio .pc-kpi strong{color:var(--fpp-lime);}
+
+/* Nutrición */
+#nutricion .nutrition-intel-head{gap:10px;}
+#nutricion .nutrition-intel-card{padding:15px;}
+#nutricion .nutrition-field{color:var(--fpp-muted);}
+#nutricion .nutrition-macro,#nutricion .nutrition-macro-v23{
+  background:var(--fpp-deep)!important;
+  border:1px solid rgba(185,233,220,.14)!important;
+  border-radius:13px!important;
+}
+#nutricion .nutrition-macro strong,#nutricion .nutrition-macro-v23 strong{color:var(--fpp-lime)!important;}
+#nutricion .nutrition-qty-step{border-radius:10px!important;}
+
+/* Entrenamiento */
+#entrenamiento .tp-stat{padding:13px!important;}
+#entrenamiento .tp-stat-icon{color:var(--fpp-ice)!important;}
+#entrenamiento .tp-stat small{color:var(--fpp-muted)!important;}
+#entrenamiento .tp-warm,#entrenamiento .tp-exercises{
+  background:var(--fpp-surface)!important;
+  border:var(--fpp-border)!important;
+  border-radius:var(--fpp-card-radius)!important;
+  box-shadow:none!important;
+}
+#entrenamiento .tp-warm-title,#entrenamiento .tp-list-head{color:var(--fpp-ice)!important;}
+
+/* Suplementación e hidratación */
+#suplementos .supplement-hero-banner{border:var(--fpp-border)!important;}
+#suplementos .supp-overview-card,#suplementos .supp-progress-wrap{box-shadow:none!important;}
+#suplementos .supp-overview-card strong,#suplementos .supp-progress-head b{color:var(--fpp-lime)!important;}
+#suplementos .supp-swipe-row{
+  background:var(--fpp-surface)!important;border:var(--fpp-border)!important;
+  border-radius:15px!important;box-shadow:none!important;
+}
+#suplementos .supp-swipe-icon{background:var(--fpp-deep)!important;color:var(--fpp-lime)!important;}
+#suplementos .supp-confirm-track{box-shadow:none!important;}
+#suplementos .supp-hydration-card,#suplementos .supp-day-history,
+#suplementos .supp-history-dropdown{
+  background:var(--fpp-surface)!important;border:var(--fpp-border)!important;
+  border-radius:15px!important;box-shadow:none!important;
+}
+
+/* Peso y medidas */
+#peso .body-kpi,#peso .body-chart-kpi{padding:14px!important;}
+#peso .body-kpi strong,#peso .body-chart-kpi strong{color:var(--fpp-lime)!important;}
+#peso .body-chart-heading{color:var(--fpp-ice)!important;}
+#peso .body-measure-dialog{border-radius:19px!important;}
+
+/* Turnos */
+#turnos .shift-live-card{padding:16px!important;}
+#turnos .shift-live-kicker,#turnos .shift-countdown-label{color:var(--fpp-ice)!important;}
+#turnos .shift-live-main strong,#turnos .shift-countdown{color:var(--fpp-lime)!important;}
+#turnos .shift-calendar-card{padding:15px!important;}
+#turnos .shift-monthbar{color:var(--fpp-white);}
+#turnos .shift-monthbar button{background:var(--fpp-deep)!important;color:var(--fpp-ice)!important;}
+
+/* Historial */
+#historial .history-hero-banner{border:var(--fpp-border)!important;}
+#historial .history-analytics,#historial .history-calendar-panel{padding:15px!important;}
+#historial .history-period-btn{background:var(--fpp-deep)!important;color:var(--fpp-muted)!important;border:1px solid transparent!important;}
+#historial .history-period-btn.active{background:var(--fpp-lime)!important;color:var(--fpp-deep)!important;}
+#historial .history-eyebrow{color:var(--fpp-ice)!important;}
+
+/* Cuenta y recetario */
+#mi-cuenta .card{padding:15px!important;}
+#mi-cuenta .eyebrow{color:var(--fpp-ice)!important;}
+#recetario-pro .rp-wrap{color:var(--fpp-white);}
+#recetario-pro .rp-recipes-disclosure,#recetario-pro .rp-own{padding:15px!important;}
+#recetario-pro .rp-recipes-summary-title,#recetario-pro .rp-cook-title h3{color:var(--fpp-white)!important;}
+#recetario-pro .rp-kicker,#recetario-pro .rp-step{color:var(--fpp-ice)!important;}
+#recetario-pro .rp-primary{border-radius:12px!important;}
+
+/* Modales compartidos */
+.body-measure-dialog,.measure-history-dialog,.rp-dialog,.fp-modal,
+#measureHistoryModal .card,#historyDataModal .card{
+  border:var(--fpp-border)!important;border-radius:19px!important;
+  box-shadow:0 18px 50px rgba(0,0,0,.24)!important;
+}
+
+/* Menú flotante: conservar la función y evitar que tape el contenido inferior. */
+#suplementos,#historial,#peso,#nutricion,#entrenamiento,#recetario-pro{
+  scroll-margin-bottom:120px;
+}
+@media(max-width:700px){
+  .sectionHead{margin:8px 0 15px;}
+  .pc-card,.tp-stat,.nutrition-intel-card,.supp-overview-card,
+  .supp-progress-wrap,.body-kpi,.body-chart-kpi,.shift-live-card,
+  .shift-calendar-card,.history-calendar-panel,.history-analytics,
+  .history-kpis,.history-timeline-wrap,.rp-recipes-disclosure{
+    border-radius:15px!important;
+  }
+  #suplementos .supp-swipe-row{
+    grid-template-columns:42px minmax(0,1fr)!important;
+    grid-template-rows:auto 42px!important;
+    gap:9px 11px!important;
+  }
+  #suplementos .supp-swipe-icon{grid-column:1;grid-row:1;}
+  #suplementos .supp-swipe-name{grid-column:2;grid-row:1;}
+  #suplementos .supp-confirm-track{grid-column:1/-1!important;grid-row:2!important;width:100%!important;height:42px!important;}
+  #suplementos .supp-confirm-thumb{width:34px!important;height:34px!important;flex-basis:34px!important;}
+  #suplementos .supp-confirm-label{padding:0 42px!important;}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important;}
+}
+</style>
+
 </body></html>`;
   w.document.open();w.document.write(report);w.document.close();
  };
