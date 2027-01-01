@@ -4,7 +4,7 @@
 <!-- FITNESS PERFORMANCE PRO V24.26 | MATRIZ DE PRUEBAS FUNCIONALES | Base: V24.25 | Sin cambios funcionales en esta etapa -->
 
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FITNESS PERFORMANCE PRO · V24.73 · Gris Salvia Sin Contorno</title>
+<title>FITNESS PERFORMANCE PRO · V24.87 · Compatibilidad iPhone</title>
 <style>
 :root{--bg:#858F89;--panel:#626D68;--panel2:#505B56;--line:rgba(208,216,209,.28);--text:#FFFFFF;--muted:#D0D8D1;--green:#C7FF00;--lime:#D8FF32;--blue:#B9E9DC;--orange:#C7FF00;--pink:#B9E9DC;--purple:#B9E9DC;--palette-bg:#858F89;--palette-card:#626D68;--palette-surface:#505B56;--palette-lime:#C7FF00;--palette-lime-soft:#D8FF32;--palette-ice:#B9E9DC}
 *{box-sizing:border-box}body{margin:0;background:var(--palette-bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -4952,4 +4952,134 @@ if ('serviceWorker' in navigator) {
   box-shadow: none !important;
 }
 </style>
+
+<style id="fp-v2487-ios-compatibility">
+/* V24.87 — compatibilidad de visualización e interacción en Safari iPhone.
+   Ajustes de viewport, áreas seguras, controles táctiles y paneles desplazables.
+   No modifica datos, almacenamiento, cálculos, eventos ni navegación. */
+:root{
+  --fp-safe-top:env(safe-area-inset-top,0px);
+  --fp-safe-right:env(safe-area-inset-right,0px);
+  --fp-safe-bottom:env(safe-area-inset-bottom,0px);
+  --fp-safe-left:env(safe-area-inset-left,0px);
+}
+html{
+  min-height:100%;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+  scroll-padding-top:12px;
+  overscroll-behavior-x:none;
+}
+body{
+  min-height:100vh;
+  min-height:100svh;
+  max-width:100%;
+  -webkit-tap-highlight-color:transparent;
+  overscroll-behavior-x:none;
+}
+button,a,[role="button"],input[type="checkbox"],input[type="radio"],select{
+  -webkit-tap-highlight-color:transparent;
+}
+button,a,[role="button"]{
+  touch-action:manipulation;
+}
+input,select,textarea{
+  max-width:100%;
+  min-width:0;
+}
+img,svg,video,canvas{
+  max-width:100%;
+}
+.shell{
+  min-height:100vh;
+  min-height:100svh;
+}
+.fp-modal-backdrop{
+  box-sizing:border-box;
+  padding:
+    max(12px,var(--fp-safe-top))
+    max(12px,var(--fp-safe-right))
+    max(12px,var(--fp-safe-bottom))
+    max(12px,var(--fp-safe-left));
+}
+.fp-modal{
+  max-height:calc(100vh - 24px);
+  max-height:calc(100svh - 24px);
+  max-height:calc(100dvh - 24px);
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+@media(max-width:900px){
+  .shell{min-height:100vh;min-height:100svh;}
+  .side{
+    height:auto!important;
+    min-height:0;
+    padding-top:max(10px,var(--fp-safe-top))!important;
+    padding-left:max(10px,var(--fp-safe-left))!important;
+    padding-right:max(10px,var(--fp-safe-right))!important;
+  }
+  main{
+    padding-left:max(10px,var(--fp-safe-left))!important;
+    padding-right:max(10px,var(--fp-safe-right))!important;
+    padding-bottom:max(14px,var(--fp-safe-bottom))!important;
+    min-width:0;
+  }
+  .nav{
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;
+    scrollbar-width:none;
+  }
+  .nav::-webkit-scrollbar{display:none;}
+  .calendar,.calendar-wrap,.days-wrap,table{
+    -webkit-overflow-scrolling:touch;
+  }
+}
+@media(max-width:600px){
+  /* Safari iOS evita el zoom automático al enfocar campos con 16px o más. */
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,textarea{
+    font-size:16px!important;
+  }
+  button{
+    min-height:42px;
+  }
+  input[type="checkbox"],input[type="radio"]{
+    min-width:20px;
+    min-height:20px;
+    flex:0 0 auto;
+  }
+  .fp-modal{
+    width:100%;
+    max-width:560px;
+    max-height:calc(100vh - 24px);
+    max-height:calc(100svh - 24px);
+    max-height:calc(100dvh - 24px);
+    padding:clamp(14px,4vw,22px);
+  }
+  /* Evita que el contenido ancho fuerce desplazamiento horizontal de toda la app. */
+  .section,.card,.item,.chart,.fp-modal{
+    min-width:0;
+    max-width:100%;
+  }
+  .section{overflow-wrap:anywhere;}
+}
+@media(max-width:380px){
+  main{padding-left:8px!important;padding-right:8px!important;}
+  .side{padding-left:8px!important;padding-right:8px!important;}
+}
+@media(orientation:landscape) and (max-height:500px){
+  .fp-modal{
+    max-height:calc(100vh - 16px);
+    max-height:calc(100dvh - 16px);
+    overflow-y:auto;
+  }
+}
+@supports(padding:max(0px)){
+  body{padding-left:0;padding-right:0;}
+}
+@supports(height:100dvh){
+  .shell{min-height:100dvh;}
+}
+</style>
+
 </html>
