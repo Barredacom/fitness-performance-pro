@@ -1002,8 +1002,12 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
         <div class="nutrition-macro nutrition-macro-v23"><small>GRASAS</small><b id="previewF">0 g</b></div>
         <b id="previewCF" style="display:none">0 / 0 g</b>
       </div>
-      <div class="nutrition-actions nutrition-actions-v22">
-        <button class="nutrition-primary-action" type="button" onclick="addFoodToMeal()">＋ AGREGAR ALIMENTO</button>
+      <div class="nutrition-food-swipe-wrap" id="nutritionFoodSwipeWrap" aria-label="Desliza para agregar el alimento">
+        <div class="nutrition-food-swipe-track" id="nutritionFoodSwipeTrack">
+          <div class="nutrition-food-swipe-progress" id="nutritionFoodSwipeProgress"></div>
+          <div class="nutrition-food-swipe-copy" id="nutritionFoodSwipeCopy"><span class="nutrition-food-swipe-title">DESLIZA PARA AGREGAR</span><span class="nutrition-food-swipe-subtitle">Desliza a la derecha para añadir este alimento</span></div>
+          <button type="button" class="nutrition-food-swipe-thumb" id="nutritionFoodSwipe" aria-label="Desliza a la derecha para agregar el alimento"><span>››</span></button>
+        </div>
       </div>
     </div>
   </div>
@@ -1331,7 +1335,7 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
  <dialog id="rp-create-dialog" class="rp-dialog"><form id="rp-create-form"><div class="rp-dialog-head"><h3>Crear mi receta</h3><button type="button" id="rp-close-create" class="rp-x" aria-label="Cerrar">×</button></div><label>Nombre de la receta<input name="name" required maxlength="70" placeholder="Ej.: Panqueques de avena"></label><label>Categoría<select name="category"><option>Desayunos</option><option>Almuerzos</option><option>Cenas</option><option>Snacks</option><option>Postres</option><option>Batidos</option></select></label><label>Ingredientes y cantidades<textarea name="ingredients" required rows="4" placeholder="Avena 50 g, huevo 1 unidad, plátano 80 g"></textarea></label><div class="rp-form-grid"><label>Calorías por porción<input name="kcal" type="number" min="0" step="1" required></label><label>Proteína (g)<input name="protein" type="number" min="0" step="0.1" required></label><label>Carbohidratos (g)<input name="carbs" type="number" min="0" step="0.1" required></label><label>Grasas (g)<input name="fat" type="number" min="0" step="0.1" required></label></div><div class="rp-form-grid"><label>Tiempo (min)<input name="time" type="number" min="0" step="1" value="15"></label><label>Porciones<input name="portions" type="number" min="1" step="1" value="1"></label></div><label>Preparación<textarea name="steps" rows="3" placeholder="Describe los pasos…"></textarea></label><p class="rp-note">Ingresa los valores nutricionales calculados desde las etiquetas o una fuente confiable. La aplicación no inventa macros.</p><button class="rp-primary" type="submit">Guardar receta</button></form></dialog>
  <dialog id="rp-detail-dialog" class="rp-dialog"><div id="rp-detail-content"></div><button type="button" id="rp-close-detail" class="rp-primary">Cerrar</button></dialog>
 </section>
-<div class="footer">FITNESS PERFORMANCE PRO · V24.83 · Menú Cinematic PRO + sincronización</div>
+<div class="footer">FITNESS PERFORMANCE PRO · V24.99 · Menú Cinematic PRO + sincronización</div>
 </main></div>
 <script id="fp-user-storage-v2429">
 /* V24.29: almacenamiento local aislado por UID. No lee ni migra la clave global antigua. */
@@ -4979,6 +4983,737 @@ section#nutricion section.nutrition-draft-card-v22 .nutrition-draft-total-v22{
   box-shadow:none!important;
 }
 </style>
+
+
+<style id="fpp-v2497-meal-prep-reorganization">
+/* V24.97 · Reorganización del panel de comida en preparación */
+#nutricion .nutrition-draft-shell-v2323{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:12px!important;
+  padding:16px!important;
+  background:#505B56!important;
+  background-image:none!important;
+  border:1px solid rgba(185,233,220,.18)!important;
+  border-radius:18px!important;
+  box-shadow:none!important;
+}
+#nutricion .nutrition-draft-shell-v2323 > .nutrition-card-kicker{
+  min-height:40px!important;
+  margin:0!important;
+  padding:0 4px!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  color:#FFFFFF!important;
+  font-size:13px!important;
+  letter-spacing:.09em!important;
+}
+#nutricion .nutrition-draft-shell-v2323 > .nutrition-card-kicker span{
+  color:#C7FF00!important;
+}
+#nutricion .nutrition-draft-shell-v2323 > section.nutrition-draft-card-v22{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-areas:
+    "heading count"
+    "list list"
+    "total total"
+    "swipe swipe"!important;
+  align-items:center!important;
+  gap:12px 10px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+#nutricion .nutrition-draft-card-v22 > .nutrition-draft-heading-v22{
+  grid-area:heading!important;
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  color:#B9E9DC!important;
+  font-size:10px!important;
+  line-height:1.3!important;
+  letter-spacing:.12em!important;
+}
+#nutricion .nutrition-draft-card-v22 > .nutrition-draft-heading-v22 > span:first-child{
+  color:#B9E9DC!important;
+}
+#nutricion .nutrition-draft-card-v22 > .nutrition-draft-heading-v22 .nutrition-draft-count-v22{
+  display:none!important;
+}
+#nutricion .nutrition-draft-card-v22 > #mealDraftList{
+  grid-area:list!important;
+  display:grid!important;
+  gap:8px!important;
+  min-height:52px!important;
+  width:100%!important;
+  margin:0!important;
+  padding:12px!important;
+  background:#626D68!important;
+  background-image:none!important;
+  border:1px solid rgba(185,233,220,.13)!important;
+  border-radius:12px!important;
+  color:#FFFFFF!important;
+  box-shadow:none!important;
+}
+#nutricion .nutrition-draft-card-v22 > #mealDraftList:empty::before{
+  content:"Todavía no hay alimentos en esta comida. Agrégalos desde el formulario superior."!important;
+  display:block!important;
+  padding:2px!important;
+  color:#D0D8D1!important;
+  background:transparent!important;
+  border:0!important;
+  font-size:12px!important;
+  line-height:1.45!important;
+}
+#nutricion .nutrition-draft-card-v22 > #mealDraftList .item{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:10px!important;
+  padding:10px 11px!important;
+  background:#505B56!important;
+  border:1px solid rgba(185,233,220,.13)!important;
+  border-radius:10px!important;
+  color:#FFFFFF!important;
+}
+#nutricion .nutrition-draft-card-v22 > #mealDraftList .item small{
+  color:#B9E9DC!important;
+}
+#nutricion .nutrition-draft-card-v22 > .nutrition-draft-total-v22{
+  grid-area:total!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:8px!important;
+  flex-wrap:wrap!important;
+  margin:0!important;
+  padding:2px 1px 0!important;
+  border:0!important;
+  background:transparent!important;
+}
+#nutricion .nutrition-draft-card-v22 > .nutrition-draft-total-v22 > span{
+  color:#B9E9DC!important;
+  font-size:9px!important;
+  letter-spacing:.09em!important;
+}
+#nutricion .nutrition-draft-card-v22 > .nutrition-draft-total-v22 > strong{
+  color:#C7FF00!important;
+  font-size:clamp(13px,3.6vw,16px)!important;
+  text-align:right!important;
+}
+#nutricion .nutrition-draft-card-v22 > .nutrition-meal-swipe-wrap{
+  grid-area:swipe!important;
+  width:100%!important;
+  margin:0!important;
+}
+#nutricion .nutrition-draft-card-v22 .nutrition-meal-swipe-track{
+  min-height:62px!important;
+  padding:6px!important;
+  background:#626D68!important;
+  background-image:none!important;
+  border:1px solid rgba(185,233,220,.2)!important;
+  border-radius:13px!important;
+  box-shadow:none!important;
+}
+#nutricion .nutrition-draft-card-v22 .nutrition-meal-swipe-copy{
+  color:#FFFFFF!important;
+}
+#nutricion .nutrition-draft-card-v22 .nutrition-meal-swipe-title{
+  color:#C7FF00!important;
+  font-size:10px!important;
+  letter-spacing:.1em!important;
+}
+#nutricion .nutrition-draft-card-v22 .nutrition-meal-swipe-subtitle{
+  color:#D0D8D1!important;
+  font-size:11px!important;
+}
+#nutricion .nutrition-draft-card-v22 .nutrition-meal-swipe-thumb{
+  width:46px!important;
+  height:46px!important;
+  background:#505B56!important;
+  border:1px solid #B9E9DC!important;
+  color:#C7FF00!important;
+  box-shadow:none!important;
+}
+@media(max-width:600px){
+  #nutricion .nutrition-draft-shell-v2323{padding:14px!important;gap:10px!important;}
+  #nutricion .nutrition-draft-card-v22{gap:10px!important;}
+  #nutricion .nutrition-draft-card-v22 > #mealDraftList{padding:11px!important;}
+  #nutricion .nutrition-draft-total-v22{align-items:flex-start!important;}
+}
+</style>
+
+
+<style id="fpp-v2498-nutrition-full-redesign">
+/* FITNESS PERFORMANCE PRO V24.99 · Deslizador para agregar alimento */
+#nutricion{
+  --nut-bg:#858F89;
+  --nut-card:#626D68;
+  --nut-deep:#505B56;
+  --nut-lime:#C7FF00;
+  --nut-mint:#B9E9DC;
+  --nut-white:#FFFFFF;
+  --nut-muted:#D0D8D1;
+  display:block!important;
+  padding-bottom:28px!important;
+}
+#nutricion > .training-pro-shell{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:18px!important;
+  max-width:100%!important;
+  padding:0!important;
+  margin:0!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+/* 1. Encabezado y recomendación */
+#nutricion .nutrition-tp-hero{
+  position:relative!important;
+  display:flex!important;
+  align-items:flex-end!important;
+  min-height:190px!important;
+  margin:0!important;
+  padding:20px!important;
+  overflow:hidden!important;
+  border:1px solid rgba(185,233,220,.18)!important;
+  border-radius:20px!important;
+  background:linear-gradient(125deg,#303A35 0%,#505B56 68%,#626D68 100%)!important;
+  box-shadow:none!important;
+}
+#nutricion .nutrition-tp-hero .tp-hero-copy{
+  position:relative!important;
+  z-index:1!important;
+  width:100%!important;
+}
+#nutricion .nutrition-tp-hero h2{
+  margin:0 0 12px!important;
+  color:#FFFFFF!important;
+  font-size:clamp(25px,6vw,34px)!important;
+  font-weight:800!important;
+  letter-spacing:-.035em!important;
+}
+#nutricion .nutrition-tp-hero .tp-shift-reco{
+  max-width:620px!important;
+  padding:13px 14px!important;
+  background:rgba(80,91,86,.78)!important;
+  border:1px solid rgba(185,233,220,.18)!important;
+  border-radius:14px!important;
+  box-shadow:none!important;
+}
+#nutricion .tp-shift-kicker{
+  color:#C7FF00!important;
+  font-size:9px!important;
+  font-weight:800!important;
+  letter-spacing:.13em!important;
+}
+#nutricion .tp-shift-title{
+  margin-top:5px!important;
+  color:#FFFFFF!important;
+  font-size:14px!important;
+  font-weight:750!important;
+}
+#nutricion .tp-shift-desc,#nutricion .tp-shift-note{
+  color:#D0D8D1!important;
+  font-size:11px!important;
+  line-height:1.45!important;
+}
+#nutricion .tp-shift-tags{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:7px!important;
+  margin:10px 0!important;
+}
+#nutricion .tp-shift-tag{
+  padding:6px 9px!important;
+  color:#C7FF00!important;
+  background:#303A35!important;
+  border:1px solid rgba(199,255,0,.25)!important;
+  border-radius:999px!important;
+  font-size:10px!important;
+  font-weight:700!important;
+}
+/* 2. Cabecera funcional del módulo */
+#nutricion .nutrition-intel-head{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:10px!important;
+  margin:0!important;
+  padding:0 2px!important;
+}
+#nutricion .nutrition-intel-title{gap:10px!important;}
+#nutricion .nutrition-intel-icon{
+  width:38px!important;height:38px!important;
+  border:1px solid rgba(185,233,220,.22)!important;
+  border-radius:12px!important;
+  background:#505B56!important;
+  color:#C7FF00!important;
+  box-shadow:none!important;
+  font-size:21px!important;
+}
+#nutricion .nutrition-intel-title h2{
+  color:#FFFFFF!important;
+  font-size:clamp(16px,4vw,20px)!important;
+  font-weight:800!important;
+  letter-spacing:.01em!important;
+}
+#nutricion .nutrition-intel-title p{
+  margin-top:2px!important;
+  color:#D0D8D1!important;
+  font-size:11px!important;
+}
+#nutricion .nutrition-intel-chip{
+  padding:7px 9px!important;
+  border:1px solid rgba(185,233,220,.18)!important;
+  background:#505B56!important;
+  color:#C7FF00!important;
+  font-size:8px!important;
+  letter-spacing:.06em!important;
+}
+/* 3. Formulario de registro: una tarjeta, campos agrupados */
+#nutricion .nutrition-register-v2464{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:14px!important;
+  margin:0!important;
+  padding:16px!important;
+  background:#626D68!important;
+  background-image:none!important;
+  border:1px solid rgba(185,233,220,.2)!important;
+  border-radius:18px!important;
+  box-shadow:none!important;
+}
+#nutricion .nutrition-register-v2464 > .nutrition-card-kicker{
+  display:flex!important;
+  align-items:center!important;
+  gap:8px!important;
+  margin:0!important;
+  padding:0 0 10px!important;
+  border-bottom:1px solid rgba(185,233,220,.17)!important;
+  color:#FFFFFF!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  letter-spacing:.1em!important;
+}
+#nutricion .nutrition-register-v2464 > .nutrition-card-kicker span{color:#C7FF00!important;}
+#nutricion .nutrition-form-grid-v2464{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto!important;
+  gap:13px!important;
+  min-width:0!important;
+  overflow:visible!important;
+}
+#nutricion .nutrition-form-grid-v2464 .nutrition-field,
+#nutricion .nutrition-form-grid-v2464 label{
+  min-width:0!important;
+  color:#B9E9DC!important;
+  font-size:10px!important;
+  font-weight:800!important;
+  letter-spacing:.08em!important;
+}
+#nutricion .nutrition-meta-row-v2464{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  gap:10px!important;
+  min-width:0!important;
+}
+#nutricion .nutrition-form-grid-v2464 select,
+#nutricion .nutrition-form-grid-v2464 input:not([type=range]),
+#nutricion .nutrition-form-grid-v2464 .date-display-card{
+  width:100%!important;
+  min-width:0!important;
+  min-height:48px!important;
+  margin-top:6px!important;
+  padding:10px 12px!important;
+  border:1px solid rgba(185,233,220,.2)!important;
+  border-radius:11px!important;
+  background:#505B56!important;
+  color:#FFFFFF!important;
+  box-shadow:none!important;
+  font-size:14px!important;
+  font-weight:650!important;
+}
+#nutricion .nutrition-form-grid-v2464 .date-display-card{
+  display:flex!important;
+  align-items:center!important;
+  gap:8px!important;
+}
+#nutricion .nutrition-form-grid-v2464 .date-display-icon{color:#C7FF00!important;}
+#nutricion .nutrition-form-grid-v2464 .nutrition-quantity-field{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:10px!important;
+  padding:12px!important;
+  background:#505B56!important;
+  border:1px solid rgba(185,233,220,.16)!important;
+  border-radius:13px!important;
+}
+#nutricion .nutrition-quantity-head{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:8px!important;
+}
+#nutricion .nutrition-unit-switch{
+  display:flex!important;
+  gap:3px!important;
+  padding:3px!important;
+  border-radius:999px!important;
+  background:#626D68!important;
+}
+#nutricion .nutrition-unit-switch button{
+  min-width:34px!important;
+  min-height:30px!important;
+  padding:4px 8px!important;
+  border:0!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#D0D8D1!important;
+  font-size:11px!important;
+  font-weight:750!important;
+}
+#nutricion .nutrition-unit-switch button.active{
+  background:#B9E9DC!important;
+  color:#303A35!important;
+}
+#nutricion .nutrition-qty-main{
+  display:grid!important;
+  grid-template-columns:42px minmax(0,1fr) 42px!important;
+  gap:7px!important;
+  align-items:center!important;
+}
+#nutricion .nutrition-qty-step{
+  min-height:44px!important;
+  border:1px solid rgba(185,233,220,.18)!important;
+  border-radius:10px!important;
+  background:#626D68!important;
+  color:#C7FF00!important;
+  font-size:21px!important;
+  font-weight:800!important;
+}
+#nutricion .nutrition-qty-value{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:7px!important;
+  min-height:44px!important;
+  padding:3px 8px!important;
+  border:1px solid rgba(185,233,220,.2)!important;
+  border-radius:10px!important;
+  background:#626D68!important;
+}
+#nutricion .nutrition-qty-value input{
+  width:100%!important;
+  min-height:36px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  color:#FFFFFF!important;
+  text-align:center!important;
+  font-size:25px!important;
+  font-weight:800!important;
+}
+#nutricion .nutrition-qty-value span{color:#C7FF00!important;font-weight:800!important;}
+#nutricion .nutrition-qty-presets{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:7px!important;
+}
+#nutricion .nutrition-qty-presets button{
+  min-height:38px!important;
+  padding:6px 3px!important;
+  border:1px solid rgba(185,233,220,.16)!important;
+  border-radius:9px!important;
+  background:#626D68!important;
+  color:#FFFFFF!important;
+  font-size:11px!important;
+  font-weight:750!important;
+}
+#nutricion .nutrition-qty-presets button.selected{
+  border-color:#C7FF00!important;
+  background:#C7FF00!important;
+  color:#303A35!important;
+}
+#nutricion .nutrition-quantity-range{width:100%!important;accent-color:#C7FF00!important;}
+#nutricion .nutrition-range-labels{display:flex!important;justify-content:space-between!important;color:#B9E9DC!important;font-size:10px!important;}
+/* 4. Aporte nutricional como resumen compacto de cuatro métricas */
+#nutricion .nutrition-summary-inline-v2464{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:12px!important;
+  margin:0!important;
+  padding:13px!important;
+  background:#505B56!important;
+  border:1px solid rgba(185,233,220,.18)!important;
+  border-radius:14px!important;
+  box-shadow:none!important;
+}
+#nutricion .nutrition-summary-inline-v2464 > .nutrition-card-kicker{
+  margin:0!important;
+  color:#B9E9DC!important;
+  font-size:10px!important;
+  letter-spacing:.1em!important;
+}
+#nutricion .nutrition-macro-grid-v23{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;
+}
+#nutricion .nutrition-macro-v23{
+  min-width:0!important;
+  padding:10px!important;
+  background:#626D68!important;
+  border:1px solid rgba(185,233,220,.15)!important;
+  border-radius:10px!important;
+  box-shadow:none!important;
+}
+#nutricion .nutrition-macro-v23 small{
+  display:block!important;
+  margin-bottom:5px!important;
+  color:#B9E9DC!important;
+  font-size:9px!important;
+  font-weight:800!important;
+  letter-spacing:.1em!important;
+}
+#nutricion .nutrition-macro-v23 b{
+  color:#FFFFFF!important;
+  font-size:clamp(17px,4.5vw,21px)!important;
+  font-weight:800!important;
+}
+#nutricion .nutrition-actions-v22{margin:0!important;}
+#nutricion .nutrition-primary-action{
+  width:100%!important;
+  min-height:48px!important;
+  border:0!important;
+  border-radius:11px!important;
+  background:#C7FF00!important;
+  color:#303A35!important;
+  box-shadow:none!important;
+  font-size:13px!important;
+  font-weight:850!important;
+  letter-spacing:.04em!important;
+}
+/* 5. Control nutricional: acordeón limpio, sin sobrecargar el formulario */
+#nutricion .nutrition-control-panel{
+  margin:0!important;
+  border:1px solid rgba(185,233,220,.2)!important;
+  border-radius:12px!important;
+  background:#505B56!important;
+  box-shadow:none!important;
+}
+#nutricion .nutrition-control-panel summary{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:10px!important;
+  min-height:44px!important;
+  padding:10px 12px!important;
+  color:#B9E9DC!important;
+  font-size:10px!important;
+  font-weight:800!important;
+  letter-spacing:.07em!important;
+}
+#nutricion .nutrition-control-content{padding:10px!important;}
+/* 6. Comida en preparación: una superficie continua */
+#nutricion .nutrition-draft-shell-v2323{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:12px!important;
+  margin:0!important;
+  padding:15px!important;
+  background:#626D68!important;
+  border:1px solid rgba(185,233,220,.2)!important;
+  border-radius:18px!important;
+  box-shadow:none!important;
+}
+#nutricion .nutrition-draft-shell-v2323 > .nutrition-card-kicker{
+  margin:0!important;
+  padding:0 0 10px!important;
+  border-bottom:1px solid rgba(185,233,220,.16)!important;
+  background:transparent!important;
+  color:#FFFFFF!important;
+  font-size:12px!important;
+  letter-spacing:.1em!important;
+}
+#nutricion .nutrition-draft-shell-v2323 > .nutrition-card-kicker span{color:#C7FF00!important;}
+#nutricion .nutrition-draft-shell-v2323 .nutrition-draft-card-v22{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:11px!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+#nutricion .nutrition-draft-heading-v22{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  margin:0!important;
+  color:#B9E9DC!important;
+  font-size:10px!important;
+  letter-spacing:.1em!important;
+}
+#nutricion .nutrition-draft-count-v22{
+  display:grid!important;
+  place-items:center!important;
+  min-width:30px!important;height:30px!important;
+  border:1px solid rgba(185,233,220,.18)!important;
+  border-radius:50%!important;
+  background:#505B56!important;
+  color:#C7FF00!important;
+}
+#nutricion #mealDraftList{
+  min-height:54px!important;
+  padding:11px!important;
+  border:1px solid rgba(185,233,220,.14)!important;
+  border-radius:11px!important;
+  background:#505B56!important;
+  color:#D0D8D1!important;
+}
+#nutricion .nutrition-draft-total-v22{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:8px!important;
+  margin:0!important;
+  padding:4px 0!important;
+  background:transparent!important;
+  border:0!important;
+}
+#nutricion .nutrition-draft-total-v22 > span{color:#B9E9DC!important;font-size:9px!important;letter-spacing:.08em!important;}
+#nutricion .nutrition-draft-total-v22 > strong{color:#C7FF00!important;font-size:clamp(13px,3.5vw,16px)!important;text-align:right!important;}
+#nutricion .nutrition-meal-swipe-wrap{margin:0!important;}
+#nutricion .nutrition-meal-swipe-track{
+  min-height:62px!important;
+  background:#505B56!important;
+  border:1px solid rgba(185,233,220,.2)!important;
+  border-radius:12px!important;
+  box-shadow:none!important;
+}
+#nutricion .nutrition-meal-swipe-title{color:#C7FF00!important;font-size:10px!important;letter-spacing:.1em!important;}
+#nutricion .nutrition-meal-swipe-subtitle{color:#D0D8D1!important;font-size:10px!important;}
+#nutricion .nutrition-meal-swipe-thumb{
+  width:46px!important;
+  background:#626D68!important;
+  border:1px solid #B9E9DC!important;
+  color:#C7FF00!important;
+  box-shadow:none!important;
+}
+/* 7. Catálogo: acciones claras y consistentes */
+#nutricion .nutrition-catalog-shell-v2323{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:12px!important;
+  margin:0!important;
+  padding:15px!important;
+  background:#626D68!important;
+  border:1px solid rgba(185,233,220,.2)!important;
+  border-radius:18px!important;
+  box-shadow:none!important;
+}
+#nutricion .nutrition-catalog-shell-v2323 > .nutrition-card-kicker{
+  margin:0!important;
+  padding:0 0 10px!important;
+  border-bottom:1px solid rgba(185,233,220,.16)!important;
+  background:transparent!important;
+  color:#FFFFFF!important;
+  font-size:12px!important;
+  letter-spacing:.1em!important;
+}
+#nutricion .nutrition-catalog-shell-v2323 > .nutrition-card-kicker span{color:#C7FF00!important;}
+#nutricion .nutrition-catalog-actions-v22{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:9px!important;
+  margin:0!important;
+}
+#nutricion .nutrition-catalog-action{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:7px!important;
+  min-width:0!important;
+  min-height:48px!important;
+  padding:9px!important;
+  border:1px solid rgba(185,233,220,.2)!important;
+  border-radius:11px!important;
+  background:#505B56!important;
+  color:#FFFFFF!important;
+  box-shadow:none!important;
+  font-size:11px!important;
+  font-weight:750!important;
+  text-align:center!important;
+}
+#nutricion .nutrition-catalog-action svg{width:17px!important;height:17px!important;fill:none!important;stroke:#C7FF00!important;stroke-width:1.8!important;}
+#nutricion .nutrition-catalog-action:first-child{border-color:rgba(199,255,0,.35)!important;}
+/* Espaciado y adaptación móvil */
+#nutricion .nutrition-intel-card + .nutrition-intel-card{margin-top:0!important;}
+#nutricion .nutrition-intel-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+@media(max-width:600px){
+  #nutricion > .training-pro-shell{gap:14px!important;}
+  #nutricion .nutrition-tp-hero{min-height:0!important;padding:15px!important;border-radius:17px!important;}
+  #nutricion .nutrition-register-v2464{padding:13px!important;gap:12px!important;}
+  #nutricion .nutrition-meta-row-v2464{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px!important;}
+  #nutricion .nutrition-summary-inline-v2464{padding:11px!important;}
+  #nutricion .nutrition-draft-shell-v2323,#nutricion .nutrition-catalog-shell-v2323{padding:13px!important;}
+  #nutricion .nutrition-catalog-actions-v22{grid-template-columns:1fr!important;}
+}
+@media(max-width:360px){
+  #nutricion .nutrition-meta-row-v2464{grid-template-columns:1fr!important;}
+  #nutricion .nutrition-intel-chip{display:none!important;}
+}
+</style>
+
+
+<style id="fpp-v2499-food-swipe">
+#nutricion .nutrition-food-swipe-wrap{margin:0!important;width:100%!important;}
+#nutricion .nutrition-food-swipe-track{position:relative!important;display:flex!important;align-items:center!important;min-height:66px!important;padding:6px!important;overflow:hidden!important;touch-action:pan-y!important;user-select:none!important;-webkit-user-select:none!important;background:#505B56!important;border:1px solid rgba(185,233,220,.22)!important;border-radius:13px!important;box-shadow:none!important;}
+#nutricion .nutrition-food-swipe-progress{position:absolute!important;inset:5px auto 5px 5px!important;width:var(--food-swipe-progress,0%)!important;border-radius:9px!important;background:rgba(199,255,0,.14)!important;pointer-events:none!important;transition:width .05s linear!important;}
+#nutricion .nutrition-food-swipe-copy{position:absolute!important;inset:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;padding:0 70px!important;text-align:center!important;pointer-events:none!important;}
+#nutricion .nutrition-food-swipe-title{color:#C7FF00!important;font-size:clamp(10px,2.7vw,13px)!important;font-weight:900!important;letter-spacing:1.25px!important;}
+#nutricion .nutrition-food-swipe-subtitle{color:#D0D8D1!important;font-size:clamp(9px,2.5vw,11px)!important;line-height:1.35!important;}
+#nutricion .nutrition-food-swipe-thumb{position:absolute!important;left:6px!important;top:6px!important;bottom:6px!important;width:52px!important;min-height:0!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;border:1px solid #B9E9DC!important;border-radius:10px!important;background:#626D68!important;color:#C7FF00!important;font-size:23px!important;font-weight:900!important;box-shadow:none!important;cursor:grab!important;touch-action:none!important;z-index:2!important;transition:left .08s linear,transform .16s ease,background .18s ease,color .18s ease!important;}
+#nutricion .nutrition-food-swipe-thumb:active{cursor:grabbing!important;transform:scale(.97)!important;}
+#nutricion .nutrition-food-swipe-track.is-unlocked{border-color:#C7FF00!important;}
+#nutricion .nutrition-food-swipe-track.is-unlocked .nutrition-food-swipe-thumb{background:#C7FF00!important;color:#505B56!important;}
+#nutricion .nutrition-food-swipe-track.is-completed .nutrition-food-swipe-title{color:#C7FF00!important;}
+@media(max-width:520px){#nutricion .nutrition-food-swipe-track{min-height:62px!important;}#nutricion .nutrition-food-swipe-copy{padding:0 62px!important;}#nutricion .nutrition-food-swipe-title{font-size:9px!important;letter-spacing:1px!important;}#nutricion .nutrition-food-swipe-subtitle{font-size:9px!important;}#nutricion .nutrition-food-swipe-thumb{width:48px!important;}}
+@media(prefers-reduced-motion:reduce){#nutricion .nutrition-food-swipe-thumb,#nutricion .nutrition-food-swipe-copy,#nutricion .nutrition-food-swipe-progress{transition:none!important;}}
+</style>
+<script id="fpp-v2499-food-swipe-handler">
+(function(){
+ const knob=document.getElementById('nutritionFoodSwipe'),track=document.getElementById('nutritionFoodSwipeTrack'),copy=document.getElementById('nutritionFoodSwipeCopy');
+ if(!knob||!track||knob.dataset.ready==='1')return;knob.dataset.ready='1';
+ let dragging=false,startX=0,startLeft=6,pointerId=null,busy=false;const edge=6,knobWidth=52;
+ function maxLeft(){return Math.max(edge,track.clientWidth-knobWidth-edge)}
+ function setLeft(left){const max=maxLeft(),x=Math.max(edge,Math.min(max,left));knob.style.left=x+'px';const pct=max===edge?0:(x-edge)/(max-edge)*100;track.style.setProperty('--food-swipe-progress',pct+'%');knob.setAttribute('aria-valuenow',String(Math.round(pct)));return pct}
+ function reset(){dragging=false;pointerId=null;track.classList.remove('is-dragging','is-unlocked');knob.style.left=edge+'px';track.style.setProperty('--food-swipe-progress','0%');knob.setAttribute('aria-valuenow','0')}
+ function down(e){if(busy||dragging||e.pointerType==='mouse'&&e.button!==0)return;dragging=true;pointerId=e.pointerId;startX=e.clientX;startLeft=parseFloat(knob.style.left)||edge;track.classList.add('is-dragging');knob.style.transition='none';if(e.cancelable)e.preventDefault()}
+ function move(e){if(!dragging||(pointerId!==null&&e.pointerId!==pointerId))return;setLeft(startLeft+e.clientX-startX);if(e.cancelable)e.preventDefault()}
+ function end(e){if(!dragging||(pointerId!==null&&e.pointerId!==pointerId))return;const pct=setLeft(parseFloat(knob.style.left)||edge);if(e&&e.cancelable)e.preventDefault();if(pct>=94)finish();else reset()}
+ function finish(){if(busy)return;busy=true;dragging=false;pointerId=null;track.classList.remove('is-dragging');setLeft(maxLeft());track.classList.add('is-unlocked');const before=(window.mealDraft||[]).length;try{if(typeof window.addFoodToMeal==='function')window.addFoodToMeal();else throw new Error('No está disponible la función para agregar alimentos');const after=(window.mealDraft||[]).length;if(after>before){track.classList.add('is-completed');if(copy)copy.innerHTML='<span class="nutrition-food-swipe-title">✓ ALIMENTO AGREGADO</span><span class="nutrition-food-swipe-subtitle">Ya forma parte de la comida en preparación</span>';}else{if(copy)copy.innerHTML='<span class="nutrition-food-swipe-title">NO SE PUDO AGREGAR</span><span class="nutrition-food-swipe-subtitle">Revisa el alimento y la cantidad</span>';}}catch(err){console.error('Error al agregar alimento:',err);if(copy)copy.innerHTML='<span class="nutrition-food-swipe-title">NO SE PUDO AGREGAR</span><span class="nutrition-food-swipe-subtitle">Intenta nuevamente</span>';}setTimeout(()=>{if(copy)copy.innerHTML='<span class="nutrition-food-swipe-title">DESLIZA PARA AGREGAR</span><span class="nutrition-food-swipe-subtitle">Desliza a la derecha para añadir este alimento</span>';track.classList.remove('is-completed');reset();busy=false},1100)}
+ knob.addEventListener('pointerdown',down);document.addEventListener('pointermove',move,{passive:false});document.addEventListener('pointerup',end);document.addEventListener('pointercancel',e=>{if(dragging&&(pointerId===null||e.pointerId===pointerId))reset()});knob.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='End'){e.preventDefault();finish()}});window.addEventListener('resize',()=>{if(!dragging&&!busy)setLeft(edge)});setLeft(edge);
+})();
+</script>
 
 </body></html>`;
   w.document.open();w.document.write(report);w.document.close();
