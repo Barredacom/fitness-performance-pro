@@ -7257,3 +7257,39 @@ img,svg,video,canvas{
 .fp-personal-food-delete-v2508{align-self:stretch;flex:0 0 0;width:0;min-width:0;overflow:hidden;opacity:0;padding:0;border:0;border-radius:10px;background:#9f3434;color:#fff;font-size:11px;font-weight:800;transition:flex-basis .2s ease,width .2s ease,opacity .2s ease,margin .2s ease}
 .fp-personal-food-item-v2501.is-swiped .fp-personal-food-delete-v2508{flex-basis:76px;width:76px;opacity:1;margin-left:2px;padding:8px;border:1px solid #c66a6a}
 </style>
+
+
+<style id="fp-v2510-product-card-compact">
+/* V25.10: tarjetas de alimentos ajustadas al contenido real */
+#fpPersonalFoodList.fp-personal-food-list-v2501{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:12px!important;
+}
+#fpPersonalFoodList .fp-personal-food-item-v2501{
+  box-sizing:border-box!important;
+  display:flex!important;
+  align-items:center!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  padding:14px 16px!important;
+  margin:0!important;
+  gap:12px!important;
+}
+#fpPersonalFoodList .fp-personal-food-info-v2501{
+  flex:1 1 auto!important;
+  min-width:0!important;
+}
+#fpPersonalFoodList .fp-personal-food-symbol-v2501{
+  width:38px!important;
+  height:38px!important;
+  flex:0 0 38px!important;
+}
+#fpPersonalFoodList .fp-personal-food-edit-v2501,
+#fpPersonalFoodList .fp-personal-food-delete-v2508{
+  flex:0 0 auto!important;
+  align-self:center!important;
+}
+</style>
