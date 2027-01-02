@@ -999,12 +999,8 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
     <div><span class="fp-nutrition-eyebrow">TU BIBLIOTECA PERSONAL</span><h3>Catálogo de alimentos</h3><p>Guarda tus productos una vez y reutilízalos en tus comidas.</p></div>
     <span class="fp-nutrition-heading-icon" aria-hidden="true">▤</span>
   </div>
-  <div class="fp-catalog-search-v2501">
-    <span aria-hidden="true">⌕</span>
-    <input id="fpCatalogFilter" type="search" placeholder="Buscar por alimento o marca…" oninput="renderPersonalFoodCatalog()">
-  </div>
   <div class="fp-catalog-actions-v2501">
-    <button type="button" class="fp-catalog-action-v2501 primary" onclick="toggleFoodCatalog(true,'create')"><span>＋</span><b>Agregar alimento</b><small>Ingreso manual o búsqueda de producto</small></button>
+    <button type="button" class="fp-catalog-action-v2501 primary" onclick="toggleFoodCatalog(true,'create')"><span>＋</span><b>Agregar alimento</b><small>Ingreso manual</small></button>
     <button type="button" class="fp-catalog-action-v2501" onclick="openFoodPhotoCapture()"><span>▧</span><b>Fotografiar etiqueta</b><small>Leer datos de la tabla nutricional</small></button>
   </div>
   <div class="fp-catalog-list-head-v2501"><div><h4>Mis productos</h4><span id="fpCatalogCount">Cargando catálogo…</span></div><button type="button" onclick="openEditFoodCatalog()">Editar productos</button></div>
@@ -1463,13 +1459,13 @@ function toggleFoodCatalog(show,mode='create'){
    $('customFoodTitle').innerHTML=editing?'<span class="fp-edit-mark" aria-hidden="true">✎</span> Editar alimento personalizado':'＋ Crear alimento personalizado';
    $('catalogSaveButton').textContent=editing?'Guardar cambios':'Guardar alimento';
    $('catalogEditPickerWrap').hidden=!editing;
-   $('catalogSearchWrap').hidden=editing;
+   
    if(!editing){editingCustomFoodKey=null;clearCatalogForm();}
    const cu=$('catalogUnit');if(cu)cu.value=customFoodUnit;
    setCustomFoodUnit(customFoodUnit);syncCustomQuantity();
  }else{
    editingCustomFoodKey=null;modal.dataset.mode='create';
-   $('catalogEditPickerWrap').hidden=true;$('catalogSearchWrap').hidden=false;
+   $('catalogEditPickerWrap').hidden=true;
  }
 }
 function openEditFoodCatalog(){
@@ -1526,7 +1522,12 @@ function loadCustomFoodForEdit(key){
  $('catalogName').value=item.n||'';$('catalogK').value=Number(item.k)||0;$('catalogP').value=Number(item.p)||0;$('catalogC').value=Number(item.c)||0;$('catalogF').value=Number(item.f)||0;$('catalogUnit').value=item.unit||'g';$('catalogUnitWeight').value=Number(item.unitWeight)||'';setCustomFoodUnit(item.unit||'g');
 }
 
+let fpCatalogSaveInProgress=false;
 function saveCatalogFood(){
+ if(fpCatalogSaveInProgress)return;
+ fpCatalogSaveInProgress=true;
+ const saveButton=$('catalogSaveButton');
+ if(saveButton)saveButton.disabled=true;
  const modal=$('customFoodModal');
  try{
   if(!modal)throw new Error('No se encontró el formulario del catálogo.');
@@ -1540,14 +1541,22 @@ function saveCatalogFood(){
    if(!el||el.value===''||!Number.isFinite(v)||v<0)throw new Error('Completa calorías, proteínas, carbohidratos y grasas con valores iguales o mayores a 0.');
   }
   const k=Number($('catalogK').value),p=Number($('catalogP').value),c=Number($('catalogC').value),f=Number($('catalogF').value);
-  const key=editingCustomFoodKey||('custom_'+Date.now());
   const unit=customFoodUnit==='ml'?'ml':'g';
   const unitWeight=Math.max(0,Number($('catalogUnitWeight')?.value)||0);
-  const item={key,n,k,p,c,f,unit,unitWeight};
   let list=JSON.parse(window.fpUserStorageGet('fp_custom_foods_v1')||'[]');
   if(!Array.isArray(list))list=[];
-  const idx=list.findIndex(x=>String(x.key)===String(key));
-  if(idx>=0)list[idx]=item;else list.push(item);
+  const normalizedName=n.trim().toLocaleLowerCase().replace(/\\s+/g,' ');
+  const duplicateIndex=list.findIndex(x=>String(x.key)===String(editingCustomFoodKey||'') || (String(x.n||'').trim().toLocaleLowerCase().replace(/\\s+/g,' ')===normalizedName && (x.unit==='ml'?'ml':'g')===unit));
+  const key=duplicateIndex>=0?list[duplicateIndex].key:(editingCustomFoodKey||('custom_'+Date.now()));
+  const item={key,n,k,p,c,f,unit,unitWeight};
+  if(duplicateIndex>=0)list[duplicateIndex]=item;else list.push(item);
+  // Eliminar duplicados previos con el mismo nombre y unidad.
+  const savedSeen=new Set();
+  list=list.filter(x=>{
+    const sig=String(x.n||'').trim().toLocaleLowerCase().replace(/\\s+/g,' ')+'|'+(x.unit==='ml'?'ml':'g');
+    if(savedSeen.has(sig))return false;
+    savedSeen.add(sig);return true;
+  });
   // Persist first. Do not close or clear the form if storage fails.
   window.fpUserStorageSet('fp_custom_foods_v1',JSON.stringify(list));
   // El alimento se persiste en el catálogo personal sin acceder a la variable foods.
@@ -1562,6 +1571,9 @@ function saveCatalogFood(){
  }catch(err){
   console.error('Error al guardar alimento en el catálogo personal:',err);
   alert(err?.message||'No se pudo guardar el alimento. Revisa los datos e inténtalo nuevamente.');
+ }finally{
+  fpCatalogSaveInProgress=false;
+  if(saveButton)saveButton.disabled=false;
  }
 }
 
@@ -6973,14 +6985,31 @@ if ('serviceWorker' in navigator) {
 function renderPersonalFoodCatalog(){
  const box=document.getElementById('fpPersonalFoodList'),count=document.getElementById('fpCatalogCount'),empty=document.getElementById('fpCatalogEmpty');
  if(!box)return;
- let list=[];try{list=JSON.parse(window.fpUserStorageGet('fp_custom_foods_v1')||'[]');if(!Array.isArray(list))list=[];}catch(e){}
- const q=(document.getElementById('fpCatalogFilter')?.value||'').trim().toLowerCase();
- const filtered=list.filter(x=>[x.n,x.brand,x.category].join(' ').toLowerCase().includes(q));
+ let list=[];
+ try{
+  list=JSON.parse(window.fpUserStorageGet('fp_custom_foods_v1')||'[]');
+  if(!Array.isArray(list))list=[];
+ }catch(e){}
+ // Consolidar registros repetidos por nombre normalizado y unidad; conserva el primero.
+ const seen=new Set();
+ const unique=[];
+ list.forEach(item=>{
+  const normalizedName=String(item.n||'').trim().toLocaleLowerCase().replace(/\\s+/g,' ');
+  const normalizedUnit=item.unit==='ml'?'ml':'g';
+  const signature=normalizedName+'|'+normalizedUnit;
+  if(!normalizedName||seen.has(signature))return;
+  seen.add(signature);
+  unique.push(item);
+ });
+ if(unique.length!==list.length){
+  try{window.fpUserStorageSet('fp_custom_foods_v1',JSON.stringify(unique));list=unique;}
+  catch(e){console.warn('No se pudieron depurar productos repetidos',e);}
+ }else list=unique;
  if(count)count.textContent=list.length+' producto'+(list.length===1?'':'s')+' guardado'+(list.length===1?'':'s');
- box.innerHTML=filtered.map(x=>`<article class="fp-personal-food-item-v2501"><span class="fp-personal-food-symbol-v2501" aria-hidden="true">◈</span><div class="fp-personal-food-info-v2501"><b>${escCatalog(x.n)}</b><small>${escCatalog(x.brand||'Producto personal')} · Base por 100 ${x.unit==='ml'?'ml':'g'}</small><div class="fp-personal-food-macros-v2501">${Number(x.k)||0} kcal · P ${Number(x.p)||0} g · C ${Number(x.c)||0} g · G ${Number(x.f)||0} g</div></div><button class="fp-personal-food-edit-v2501" type="button" onclick="editPersonalCatalogFood('${String(x.key).replace(/'/g,"\\'")}')">Editar</button><button class="fp-personal-food-delete-v2508" type="button" onclick="deletePersonalCatalogFood('${String(x.key).replace(/'/g,"\\'")}')">Eliminar</button></article>`).join('');
- if(empty)empty.hidden=filtered.length>0;
- if(!filtered.length&&empty){empty.hidden=false;empty.querySelector('b').textContent=q?'No encontramos coincidencias':'Tu catálogo está esperando sus primeros productos';}
+ box.innerHTML=list.map(x=>`<article class="fp-personal-food-item-v2501"><span class="fp-personal-food-symbol-v2501" aria-hidden="true">◈</span><div class="fp-personal-food-info-v2501"><b>${escCatalog(x.n)}</b><small>${escCatalog(x.brand||'Producto personal')} · Base por 100 ${x.unit==='ml'?'ml':'g'}</small><div class="fp-personal-food-macros-v2501">${Number(x.k)||0} kcal · P ${Number(x.p)||0} g · C ${Number(x.c)||0} g · G ${Number(x.f)||0} g</div></div><button class="fp-personal-food-edit-v2501" type="button" onclick="editPersonalCatalogFood('${String(x.key).replace(/'/g,"\\'")}')">Editar</button><button class="fp-personal-food-delete-v2508" type="button" onclick="deletePersonalCatalogFood('${String(x.key).replace(/'/g,"\\'")}')">Eliminar</button></article>`).join('');
+ if(empty)empty.hidden=list.length>0;
 }
+
 function deletePersonalCatalogFood(key){
  if(!key||!window.confirm('¿Eliminar este alimento de tu catálogo personal?'))return;
  try{
