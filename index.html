@@ -1446,7 +1446,7 @@ function renderMealMiniSummary(){
 function tab(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));const nutritionBtn=document.getElementById('nutritionDrawerButton');if(nutritionBtn)nutritionBtn.classList.toggle('visible',id==='nutricion');if(id!=='nutricion'&&document.getElementById('nutritionControlPanel')?.open)window.fpCloseNutritionDrawer?.();}
 
 // Catálogo personal persistente
-const CUSTOM_FOODS_KEY='fp_custom_foods_v1';
+var CUSTOM_FOODS_KEY='fp_custom_foods_v1';
 var customFoodUnit='g';
 var editingCustomFoodKey=null;
 function setCustomFoodUnit(unit){customFoodUnit=unit==='ml'?'ml':'g';const label=$('catalogUnitWeight');if(label)label.placeholder=customFoodUnit==='ml'?'Ej. 591 ml por botella':'Ej. 30 g por unidad';}
