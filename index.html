@@ -3,8 +3,9 @@
 
 <!-- FITNESS PERFORMANCE PRO V24.26 | MATRIZ DE PRUEBAS FUNCIONALES | Base: V24.25 | Sin cambios funcionales en esta etapa -->
 
+<!-- V25.00: sección Nutrición despejada; se conserva exactamente el banner. La lógica y datos existentes se mantienen para la reconstrucción posterior. -->
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FITNESS PERFORMANCE PRO · V24.90 · Historial Analítico</title>
+<title>FITNESS PERFORMANCE PRO · V25.00 · Nutrición limpia</title>
 <style>
 :root{--bg:#858F89;--panel:#626D68;--panel2:#505B56;--line:rgba(208,216,209,.28);--text:#FFFFFF;--muted:#D0D8D1;--green:#C7FF00;--lime:#D8FF32;--blue:#B9E9DC;--orange:#C7FF00;--pink:#B9E9DC;--purple:#B9E9DC;--palette-bg:#858F89;--palette-card:#626D68;--palette-surface:#505B56;--palette-lime:#C7FF00;--palette-lime-soft:#D8FF32;--palette-ice:#B9E9DC}
 *{box-sizing:border-box}body{margin:0;background:var(--palette-bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -952,91 +953,7 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
 <div class="training-pro-shell">
 <div class="tp-hero nutrition-tp-hero"><div class="tp-hero-copy"><h2>Nutrición</h2><div class="tp-shift-reco"><div class="tp-shift-kicker">RECOMENDACIÓN SEGÚN TURNO</div><div class="tp-shift-title">Alimentación equilibrada y sostenida</div><div class="tp-shift-desc">Organiza tus comidas según tu jornada y prioriza energía, saciedad y recuperación.</div><div class="tp-shift-tags"><span class="tp-shift-tag">Objetivo: 1.800–2.000 kcal</span><span class="tp-shift-tag">Proteína: 120–130 g/día</span></div><div class="tp-shift-note">Hidratación constante y comidas de buena calidad durante el día.</div></div></div>
 </div>
-
-  <div class="nutrition-intel-head">
-    <div class="nutrition-intel-title"><span class="nutrition-intel-icon">✦</span><div><h2>NUTRICIÓN INTELIGENTE</h2><p>Registro y cálculo nutricional en tiempo real</p></div></div>
-    <span class="nutrition-intel-chip">ALIMENTO + GRAMOS → MACROS</span>
-  </div>
-
-  <div class="nutrition-intel-card nutrition-register-v2464">
-    <div class="nutrition-card-kicker"><span>＋</span> REGISTRAR ALIMENTACIÓN</div>
-    <div class="nutrition-form-grid nutrition-form-grid-v2464">
-      <label class="nutrition-field nutrition-field-wide">ALIMENTO
-        <select id="food"></select>
-      </label>
-      <div class="nutrition-meta-row-v2464">
-        <label class="nutrition-field nutrition-date-field">FECHA
-          <div class="date-display-card" id="dateDisplayCard" role="button" tabindex="0" aria-label="Seleccionar fecha">
-            <span class="date-display-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 2v4M17 2v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2Z"/><path d="M7 13h2M12 13h2M7 17h2M12 17h2"/></svg></span>
-            <span class="date-display-divider" aria-hidden="true"></span>
-            <span class="date-display-text" id="dateDisplayText">Nov 15, 2026</span>
-            <input id="foodDate" type="date" onchange="updateDateDisplay();renderMealMiniSummary()" aria-label="Seleccionar fecha">
-          </div>
-        </label>
-        <label class="nutrition-field nutrition-meal-field">COMIDA
-          <select id="meal"><option>Desayuno</option><option>Almuerzo</option><option>Cena</option><option>Colación</option></select>
-        </label>
-      </div>
-      <div class="nutrition-field nutrition-quantity-field">
-        <div class="nutrition-quantity-head"><label for="grams" id="quantityLabel">CANTIDAD</label><div class="nutrition-unit-switch" role="group" aria-label="Unidad de cantidad"><button type="button" class="active" id="unitGrams" aria-pressed="true" onclick="setNutritionUnit('g')">g</button><button type="button" id="unitMl" aria-pressed="false" onclick="setNutritionUnit('ml')">ml</button><button type="button" id="unitPieces" aria-pressed="false" onclick="setNutritionUnit('unit')">ud</button></div></div>
-        <div class="nutrition-qty-main"><button type="button" class="nutrition-qty-step" onclick="adjustNutritionQty(-1)" aria-label="Disminuir cantidad">−</button><div class="nutrition-qty-value"><input id="grams" type="number" value="100" min="1" max="1000" step="1" inputmode="decimal" aria-label="Cantidad de alimento"><span id="nutritionQtyUnit">g</span></div><button type="button" class="nutrition-qty-step" onclick="adjustNutritionQty(1)" aria-label="Aumentar cantidad">＋</button></div>
-        <div class="nutrition-qty-presets" id="nutritionQtyPresets"><button type="button" onclick="setNutritionQtyPreset(50)">50 <span>g</span></button><button type="button" class="selected" onclick="setNutritionQtyPreset(100)">100 <span>g</span></button><button type="button" onclick="setNutritionQtyPreset(150)">150 <span>g</span></button><button type="button" onclick="setNutritionQtyPreset(200)">200 <span>g</span></button></div>
-        <input id="quantityRange" class="nutrition-quantity-range" type="range" min="1" max="1000" step="1" value="100" aria-label="Ajustar cantidad de alimento">
-        <div class="nutrition-range-labels"><span>1</span><span>1000</span></div>
-      </div>
-      <details class="nutrition-control-panel" id="nutritionControlPanel">
-        <summary><span>⌁ CONTROL NUTRICIONAL · COMIDAS DEL DÍA</span><span class="nutrition-panel-chevron">⌄</span></summary>
-        <div class="nutrition-control-content" aria-live="polite">
-          <div class="nutrition-goal-circles" id="nutritionGoalCircles"></div>
-          <div class="nutrition-trend-chart" id="nutritionTrendChart" aria-live="polite"></div>
-          <div class="nutrition-meals-list" id="nutritionMealsList"></div>
-        </div>
-      </details>
-    </div>
-    <div class="nutrition-intel-card nutrition-summary-card-v2323 nutrition-summary-inline-v2464">
-      <div class="nutrition-card-kicker"><span>⌁</span> APORTE NUTRICIONAL</div>
-      <div class="nutrition-macro-grid nutrition-macro-grid-v23">
-        <div class="nutrition-macro nutrition-macro-v23"><small>CALORÍAS</small><b id="previewK">0 kcal</b></div>
-        <div class="nutrition-macro nutrition-macro-v23"><small>PROTEÍNA</small><b id="previewP">0 g</b></div>
-        <div class="nutrition-macro nutrition-macro-v23"><small>CARBOHIDRATOS</small><b id="previewC">0 g</b></div>
-        <div class="nutrition-macro nutrition-macro-v23"><small>GRASAS</small><b id="previewF">0 g</b></div>
-        <b id="previewCF" style="display:none">0 / 0 g</b>
-      </div>
-      <div class="nutrition-food-swipe-wrap" id="nutritionFoodSwipeWrap" aria-label="Desliza para agregar el alimento">
-        <div class="nutrition-food-swipe-track" id="nutritionFoodSwipeTrack">
-          <div class="nutrition-food-swipe-progress" id="nutritionFoodSwipeProgress"></div>
-          <div class="nutrition-food-swipe-copy" id="nutritionFoodSwipeCopy"><span class="nutrition-food-swipe-title">DESLIZA PARA AGREGAR</span><span class="nutrition-food-swipe-subtitle">Desliza a la derecha para añadir este alimento</span></div>
-          <button type="button" class="nutrition-food-swipe-thumb" id="nutritionFoodSwipe" aria-label="Desliza a la derecha para agregar el alimento"><span>››</span></button>
-        </div>
-      </div>
-    </div>
-  </div>
-    <style id="nutrition-meal-swipe-v22">.nutrition-meal-swipe-wrap{margin-top:12px;}.nutrition-meal-swipe-track{position:relative;display:flex;align-items:center;min-height:76px;padding:7px;border:1px solid #626D68;border-radius:17px;background:linear-gradient(145deg,#505B56,#505B56);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 8px 24px rgba(0,0,0,.18);transition:border-color .2s ease,box-shadow .2s ease;}.nutrition-meal-swipe-progress{position:absolute;inset:5px auto 5px 5px;width:var(--swipe-progress,0%);border-radius:12px;background:linear-gradient(90deg,rgba(166,255,40,.08),rgba(166,255,40,.2));pointer-events:none;transition:width .06s linear;}.nutrition-meal-swipe-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0 72px;text-align:center;pointer-events:none;transition:opacity .18s ease;}.nutrition-meal-swipe-title{font-size:clamp(10px,2.7vw,13px);letter-spacing:1.5px;font-weight:950;color:#C7FF00;}.nutrition-meal-swipe-subtitle{font-size:clamp(10px,2.5vw,12px);color:#626D68;}.nutrition-meal-swipe-thumb{position:absolute;left:7px;top:7px;bottom:7px;width:58px;border:1px solid #C7FF00;border-radius:12px;background:#505B56;color:#C7FF00;font-size:22px;font-weight:900;box-shadow:0 0 15px rgba(166,255,40,.12);display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;z-index:2;transition:left .08s linear,transform .16s ease,background .18s ease,color .18s ease,box-shadow .18s ease;}.nutrition-meal-swipe-thumb:active{cursor:grabbing;transform:scale(.97);}.nutrition-meal-swipe-track.is-unlocked{border-color:#C7FF00;box-shadow:0 0 0 1px rgba(166,255,40,.13),0 0 22px rgba(166,255,40,.08);}.nutrition-meal-swipe-track.is-unlocked .nutrition-meal-swipe-thumb{background:#C7FF00;color:#505B56;}.nutrition-meal-swipe-track.is-unlocked .nutrition-meal-swipe-copy{opacity:.72;}.nutrition-meal-swipe-track.is-completed .nutrition-meal-swipe-title{color:#C7FF00;}@media (max-width:520px){.nutrition-meal-swipe-track{min-height:72px;}.nutrition-meal-swipe-copy{padding:0 64px;}.nutrition-meal-swipe-title{font-size:9px;letter-spacing:1.1px;}.nutrition-meal-swipe-subtitle{font-size:10px;}.nutrition-meal-swipe-thumb{width:56px;}}@media (prefers-reduced-motion:reduce){.nutrition-meal-swipe-thumb,.nutrition-meal-swipe-copy,.nutrition-meal-swipe-progress{transition:none!important;}}</style>
- <div class="nutrition-intel-card nutrition-draft-shell-v2323">
-   <div class="nutrition-card-kicker"><span>＋</span> COMIDA EN PREPARACIÓN</div>
- <section class="nutrition-draft-card-v22" aria-label="Alimentos agregados a la comida">
-      <div class="nutrition-draft-heading-v22"><span>ALIMENTOS AGREGADOS</span><span class="nutrition-draft-count-v22" id="nutritionDraftCount">0</span></div>
-      <div id="mealDraftList" class="nutrition-draft-list-v22" aria-live="polite"></div>
-      <div class="nutrition-draft-total-v22"><span>TOTAL DE LA COMIDA</span><strong id="mealDraftTotals">0 kcal · P 0 · C 0 · G 0</strong></div>
-      <div class="nutrition-meal-swipe-wrap" id="nutritionMealSwipeWrap" aria-label="Desliza para registrar la comida">
-        <div class="nutrition-meal-swipe-track" id="nutritionMealSwipeTrack">
-          <div class="nutrition-meal-swipe-progress" id="nutritionMealSwipeProgress"></div>
-          <div class="nutrition-meal-swipe-copy" id="nutritionMealSwipeCopy"><span class="nutrition-meal-swipe-title">DESLIZA PARA REGISTRAR</span><span class="nutrition-meal-swipe-subtitle">Desliza a la derecha para guardar la comida</span></div>
-          <button type="button" class="nutrition-meal-swipe-thumb" id="nutritionMealSwipe" aria-label="Desliza a la derecha para registrar la comida"><span>››</span></button>
-        </div>
-      </div>
-    </section>
-   </div>
-
-   <div class="nutrition-intel-card nutrition-catalog-shell-v2323">
-     <div class="nutrition-card-kicker"><span>✎</span> CATÁLOGO DE ALIMENTOS</div>
-     <div class="nutrition-actions nutrition-catalog-actions-v22">
-      <button class="nutrition-catalog-action" type="button" onclick="toggleFoodCatalog()">＋ Crear alimento personalizado</button>
-      <button class="nutrition-catalog-action" type="button" onclick="openEditFoodCatalog()"><svg class="solid-neon-edit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L18.81 8.94l-3.75-3.75L3 17.25Z"/><path d="m17.06 3.69 1.25-1.25a1.77 1.77 0 0 1 2.5 0l.75.75a1.77 1.77 0 0 1 0 2.5l-1.25 1.25-3.25-3.25Z"/></svg><span>Editar alimento</span></button>
-    </div>
-  </div>
-
-  <div hidden aria-hidden="true"><div id="foodList"></div><span id="foodTotals">0 kcal · P 0 · C 0 · G 0</span></div>
+</div>
 
 </section>
 
@@ -5157,7 +5074,7 @@ section#nutricion section.nutrition-draft-card-v22 .nutrition-draft-total-v22{
 
 
 <style id="fpp-v2498-nutrition-full-redesign">
-/* FITNESS PERFORMANCE PRO V24.99 · Deslizador para agregar alimento */
+/* FITNESS PERFORMANCE PRO V25.00 · Deslizador para agregar alimento */
 #nutricion{
   --nut-bg:#858F89;
   --nut-card:#626D68;
