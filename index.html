@@ -4949,6 +4949,37 @@ section#nutricion .nutrition-catalog-shell-v2323 .nutrition-catalog-action:activ
 }
 </style>
 
+
+<style id="fpp-v2496-remove-added-foods-panel-bg">
+/* V24.96 · Eliminar únicamente el fondo del panel interior “Alimentos agregados” */
+section#nutricion section.nutrition-draft-card-v22,
+section#nutricion .nutrition-intel-card section.nutrition-draft-card-v22{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  padding:8px 2px 2px!important;
+  margin:0!important;
+}
+/* Mantener legibles los elementos internos sin recuperar el panel exterior */
+section#nutricion section.nutrition-draft-card-v22 .nutrition-draft-heading-v22{
+  background:transparent!important;
+}
+section#nutricion section.nutrition-draft-card-v22 #mealDraftList{
+  background:#505B56!important;
+  border:1px solid rgba(185,233,220,.12)!important;
+  border-radius:12px!important;
+}
+section#nutricion section.nutrition-draft-card-v22 .nutrition-draft-total-v22{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+</style>
+
 </body></html>`;
   w.document.open();w.document.write(report);w.document.close();
  };
