@@ -6977,9 +6977,21 @@ function renderPersonalFoodCatalog(){
  const q=(document.getElementById('fpCatalogFilter')?.value||'').trim().toLowerCase();
  const filtered=list.filter(x=>[x.n,x.brand,x.category].join(' ').toLowerCase().includes(q));
  if(count)count.textContent=list.length+' producto'+(list.length===1?'':'s')+' guardado'+(list.length===1?'':'s');
- box.innerHTML=filtered.map(x=>`<article class="fp-personal-food-item-v2501"><span class="fp-personal-food-symbol-v2501" aria-hidden="true">◈</span><div class="fp-personal-food-info-v2501"><b>${escCatalog(x.n)}</b><small>${escCatalog(x.brand||'Producto personal')} · Base por 100 ${x.unit==='ml'?'ml':'g'}</small><div class="fp-personal-food-macros-v2501">${Number(x.k)||0} kcal · P ${Number(x.p)||0} g · C ${Number(x.c)||0} g · G ${Number(x.f)||0} g</div></div><button class="fp-personal-food-edit-v2501" type="button" onclick="editPersonalCatalogFood('${String(x.key).replace(/'/g,"\\'")}')">Editar</button></article>`).join('');
+ box.innerHTML=filtered.map(x=>`<article class="fp-personal-food-item-v2501"><span class="fp-personal-food-symbol-v2501" aria-hidden="true">◈</span><div class="fp-personal-food-info-v2501"><b>${escCatalog(x.n)}</b><small>${escCatalog(x.brand||'Producto personal')} · Base por 100 ${x.unit==='ml'?'ml':'g'}</small><div class="fp-personal-food-macros-v2501">${Number(x.k)||0} kcal · P ${Number(x.p)||0} g · C ${Number(x.c)||0} g · G ${Number(x.f)||0} g</div></div><button class="fp-personal-food-edit-v2501" type="button" onclick="editPersonalCatalogFood('${String(x.key).replace(/'/g,"\\'")}')">Editar</button><button class="fp-personal-food-delete-v2508" type="button" onclick="deletePersonalCatalogFood('${String(x.key).replace(/'/g,"\\'")}')">Eliminar</button></article>`).join('');
  if(empty)empty.hidden=filtered.length>0;
  if(!filtered.length&&empty){empty.hidden=false;empty.querySelector('b').textContent=q?'No encontramos coincidencias':'Tu catálogo está esperando sus primeros productos';}
+}
+function deletePersonalCatalogFood(key){
+ if(!key||!window.confirm('¿Eliminar este alimento de tu catálogo personal?'))return;
+ try{
+  const current=JSON.parse(window.fpUserStorageGet('fp_custom_foods_v1')||'[]');
+  const list=Array.isArray(current)?current:[];
+  const next=list.filter(item=>String(item.key)!==String(key));
+  if(next.length===list.length)return;
+  window.fpUserStorageSet('fp_custom_foods_v1',JSON.stringify(next));
+  renderPersonalFoodCatalog();
+  if(typeof loadFoodCatalog==='function')loadFoodCatalog();
+ }catch(err){console.error('No se pudo eliminar el alimento:',err);alert(err?.message||'No se pudo eliminar el alimento.');}
 }
 function editPersonalCatalogFood(key){
  const picker=document.getElementById('catalogEditPicker');
@@ -7028,6 +7040,13 @@ function transferFoodPhotoValues(){
  document.getElementById('catalogSearchStatus').textContent='Valores sugeridos por lectura automática. Verifica cada dato y completa el nombre antes de guardar.';
  closeFoodPhotoCapture();
 }
+let fpCatalogTouchStartX=0,fpCatalogTouchStartY=0,fpCatalogTouchItem=null;
+const fpCatalogSwipeList=document.getElementById('fpPersonalFoodList');
+if(fpCatalogSwipeList){
+ fpCatalogSwipeList.addEventListener('touchstart',event=>{const item=event.target.closest('.fp-personal-food-item-v2501');if(!item)return;fpCatalogTouchItem=item;fpCatalogTouchStartX=event.changedTouches[0].clientX;fpCatalogTouchStartY=event.changedTouches[0].clientY;},{passive:true});
+ fpCatalogSwipeList.addEventListener('touchend',event=>{if(!fpCatalogTouchItem)return;const dx=event.changedTouches[0].clientX-fpCatalogTouchStartX,dy=event.changedTouches[0].clientY-fpCatalogTouchStartY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25){if(dx<0){fpCatalogSwipeList.querySelectorAll('.fp-personal-food-item-v2501.is-swiped').forEach(item=>item.classList.remove('is-swiped'));fpCatalogTouchItem.classList.add('is-swiped');}else fpCatalogTouchItem.classList.remove('is-swiped');}fpCatalogTouchItem=null;},{passive:true});
+}
+document.addEventListener('click',event=>{if(!event.target.closest('.fp-personal-food-item-v2501'))document.querySelectorAll('.fp-personal-food-item-v2501.is-swiped').forEach(item=>item.classList.remove('is-swiped'));});
 const fpCatalogObserver=new MutationObserver(()=>renderPersonalFoodCatalog());
 document.addEventListener('DOMContentLoaded',renderPersonalFoodCatalog);
 setTimeout(renderPersonalFoodCatalog,700);
@@ -7203,3 +7222,9 @@ img,svg,video,canvas{
 </style>
 
 </html>
+
+<style id="fp-v2508-swipe-delete">
+.fp-personal-food-item-v2501{position:relative;overflow:hidden;touch-action:pan-y}
+.fp-personal-food-delete-v2508{align-self:stretch;flex:0 0 0;width:0;min-width:0;overflow:hidden;opacity:0;padding:0;border:0;border-radius:10px;background:#9f3434;color:#fff;font-size:11px;font-weight:800;transition:flex-basis .2s ease,width .2s ease,opacity .2s ease,margin .2s ease}
+.fp-personal-food-item-v2501.is-swiped .fp-personal-food-delete-v2508{flex-basis:76px;width:76px;opacity:1;margin-left:2px;padding:8px;border:1px solid #c66a6a}
+</style>
