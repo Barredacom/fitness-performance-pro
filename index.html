@@ -847,6 +847,46 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
 <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <meta name="fp-version" content="V24.73">
+
+<style id="fp-nutrition-catalog-v2501">
+.fp-nutrition-catalog-v2501{max-width:980px;margin:22px auto 110px;padding:0 2px;color:#eef2ed}
+.fp-nutrition-section-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 18px}
+.fp-nutrition-eyebrow{display:block;color:#c7ff9a;font-size:10px;font-weight:800;letter-spacing:1.35px;margin-bottom:6px}
+.fp-nutrition-section-heading h3,.fp-photo-card-v2501 h3{font-size:clamp(22px,5vw,28px);line-height:1.15;margin:0;color:#f4f7f2;font-weight:800}
+.fp-nutrition-section-heading p,.fp-photo-card-v2501>p{font-size:13px;line-height:1.5;color:#b8c2ba;margin:7px 0 0}
+.fp-nutrition-heading-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:#26352d;color:#c7ff9a;font-size:25px;border:1px solid #3d5144}
+.fp-catalog-search-v2501{height:49px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#202a25;border:1px solid #3b4941;border-radius:14px;margin-bottom:13px}
+.fp-catalog-search-v2501>span{font-size:23px;color:#c7ff9a}
+.fp-catalog-search-v2501 input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#f4f7f2;font-size:14px}
+.fp-catalog-actions-v2501{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:25px}
+.fp-catalog-action-v2501{min-height:112px;text-align:left;border:1px solid #46554b;border-radius:16px;padding:14px;background:#26312b;color:#eef2ed;display:flex;flex-direction:column;align-items:flex-start;gap:5px;cursor:pointer}
+.fp-catalog-action-v2501.primary{background:#2c3d32;border-color:#6b8a70}
+.fp-catalog-action-v2501>span{font-size:23px;color:#c7ff9a;line-height:1.1}
+.fp-catalog-action-v2501 b{font-size:14px}.fp-catalog-action-v2501 small{font-size:11px;line-height:1.4;color:#b8c2ba}
+.fp-catalog-list-head-v2501{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.fp-catalog-list-head-v2501 h4{font-size:17px;margin:0;color:#f4f7f2}.fp-catalog-list-head-v2501 span{font-size:11px;color:#aebbb1}
+.fp-catalog-list-head-v2501 button{border:1px solid #526257;background:#26312b;color:#d9e5d9;border-radius:10px;padding:9px 11px;font-size:11px;font-weight:700}
+.fp-personal-food-list-v2501{display:grid;gap:9px}
+.fp-personal-food-item-v2501{display:flex;align-items:center;gap:12px;padding:13px;background:#222d27;border:1px solid #3c4b41;border-radius:14px;min-width:0}
+.fp-personal-food-symbol-v2501{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:12px;background:#34463a;color:#c7ff9a;font-size:19px}
+.fp-personal-food-info-v2501{flex:1;min-width:0}.fp-personal-food-info-v2501 b{display:block;font-size:13px;color:#f2f5f0;overflow-wrap:anywhere}.fp-personal-food-info-v2501 small{display:block;color:#aebbb1;font-size:10px;margin-top:4px}
+.fp-personal-food-macros-v2501{font-size:10px;line-height:1.55;color:#d4ded5;margin-top:5px}
+.fp-personal-food-edit-v2501{border:1px solid #526257;background:#2b3930;color:#dff0df;border-radius:9px;padding:8px 10px;font-size:11px;font-weight:700}
+.fp-catalog-empty-v2501{padding:25px 18px;text-align:center;border:1px dashed #536457;border-radius:15px;color:#b8c2ba}.fp-catalog-empty-v2501>span{font-size:28px;color:#c7ff9a}.fp-catalog-empty-v2501 b{display:block;color:#e8eee8;font-size:13px;margin:8px 0}.fp-catalog-empty-v2501 p{font-size:11px;line-height:1.5;margin:0}
+.fp-catalog-footnote-v2501{font-size:10px;line-height:1.5;color:#9eaaa0;margin:14px 2px}
+.fp-photo-modal-v2501{display:none;position:fixed;inset:0;z-index:10020;background:rgba(5,10,7,.82);padding:18px;align-items:center;justify-content:center}
+.fp-photo-modal-v2501.open{display:flex}.fp-photo-card-v2501{position:relative;width:min(100%,480px);max-height:90dvh;overflow:auto;background:#202a24;border:1px solid #526457;border-radius:20px;padding:23px;color:#eef2ed;box-shadow:0 20px 70px #0009}
+.fp-photo-close-v2501{position:absolute;right:14px;top:10px;background:transparent;border:0;color:#dbe5dc;font-size:28px}
+.fp-photo-pick-v2501{display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;padding:23px 12px;margin:17px 0 12px;border:1px dashed #718775;border-radius:14px;background:#29372e;color:#eef2ed}
+.fp-photo-pick-v2501 span{font-size:28px;color:#c7ff9a}.fp-photo-pick-v2501 b{font-size:13px}.fp-photo-pick-v2501 small{font-size:10px;color:#aebbb1}
+#fpFoodLabelPreview{display:block;max-width:100%;max-height:220px;object-fit:contain;margin:12px auto;border-radius:10px}
+.fp-photo-status-v2501{font-size:11px;line-height:1.5;color:#b9c7ba;margin:10px 0}
+.fp-photo-primary-v2501,.fp-photo-secondary-v2501{width:100%;padding:12px;border-radius:11px;font-weight:800;font-size:12px;margin-top:8px}
+.fp-photo-primary-v2501{background:#c7ff9a;color:#172219;border:0}.fp-photo-secondary-v2501{background:#34463a;color:#e6f1e6;border:1px solid #627b65}
+.fp-photo-text-v2501{white-space:pre-wrap;max-height:150px;overflow:auto;background:#17201a;border:1px solid #405246;padding:11px;border-radius:10px;font-size:11px;color:#e3ebe3;margin-top:10px}
+@media(max-width:420px){.fp-catalog-actions-v2501{gap:8px}.fp-catalog-action-v2501{padding:12px;min-height:108px}.fp-catalog-action-v2501 b{font-size:12px}.fp-catalog-action-v2501 small{font-size:10px}.fp-personal-food-item-v2501{gap:8px;padding:10px}.fp-personal-food-edit-v2501{padding:7px 8px}}
+</style>
+
 </head><body>
 
 
@@ -954,6 +994,40 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
 <div class="tp-hero nutrition-tp-hero"><div class="tp-hero-copy"><h2>Nutrición</h2><div class="tp-shift-reco"><div class="tp-shift-kicker">RECOMENDACIÓN SEGÚN TURNO</div><div class="tp-shift-title">Alimentación equilibrada y sostenida</div><div class="tp-shift-desc">Organiza tus comidas según tu jornada y prioriza energía, saciedad y recuperación.</div><div class="tp-shift-tags"><span class="tp-shift-tag">Objetivo: 1.800–2.000 kcal</span><span class="tp-shift-tag">Proteína: 120–130 g/día</span></div><div class="tp-shift-note">Hidratación constante y comidas de buena calidad durante el día.</div></div></div>
 </div>
 </div>
+<div class="fp-nutrition-catalog-v2501">
+  <div class="fp-nutrition-section-heading">
+    <div><span class="fp-nutrition-eyebrow">TU BIBLIOTECA PERSONAL</span><h3>Catálogo de alimentos</h3><p>Guarda tus productos una vez y reutilízalos en tus comidas.</p></div>
+    <span class="fp-nutrition-heading-icon" aria-hidden="true">▤</span>
+  </div>
+  <div class="fp-catalog-search-v2501">
+    <span aria-hidden="true">⌕</span>
+    <input id="fpCatalogFilter" type="search" placeholder="Buscar por alimento o marca…" oninput="renderPersonalFoodCatalog()">
+  </div>
+  <div class="fp-catalog-actions-v2501">
+    <button type="button" class="fp-catalog-action-v2501 primary" onclick="toggleFoodCatalog(true,'create')"><span>＋</span><b>Agregar alimento</b><small>Ingreso manual o búsqueda de producto</small></button>
+    <button type="button" class="fp-catalog-action-v2501" onclick="openFoodPhotoCapture()"><span>▧</span><b>Fotografiar etiqueta</b><small>Leer datos de la tabla nutricional</small></button>
+  </div>
+  <div class="fp-catalog-list-head-v2501"><div><h4>Mis productos</h4><span id="fpCatalogCount">Cargando catálogo…</span></div><button type="button" onclick="openEditFoodCatalog()">Editar productos</button></div>
+  <div id="fpPersonalFoodList" class="fp-personal-food-list-v2501" aria-live="polite"></div>
+  <div id="fpCatalogEmpty" class="fp-catalog-empty-v2501" hidden><span>＋</span><b>Tu catálogo está esperando sus primeros productos</b><p>Agrega un alimento manualmente o fotografía su etiqueta nutricional.</p></div>
+  <div class="fp-catalog-footnote-v2501">Los valores nutricionales se guardan por 100 g o 100 ml. Revisa siempre los datos detectados en las etiquetas antes de guardarlos.</div>
+</div>
+<div id="fpFoodPhotoModal" class="fp-photo-modal-v2501" aria-hidden="true">
+ <div class="fp-photo-card-v2501" role="dialog" aria-modal="true" aria-labelledby="fpFoodPhotoTitle">
+  <button type="button" class="fp-photo-close-v2501" onclick="closeFoodPhotoCapture()" aria-label="Cerrar">×</button>
+  <span class="fp-nutrition-eyebrow">INGRESO MEDIANTE FOTOGRAFÍA</span>
+  <h3 id="fpFoodPhotoTitle">Fotografiar etiqueta</h3>
+  <p>Selecciona o toma una foto nítida de la tabla nutricional. Después revisa los valores antes de guardarlos.</p>
+  <label class="fp-photo-pick-v2501" for="fpFoodLabelImage"><span>▧</span><b>Tomar foto o elegir imagen</b><small>JPG, PNG o HEIC según compatibilidad del dispositivo</small></label>
+  <input id="fpFoodLabelImage" type="file" accept="image/*" capture="environment" onchange="previewFoodLabelPhoto(event)" hidden>
+  <img id="fpFoodLabelPreview" alt="Vista previa de la etiqueta nutricional" hidden>
+  <div id="fpFoodPhotoStatus" class="fp-photo-status-v2501" aria-live="polite">La fotografía se utilizará para ayudar a transcribir la etiqueta. Confirma los valores antes de guardarlos.</div>
+  <button type="button" class="fp-photo-primary-v2501" onclick="readFoodLabelPhoto()">Leer etiqueta</button>
+  <div id="fpFoodPhotoText" class="fp-photo-text-v2501" hidden></div>
+  <button type="button" class="fp-photo-secondary-v2501" onclick="transferFoodPhotoValues()" hidden id="fpFoodPhotoTransfer">Usar texto para completar el alimento</button>
+ </div>
+</div>
+
 
 </section>
 
@@ -6897,6 +6971,73 @@ if ('serviceWorker' in navigator) {
  #historial .history-analytics-chart{min-height:135px;}
 }
 </style>
+
+
+<script id="fp-nutrition-catalog-logic-v2501">
+function renderPersonalFoodCatalog(){
+ const box=document.getElementById('fpPersonalFoodList'),count=document.getElementById('fpCatalogCount'),empty=document.getElementById('fpCatalogEmpty');
+ if(!box)return;
+ let list=[];try{list=JSON.parse(window.fpUserStorageGet(CUSTOM_FOODS_KEY)||'[]');if(!Array.isArray(list))list=[];}catch(e){}
+ const q=(document.getElementById('fpCatalogFilter')?.value||'').trim().toLowerCase();
+ const filtered=list.filter(x=>[x.n,x.brand,x.category].join(' ').toLowerCase().includes(q));
+ if(count)count.textContent=list.length+' producto'+(list.length===1?'':'s')+' guardado'+(list.length===1?'':'s');
+ box.innerHTML=filtered.map(x=>`<article class="fp-personal-food-item-v2501"><span class="fp-personal-food-symbol-v2501" aria-hidden="true">◈</span><div class="fp-personal-food-info-v2501"><b>${escCatalog(x.n)}</b><small>${escCatalog(x.brand||'Producto personal')} · Base por 100 ${x.unit==='ml'?'ml':'g'}</small><div class="fp-personal-food-macros-v2501">${Number(x.k)||0} kcal · P ${Number(x.p)||0} g · C ${Number(x.c)||0} g · G ${Number(x.f)||0} g</div></div><button class="fp-personal-food-edit-v2501" type="button" onclick="editPersonalCatalogFood('${String(x.key).replace(/'/g,"\\'")}')">Editar</button></article>`).join('');
+ if(empty)empty.hidden=filtered.length>0;
+ if(!filtered.length&&empty){empty.hidden=false;empty.querySelector('b').textContent=q?'No encontramos coincidencias':'Tu catálogo está esperando sus primeros productos';}
+}
+function editPersonalCatalogFood(key){
+ const picker=document.getElementById('catalogEditPicker');
+ openEditFoodCatalog();
+ if(picker){picker.value=key;loadCustomFoodForEdit(key);}
+}
+function openFoodPhotoCapture(){
+ const m=document.getElementById('fpFoodPhotoModal');if(!m)return;
+ m.classList.add('open');m.setAttribute('aria-hidden','false');
+}
+function closeFoodPhotoCapture(){
+ const m=document.getElementById('fpFoodPhotoModal');if(!m)return;
+ m.classList.remove('open');m.setAttribute('aria-hidden','true');
+}
+function previewFoodLabelPhoto(ev){
+ const file=ev.target.files?.[0];if(!file)return;
+ const img=document.getElementById('fpFoodLabelPreview'),status=document.getElementById('fpFoodPhotoStatus');
+ if(!file.type.startsWith('image/')){status.textContent='Selecciona un archivo de imagen válido.';return;}
+ const url=URL.createObjectURL(file);img.src=url;img.hidden=false;
+ status.textContent='Imagen cargada. Pulsa “Leer etiqueta” para intentar reconocer el texto.';
+}
+async function readFoodLabelPhoto(){
+ const file=document.getElementById('fpFoodLabelImage')?.files?.[0],status=document.getElementById('fpFoodPhotoStatus'),out=document.getElementById('fpFoodPhotoText'),transfer=document.getElementById('fpFoodPhotoTransfer');
+ if(!file){status.textContent='Primero toma una fotografía o selecciona una imagen.';return;}
+ status.textContent='Leyendo la etiqueta…';out.hidden=true;transfer.hidden=true;
+ try{
+  if(!window.Tesseract){await new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';sc.onload=resolve;sc.onerror=()=>reject(Error('No se pudo cargar el lector OCR'));document.head.appendChild(sc);});}
+  const result=await Tesseract.recognize(file,'spa+eng',{logger:m=>{if(m.status==='recognizing text')status.textContent='Reconociendo texto: '+Math.round((m.progress||0)*100)+'%';}});
+  const text=result.data.text||'';
+  if(!text.trim())throw Error('No se reconoció texto. Prueba con una foto más nítida y bien iluminada.');
+  window.fpLastFoodLabelOCR=text;out.textContent=text;out.hidden=false;transfer.hidden=false;status.textContent='Texto detectado. Revísalo y pásalo al formulario para completar los valores manualmente.';
+ }catch(e){status.textContent=e.message||'No se pudo leer la etiqueta. Puedes ingresar los datos manualmente.';}
+}
+function transferFoodPhotoValues(){
+ const text=window.fpLastFoodLabelOCR||'';
+ const find=(patterns)=>{for(const pattern of patterns){const m=text.match(pattern);if(m)return Number(String(m[1]).replace(',','.'));}return null;};
+ const kcal=find([/(?:energ[ií]a|energy|calor[ií]as)[^\d]{0,24}(\d+(?:[.,]\d+)?)/i]);
+ const protein=find([/(?:prote[ií]nas|protein)[^\d]{0,24}(\d+(?:[.,]\d+)?)/i]);
+ const carbs=find([/(?:carbohidratos|hidratos de carbono|carbohydrate)[^\d]{0,24}(\d+(?:[.,]\d+)?)/i]);
+ const fat=find([/(?:grasas totales|grasa total|total fat)[^\d]{0,24}(\d+(?:[.,]\d+)?)/i]);
+ toggleFoodCatalog(true,'create');
+ if(kcal!==null)document.getElementById('catalogK').value=kcal;
+ if(protein!==null)document.getElementById('catalogP').value=protein;
+ if(carbs!==null)document.getElementById('catalogC').value=carbs;
+ if(fat!==null)document.getElementById('catalogF').value=fat;
+ document.getElementById('catalogSearchStatus').textContent='Valores sugeridos por lectura automática. Verifica cada dato y completa el nombre antes de guardar.';
+ closeFoodPhotoCapture();
+}
+const fpCatalogObserver=new MutationObserver(()=>renderPersonalFoodCatalog());
+document.addEventListener('DOMContentLoaded',renderPersonalFoodCatalog);
+setTimeout(renderPersonalFoodCatalog,700);
+const fpCatalogSaveOriginal=saveCatalogFood;
+saveCatalogFood=function(){fpCatalogSaveOriginal();setTimeout(renderPersonalFoodCatalog,100);};
+</script>
 
 </body>
 <style id="fp-v2477-global-soft-glass">
