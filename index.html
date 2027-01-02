@@ -4797,6 +4797,158 @@ button.secondary,.history-data-action{
 }
 </style>
 
+
+<style id="fpp-v2495-nutrition-visual-fix">
+/* V24.95 · Corrección directa de superficies reales de Nutrición */
+section#nutricion .nutrition-draft-shell-v2323,
+section#nutricion .nutrition-catalog-shell-v2323{
+  background:#626D68!important;
+  background-image:none!important;
+  border:1px solid rgba(185,233,220,.20)!important;
+  border-radius:18px!important;
+  box-shadow:none!important;
+  padding:15px!important;
+}
+section#nutricion .nutrition-draft-shell-v2323 > .nutrition-card-kicker,
+section#nutricion .nutrition-catalog-shell-v2323 > .nutrition-card-kicker{
+  display:flex!important;
+  align-items:center!important;
+  min-height:42px!important;
+  margin:0 0 13px!important;
+  padding:0 10px!important;
+  border-radius:10px!important;
+  background:#505B56!important;
+  color:#FFFFFF!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  letter-spacing:.10em!important;
+}
+section#nutricion .nutrition-draft-shell-v2323 > .nutrition-card-kicker span,
+section#nutricion .nutrition-catalog-shell-v2323 > .nutrition-card-kicker span{
+  color:#C7FF00!important;
+  font-size:20px!important;
+}
+section#nutricion section.nutrition-draft-card-v22{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:13px!important;
+  margin:0!important;
+  padding:14px!important;
+  background:#505B56!important;
+  background-image:none!important;
+  border:1px solid rgba(185,233,220,.18)!important;
+  border-radius:15px!important;
+  box-shadow:none!important;
+}
+section#nutricion .nutrition-draft-heading-v22{
+  color:#C7FF00!important;
+  font-size:11px!important;
+  font-weight:800!important;
+  letter-spacing:.12em!important;
+}
+section#nutricion .nutrition-draft-count-v22{
+  display:grid!important;
+  place-items:center!important;
+  min-width:34px!important;
+  height:34px!important;
+  border-radius:50%!important;
+  background:#626D68!important;
+  border:1px solid rgba(185,233,220,.18)!important;
+  color:#C7FF00!important;
+}
+section#nutricion #mealDraftList.nutrition-draft-list-v22{
+  min-height:58px!important;
+  padding:15px!important;
+  display:flex!important;
+  align-items:center!important;
+  background:#626D68!important;
+  background-image:none!important;
+  border:1px solid rgba(185,233,220,.12)!important;
+  border-radius:12px!important;
+  color:#D0D8D1!important;
+}
+section#nutricion .nutrition-draft-total-v22{
+  padding:8px 0 2px!important;
+  border:0!important;
+}
+section#nutricion .nutrition-draft-total-v22 > span{
+  color:#D0D8D1!important;
+}
+section#nutricion .nutrition-draft-total-v22 > strong{
+  color:#C7FF00!important;
+  font-weight:800!important;
+}
+section#nutricion .nutrition-meal-swipe-track{
+  position:relative!important;
+  min-height:68px!important;
+  overflow:hidden!important;
+  background:#626D68!important;
+  background-image:none!important;
+  border:1px solid rgba(185,233,220,.22)!important;
+  border-radius:14px!important;
+  box-shadow:none!important;
+}
+section#nutricion .nutrition-meal-swipe-copy{
+  color:#FFFFFF!important;
+}
+section#nutricion .nutrition-meal-swipe-title{
+  color:#C7FF00!important;
+  font-weight:800!important;
+  letter-spacing:.12em!important;
+}
+section#nutricion .nutrition-meal-swipe-subtitle{
+  color:#D0D8D1!important;
+}
+section#nutricion .nutrition-meal-swipe-thumb{
+  width:48px!important;height:48px!important;
+  background:#505B56!important;
+  border:1px solid #B9E9DC!important;
+  color:#C7FF00!important;
+  box-shadow:none!important;
+}
+section#nutricion .nutrition-catalog-shell-v2323 .nutrition-catalog-actions-v22{
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  gap:10px!important;
+}
+section#nutricion .nutrition-catalog-shell-v2323 .nutrition-catalog-action{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+  width:100%!important;
+  min-height:54px!important;
+  padding:12px 14px!important;
+  border:1px solid rgba(185,233,220,.22)!important;
+  border-radius:13px!important;
+  border-style:solid!important;
+  background:#505B56!important;
+  background-image:none!important;
+  color:#FFFFFF!important;
+  box-shadow:none!important;
+  font-size:13px!important;
+  font-weight:700!important;
+  letter-spacing:.015em!important;
+}
+section#nutricion .nutrition-catalog-shell-v2323 .nutrition-catalog-action svg{
+  width:19px!important;height:19px!important;
+  fill:none!important;stroke:#C7FF00!important;
+  stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+section#nutricion .nutrition-catalog-shell-v2323 .nutrition-catalog-action:active{
+  background:#626D68!important;
+  transform:scale(.99);
+}
+@media(max-width:600px){
+  section#nutricion .nutrition-draft-shell-v2323,
+  section#nutricion .nutrition-catalog-shell-v2323{padding:13px!important;}
+  section#nutricion section.nutrition-draft-card-v22{padding:12px!important;}
+  section#nutricion .nutrition-catalog-shell-v2323 .nutrition-catalog-action{
+    min-height:50px!important;
+  }
+}
+</style>
+
 </body></html>`;
   w.document.open();w.document.write(report);w.document.close();
  };
