@@ -1447,7 +1447,7 @@ function tab(id){document.querySelectorAll('.section').forEach(s=>s.classList.to
 
 // Catálogo personal persistente
 const CUSTOM_FOODS_KEY='fp_custom_foods_v1';
-let customFoodUnit='g';
+var customFoodUnit='g';
 var editingCustomFoodKey=null;
 function setCustomFoodUnit(unit){customFoodUnit=unit==='ml'?'ml':'g';const label=$('catalogUnitWeight');if(label)label.placeholder=customFoodUnit==='ml'?'Ej. 591 ml por botella':'Ej. 30 g por unidad';}
 function escCatalog(x){return String(x||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
