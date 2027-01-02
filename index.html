@@ -1489,7 +1489,7 @@ function selectChileFood(i){
  $('catalogK').value=k===null?'':Number(k.toFixed(2));$('catalogP').value=p===null?'':Number(p.toFixed(2));$('catalogC').value=c===null?'':Number(c.toFixed(2));$('catalogF').value=f===null?'':Number(f.toFixed(2));
  setCustomFoodUnit('g');$('catalogSearchStatus').textContent='Producto seleccionado. Valores importados por 100 g; los datos no disponibles quedan vacíos. Verifica la etiqueta antes de guardar.';$('catalogSearchResults').innerHTML='';
 }
-function loadCustomFoods(){try{const arr=JSON.parse(window.fpUserStorageGet(CUSTOM_FOODS_KEY)||'[]');arr.forEach((f,i)=>{foods[f.key||('custom_'+i)]={n:f.n,k:+f.k,p:+f.p,c:+f.c,f:+f.f,unit:f.unit||'g',unitWeight:Number(f.unitWeight)||0};});}catch(e){console.warn('No se pudo cargar catálogo personal',e)}}
+function loadCustomFoods(){try{const arr=JSON.parse(window.fpUserStorageGet('fp_custom_foods_v1')||'[]');arr.forEach((f,i)=>{foods[f.key||('custom_'+i)]={n:f.n,k:+f.k,p:+f.p,c:+f.c,f:+f.f,unit:f.unit||'g',unitWeight:Number(f.unitWeight)||0};});}catch(e){console.warn('No se pudo cargar catálogo personal',e)}}
 function toggleFoodCatalog(show,mode='create'){
  const modal=$('customFoodModal');if(!modal)return;
  const open=show===undefined?!modal.classList.contains('open'):!!show;
@@ -1550,7 +1550,7 @@ function loadCustomFoodForEdit(key){
  if(!key){editingCustomFoodKey=null;clearCatalogForm();return;}
  let item=null;
  try{
-   const list=JSON.parse(window.fpUserStorageGet(CUSTOM_FOODS_KEY)||'[]');
+   const list=JSON.parse(window.fpUserStorageGet('fp_custom_foods_v1')||'[]');
    if(Array.isArray(list))item=list.find((f,i)=>String(f.key||('custom_'+i))===String(key))||null;
  }catch(e){console.warn('No se pudo leer el alimento guardado',e);}
  // Los alimentos del catálogo integrado se copian al catálogo personal al guardar.
@@ -1582,12 +1582,12 @@ function saveCatalogFood(){
   const unit=customFoodUnit==='ml'?'ml':'g';
   const unitWeight=Math.max(0,Number($('catalogUnitWeight')?.value)||0);
   const item={key,n,k,p,c,f,unit,unitWeight};
-  let list=JSON.parse(window.fpUserStorageGet(CUSTOM_FOODS_KEY)||'[]');
+  let list=JSON.parse(window.fpUserStorageGet('fp_custom_foods_v1')||'[]');
   if(!Array.isArray(list))list=[];
   const idx=list.findIndex(x=>String(x.key)===String(key));
   if(idx>=0)list[idx]=item;else list.push(item);
   // Persist first. Do not close or clear the form if storage fails.
-  window.fpUserStorageSet(CUSTOM_FOODS_KEY,JSON.stringify(list));
+  window.fpUserStorageSet('fp_custom_foods_v1',JSON.stringify(list));
   foods[key]={n,k,p,c,f,unit,unitWeight};
   if(typeof loadFoodCatalog==='function')loadFoodCatalog();
   if($('food'))$('food').value=key;
@@ -7019,7 +7019,7 @@ if ('serviceWorker' in navigator) {
 function renderPersonalFoodCatalog(){
  const box=document.getElementById('fpPersonalFoodList'),count=document.getElementById('fpCatalogCount'),empty=document.getElementById('fpCatalogEmpty');
  if(!box)return;
- let list=[];try{list=JSON.parse(window.fpUserStorageGet(CUSTOM_FOODS_KEY)||'[]');if(!Array.isArray(list))list=[];}catch(e){}
+ let list=[];try{list=JSON.parse(window.fpUserStorageGet('fp_custom_foods_v1')||'[]');if(!Array.isArray(list))list=[];}catch(e){}
  const q=(document.getElementById('fpCatalogFilter')?.value||'').trim().toLowerCase();
  const filtered=list.filter(x=>[x.n,x.brand,x.category].join(' ').toLowerCase().includes(q));
  if(count)count.textContent=list.length+' producto'+(list.length===1?'':'s')+' guardado'+(list.length===1?'':'s');
