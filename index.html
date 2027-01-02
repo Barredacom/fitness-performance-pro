@@ -1008,6 +1008,95 @@ function updateNutritionQtyPreset(){const input=document.getElementById('grams')
   <div id="fpCatalogEmpty" class="fp-catalog-empty-v2501" hidden><span>＋</span><b>Tu catálogo está esperando sus primeros productos</b><p>Agrega un alimento manualmente o fotografía su etiqueta nutricional.</p></div>
   <div class="fp-catalog-footnote-v2501">Los valores nutricionales se guardan por 100 g o 100 ml. Revisa siempre los datos detectados en las etiquetas antes de guardarlos.</div>
 </div>
+<!-- V25.11 · Registro diario conectado al catálogo personal y a las funciones nutricionales existentes -->
+<div class="fp-meal-workspace-v2511">
+ <header class="fp-meal-workspace-head-v2511">
+  <span class="fp-nutrition-eyebrow">REGISTRO DIARIO</span>
+  <h3>Registrar alimentación</h3>
+  <p>Selecciona un alimento de tu catálogo, indica la cantidad y agrégalo a tu comida.</p>
+ </header>
+ <div class="fp-meal-fields-v2511">
+  <label class="fp-meal-field-v2511">Fecha
+   <input id="foodDate" type="date" aria-label="Fecha del registro nutricional">
+  </label>
+  <label class="fp-meal-field-v2511">Tipo de comida
+   <select id="meal">
+    <option value="Desayuno">Desayuno</option>
+    <option value="Almuerzo">Almuerzo</option>
+    <option value="Colación">Colación</option>
+    <option value="Cena">Cena</option>
+   </select>
+  </label>
+  <label class="fp-meal-field-v2511 fp-meal-field-wide-v2511">Alimento
+   <select id="food" aria-label="Seleccionar alimento"></select>
+  </label>
+ </div>
+ <div class="fp-meal-quantity-v2511">
+  <div class="fp-meal-quantity-head-v2511"><strong id="quantityLabel">GRAMOS</strong>
+   <div class="fp-meal-unit-switch-v2511">
+    <button type="button" id="unitGrams" class="active" aria-pressed="true" onclick="setNutritionUnit('g')">g</button>
+    <button type="button" id="unitMl" aria-pressed="false" onclick="setNutritionUnit('ml')">ml</button>
+    <button type="button" id="unitPieces" aria-pressed="false" onclick="setNutritionUnit('unit')">Unidades</button>
+   </div>
+  </div>
+  <input id="grams" type="number" min="1" max="1000" step="1" value="100" inputmode="decimal" aria-label="Cantidad del alimento">
+  <input id="quantityRange" type="range" min="1" max="1000" value="100" aria-label="Ajustar cantidad del alimento">
+ </div>
+ <div class="fp-meal-preview-v2511">
+  <div><small>ENERGÍA</small><strong id="previewK">0 kcal</strong></div>
+  <div><small>PROTEÍNA</small><strong id="previewP">0 g</strong></div>
+  <div><small>CARBOHIDRATOS</small><strong id="previewC">0 g</strong></div>
+  <div><small>GRASAS</small><strong id="previewF">0 g</strong></div>
+  <span id="previewCF" hidden></span>
+ </div>
+ <button type="button" class="fp-meal-add-v2511" onclick="addFoodToMeal()">＋ Agregar a la comida</button>
+ <section class="fp-meal-draft-v2511">
+  <div class="fp-meal-draft-head-v2511"><strong>COMIDA EN PREPARACIÓN</strong><span id="nutritionDraftCount">0</span></div>
+  <div id="mealDraftList" aria-live="polite"><p>Aún no agregas alimentos.</p></div>
+  <div class="fp-meal-draft-total-v2511"><span>TOTAL DE LA COMIDA</span><strong id="mealDraftTotals">0 kcal · P 0 · C 0 · G 0</strong></div>
+  <button type="button" class="fp-meal-save-v2511" onclick="registerMeal()">Guardar comida del día</button>
+ </section>
+ <section class="fp-meal-day-summary-v2511">
+  <div class="fp-meal-summary-heading-v2511"><span class="fp-nutrition-eyebrow">SEGUIMIENTO DIARIO</span><h3>Mi resumen nutricional</h3><p>Consumo registrado para la fecha seleccionada.</p></div>
+  <div id="nutritionGoalCircles"></div>
+  <div id="nutritionMealsList" class="nutrition-meals-list"></div>
+  <div id="nutritionTrendChart" hidden></div>
+ </section>
+</div>
+<style id="fp-v2511-meal-workspace-style">
+#nutricion .fp-meal-workspace-v2511{margin:22px 0 18px;padding:17px;border:1px solid rgba(185,233,220,.25);border-radius:20px;background:#505B56;color:#fff;display:flex;flex-direction:column;gap:15px}
+#nutricion .fp-meal-workspace-head-v2511 h3,#nutricion .fp-meal-summary-heading-v2511 h3{margin:7px 0 4px;color:#fff;font-size:20px}
+#nutricion .fp-meal-workspace-head-v2511 p,#nutricion .fp-meal-summary-heading-v2511 p{margin:0;color:#D0D8D1;font-size:13px;line-height:1.5}
+#nutricion .fp-meal-fields-v2511{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+#nutricion .fp-meal-field-v2511{display:flex;flex-direction:column;gap:6px;color:#B9E9DC;font-size:12px;font-weight:750;min-width:0}
+#nutricion .fp-meal-field-wide-v2511{grid-column:1/-1}
+#nutricion .fp-meal-field-v2511 input,#nutricion .fp-meal-field-v2511 select,#nutricion #grams{box-sizing:border-box;width:100%;min-width:0;min-height:46px;padding:10px 12px;border:1px solid rgba(185,233,220,.4);border-radius:11px;background:#303A35;color:#fff;font-size:15px}
+#nutricion .fp-meal-quantity-v2511{display:flex;flex-direction:column;gap:9px}
+#nutricion .fp-meal-quantity-head-v2511{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#B9E9DC;font-size:11px}
+#nutricion .fp-meal-unit-switch-v2511{display:flex;gap:4px;padding:3px;border-radius:10px;background:#303A35}
+#nutricion .fp-meal-unit-switch-v2511 button{border:0;border-radius:7px;padding:7px 10px;background:transparent;color:#D0D8D1;font-size:12px}
+#nutricion .fp-meal-unit-switch-v2511 button.active{background:#C7FF00;color:#303A35;font-weight:850}
+#nutricion #quantityRange{width:100%;accent-color:#C7FF00}
+#nutricion .fp-meal-preview-v2511{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#nutricion .fp-meal-preview-v2511>div{padding:11px;border:1px solid rgba(185,233,220,.2);border-radius:11px;background:#303A35;display:flex;flex-direction:column;gap:5px}
+#nutricion .fp-meal-preview-v2511 small{color:#B9E9DC;font-size:9px;letter-spacing:.07em}
+#nutricion .fp-meal-preview-v2511 strong{color:#C7FF00;font-size:17px}
+#nutricion .fp-meal-add-v2511,#nutricion .fp-meal-save-v2511{width:100%;min-height:48px;border:0;border-radius:11px;background:#C7FF00;color:#303A35;font-weight:850;font-size:14px}
+#nutricion .fp-meal-draft-v2511{padding:13px;border:1px solid rgba(185,233,220,.2);border-radius:14px;background:#626D68;display:flex;flex-direction:column;gap:10px}
+#nutricion .fp-meal-draft-head-v2511{display:flex;justify-content:space-between;align-items:center;color:#C7FF00;font-size:11px;letter-spacing:.07em}
+#nutricion .fp-meal-draft-head-v2511 span{display:grid;place-items:center;min-width:27px;height:27px;border-radius:50%;background:#303A35}
+#nutricion #mealDraftList{display:flex;flex-direction:column;gap:7px;min-height:30px}
+#nutricion #mealDraftList .item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px;border-radius:9px;background:#303A35;color:#fff;font-size:12px}
+#nutricion #mealDraftList .item button{border:1px solid rgba(255,255,255,.2);border-radius:7px;background:transparent;color:#fff;padding:5px 9px}
+#nutricion #mealDraftList>p{margin:0;color:#D0D8D1;font-size:12px}
+#nutricion .fp-meal-draft-total-v2511{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid rgba(185,233,220,.2);padding-top:10px}
+#nutricion .fp-meal-draft-total-v2511 span{font-size:9px;color:#D0D8D1;letter-spacing:.07em}
+#nutricion .fp-meal-draft-total-v2511 strong{font-size:12px;text-align:right;color:#C7FF00}
+#nutricion .fp-meal-day-summary-v2511{display:flex;flex-direction:column;gap:12px;padding-top:10px}
+#nutricion #nutritionGoalCircles .nutrition-progress-dashboard{display:grid;grid-template-columns:1fr;gap:9px}
+#nutricion #nutritionMealsList .nutrition-meal-group{margin:0}
+@media(max-width:380px){#nutricion .fp-meal-workspace-v2511{padding:12px}#nutricion .fp-meal-quantity-head-v2511{align-items:flex-start;flex-direction:column}}
+</style>
 <div id="fpFoodPhotoModal" class="fp-photo-modal-v2501" aria-hidden="true">
  <div class="fp-photo-card-v2501" role="dialog" aria-modal="true" aria-labelledby="fpFoodPhotoTitle">
   <button type="button" class="fp-photo-close-v2501" onclick="closeFoodPhotoCapture()" aria-label="Cerrar">×</button>
@@ -1600,6 +1689,10 @@ $('grams').oninput=()=>{syncQuantityRange();preview();};
 function preview(){let x=foodVals();if(nutritionUnit==='unit'&&!Number(foods[$('food').value]?.unitWeight)){$('previewK').textContent='— kcal';$('previewP').textContent='— g';$('previewCF').textContent='Configura peso/unidad';if($('previewC'))$('previewC').textContent='— g';if($('previewF'))$('previewF').textContent='— g';return;}$('previewK').textContent=x.k.toFixed(1)+' kcal';$('previewP').textContent=x.p.toFixed(1)+' g';$('previewCF').textContent=x.c.toFixed(1)+' / '+x.f.toFixed(1)+' g';if($('previewC'))$('previewC').textContent=x.c.toFixed(1)+' g';if($('previewF'))$('previewF').textContent=x.f.toFixed(1)+' g'}
 setNutritionUnit(foods[$('food').value]?.unit||'g');
 renderMealMiniSummary();
+if($('food')){loadFoodCatalog();$('food').value=Object.keys(foods)[0]||'';}
+if($('grams')){$('grams').value='100';}
+if($('quantityRange'))syncQuantityRange();
+if($('mealDraftList'))renderMealDraft();
 
 
 // SMART MEAL: acumula varios alimentos antes de registrarlos juntos.
