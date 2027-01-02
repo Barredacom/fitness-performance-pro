@@ -1451,44 +1451,6 @@ var customFoodUnit='g';
 var editingCustomFoodKey=null;
 function setCustomFoodUnit(unit){customFoodUnit=unit==='ml'?'ml':'g';const label=$('catalogUnitWeight');if(label)label.placeholder=customFoodUnit==='ml'?'Ej. 591 ml por botella':'Ej. 30 g por unidad';}
 function escCatalog(x){return String(x||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function chileFoodNutrient(n,keys){for(const key of keys){const v=n?.[key];if(v!==undefined&&v!==null&&v!==''&&Number.isFinite(Number(v)))return Number(v);}return null;}
-function chileFoodKcal(n){const kcal=chileFoodNutrient(n,['energy-kcal_100g','energy-kcal_value']);if(kcal!==null)return kcal;const kj=chileFoodNutrient(n,['energy_100g','energy_value']);return kj!==null?kj/4.184:null;}
-function chileFoodHasChile(x){return (x.countries_tags||[]).some(t=>String(t).toLowerCase().includes('chile'));}
-function chileFoodCompleteness(x){const n=x.nutriments||{};return [chileFoodKcal(n),chileFoodNutrient(n,['proteins_100g']),chileFoodNutrient(n,['carbohydrates_100g']),chileFoodNutrient(n,['fat_100g'])].filter(v=>v!==null).length;}
-async function searchChileFoods(){
- const q=$('catalogSearch').value.trim(),st=$('catalogSearchStatus'),box=$('catalogSearchResults');
- if(!q){st.textContent='Escribe un alimento o marca.';return;}
- st.textContent='Buscando más marcas y productos registrados en Chile…';box.innerHTML='';
- try{
-  const params=new URLSearchParams({search_terms:q,search_simple:'1',action:'process',json:'1',page_size:'100',page:'1',tagtype_0:'countries',tag_contains_0:'contains',tag_0:'chile',fields:'code,product_name,product_name_es,generic_name_es,brands,quantity,serving_size,nutriments,countries_tags,image_front_small_url'});
-  const res=await fetch('https://world.openfoodfacts.org/cgi/search.pl?'+params.toString(),{headers:{Accept:'application/json'}});
-  if(!res.ok)throw Error('HTTP '+res.status);
-  const data=await res.json();
-  const seen=new Set();
-  const items=(data.products||[]).filter(x=>{
-   const name=x.product_name_es||x.product_name||x.generic_name_es;
-   if(!name||!x.nutriments||!chileFoodHasChile(x))return false;
-   const key=String(x.code||'')+'|'+String(name).toLowerCase()+'|'+String(x.brands||'').toLowerCase();
-   if(seen.has(key))return false;seen.add(key);return true;
-  }).sort((a,b)=>chileFoodCompleteness(b)-chileFoodCompleteness(a));
-  window.chileFoodResults=items;
-  if(!items.length){st.textContent='No encontramos productos con datos nutricionales registrados para Chile. Prueba otra palabra o ingresa la etiqueta manualmente.';return;}
-  st.textContent=items.length+' alternativas encontradas. Selecciona la marca y presentación que consumes. Los datos incompletos se dejarán vacíos.';
-  box.innerHTML=items.map((x,i)=>{
-   const n=x.nutriments||{},k=chileFoodKcal(n),p=chileFoodNutrient(n,['proteins_100g']),c=chileFoodNutrient(n,['carbohydrates_100g']),f=chileFoodNutrient(n,['fat_100g']);
-   const title=x.product_name_es||x.product_name||x.generic_name_es||'Producto sin nombre';
-   const macros=[k!==null?Math.round(k)+' kcal':'kcal s/d',p!==null?'P '+p+' g':'P s/d',c!==null?'C '+c+' g':'C s/d',f!==null?'G '+f+' g':'G s/d'].join(' · ');
-   return `<button type="button" class="fp-custom-result" onclick="selectChileFood(${i})"><b>${escCatalog(title)}</b><small>${escCatalog(x.brands||'Marca no indicada')} · ${escCatalog(x.quantity||'Presentación no indicada')}</small><small>${escCatalog(macros)} por 100 g</small></button>`;
-  }).join('');
- }catch(e){st.textContent='No se pudo consultar el catálogo chileno. Revisa tu conexión o ingresa los datos de la etiqueta.';console.warn('Catálogo de alimentos Chile',e);}
-}
-function selectChileFood(i){
- const x=window.chileFoodResults?.[i];if(!x)return;const n=x.nutriments||{};
- $('catalogName').value=[x.product_name_es||x.product_name||x.generic_name_es,x.brands,x.quantity].filter(Boolean).join(' · ');
- const k=chileFoodKcal(n),p=chileFoodNutrient(n,['proteins_100g']),c=chileFoodNutrient(n,['carbohydrates_100g']),f=chileFoodNutrient(n,['fat_100g']);
- $('catalogK').value=k===null?'':Number(k.toFixed(2));$('catalogP').value=p===null?'':Number(p.toFixed(2));$('catalogC').value=c===null?'':Number(c.toFixed(2));$('catalogF').value=f===null?'':Number(f.toFixed(2));
- setCustomFoodUnit('g');$('catalogSearchStatus').textContent='Producto seleccionado. Valores importados por 100 g; los datos no disponibles quedan vacíos. Verifica la etiqueta antes de guardar.';$('catalogSearchResults').innerHTML='';
-}
 function loadCustomFoods(){try{const arr=JSON.parse(window.fpUserStorageGet('fp_custom_foods_v1')||'[]');arr.forEach((f,i)=>{foods[f.key||('custom_'+i)]={n:f.n,k:+f.k,p:+f.p,c:+f.c,f:+f.f,unit:f.unit||'g',unitWeight:Number(f.unitWeight)||0};});}catch(e){console.warn('No se pudo cargar catálogo personal',e)}}
 function toggleFoodCatalog(show,mode='create'){
  const modal=$('customFoodModal');if(!modal)return;
@@ -1588,18 +1550,13 @@ function saveCatalogFood(){
   if(idx>=0)list[idx]=item;else list.push(item);
   // Persist first. Do not close or clear the form if storage fails.
   window.fpUserStorageSet('fp_custom_foods_v1',JSON.stringify(list));
-  foods[key]={n,k,p,c,f,unit,unitWeight};
-  if(typeof loadFoodCatalog==='function')loadFoodCatalog();
-  if($('food'))$('food').value=key;
-  if($('grams'))$('grams').value=unitWeight||100;
-  if(typeof preview==='function')preview();
+  // El alimento se persiste en el catálogo personal sin acceder a la variable foods.
   const wasEditing=!!editingCustomFoodKey;
   editingCustomFoodKey=null;
   toggleFoodCatalog(false);
-  ['catalogName','catalogK','catalogP','catalogC','catalogF','catalogSearch','catalogUnitWeight'].forEach(id=>{if($(id))$(id).value='';});
+  ['catalogName','catalogK','catalogP','catalogC','catalogF','catalogUnitWeight'].forEach(id=>{if($(id))$(id).value='';});
   if($('catalogUnit'))$('catalogUnit').value='g';
   setCustomFoodUnit('g');
-  if($('catalogSearchResults'))$('catalogSearchResults').innerHTML='';
   if(typeof renderPersonalFoodCatalog==='function')renderPersonalFoodCatalog();
   alert(wasEditing?'Alimento actualizado correctamente.':'Alimento guardado en tu catálogo personal.');
  }catch(err){
@@ -2808,10 +2765,7 @@ document.addEventListener('DOMContentLoaded',smartRefreshMeals);smartRefreshMeal
  <div class="fp-modal">
   <h2 id="customFoodTitle">＋ Crear alimento personalizado</h2>
   <div id="catalogEditPickerWrap" hidden><label>Selecciona alimento para editar</label><select id="catalogEditPicker" onchange="loadCustomFoodForEdit(this.value)"></select></div>
-  <div id="catalogSearchWrap">  <p class="muted">Busca productos comercializados en Chile o ingresa los datos de su etiqueta.</p>
-  <label>Buscar producto / marca</label><div class="fp-custom-search"><input id="catalogSearch" placeholder="Ej. Atún, yogurt protein, pan integral" maxlength="90" onkeydown="if(event.key==='Enter'){event.preventDefault();searchChileFoods();}"><button type="button" onclick="searchChileFoods()">Buscar en Chile</button></div>
-  <div id="catalogSearchStatus" class="fp-custom-status" aria-live="polite"></div><div id="catalogSearchResults" class="fp-custom-results"></div>
-  </div>
+  <div id="catalogSearchWrap" hidden></div>
   <label>Nombre del alimento</label><input id="catalogName" placeholder="Nombre / marca" maxlength="90"><label style="display:block;margin-top:10px">Base nutricional del alimento</label><select id="catalogUnit" onchange="setCustomFoodUnit(this.value)"><option value="g">Por 100 g</option><option value="ml">Por 100 ml</option></select><label style="display:block;margin-top:10px">Contenido por unidad (g/ml) · opcional</label><input id="catalogUnitWeight" type="number" min="0.1" step="0.1" placeholder="Ej. 591 ml por botella">
   <p class="fp-custom-status">Los nutrientes se guardan como referencia por 100 g o 100 ml. La cantidad consumida se define al registrar el alimento.</p>
   <div class="fp-custom-macros"><div class="fp-custom-macro"><label for="catalogK">Calorías (kcal/100)</label><input id="catalogK" type="number" min="0" step="0.01" placeholder="kcal"></div><div class="fp-custom-macro"><label for="catalogP">Proteínas (g/100)</label><input id="catalogP" type="number" min="0" step="0.1" placeholder="g"></div><div class="fp-custom-macro"><label for="catalogC">Carbohidratos (g/100)</label><input id="catalogC" type="number" min="0" step="0.1" placeholder="g"></div><div class="fp-custom-macro"><label for="catalogF">Grasas (g/100)</label><input id="catalogF" type="number" min="0" step="0.1" placeholder="g"></div></div>
