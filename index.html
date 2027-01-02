@@ -1564,7 +1564,49 @@ function loadCustomFoodForEdit(key){
  $('catalogName').value=item.n||'';$('catalogK').value=Number(item.k)||0;$('catalogP').value=Number(item.p)||0;$('catalogC').value=Number(item.c)||0;$('catalogF').value=Number(item.f)||0;$('catalogUnit').value=item.unit||'g';$('catalogUnitWeight').value=Number(item.unitWeight)||'';setCustomFoodUnit(item.unit||'g');
 }
 
-function saveCatalogFood(){if($('customFoodModal').dataset.mode==='edit'&&!editingCustomFoodKey)return alert('Primero selecciona el alimento que deseas editar.');const n=$('catalogName').value.trim(),k=+$('catalogK').value,p=+$('catalogP').value,c=+$('catalogC').value,f=+$('catalogF').value;if(!n)return alert('Ingresa el nombre del alimento');if(['catalogK','catalogP','catalogC','catalogF'].some(id=>$(id).value===''||!Number.isFinite(+$(id).value)||+$(id).value<0))return alert('Completa los valores nutricionales con números iguales o mayores a 0');const key=editingCustomFoodKey||('custom_'+Date.now()),unit=customFoodUnit==='ml'?'ml':'g';const unitWeight=Math.max(0,Number($('catalogUnitWeight').value)||0);const item={key,n,k,p,c,f,unit,unitWeight};const list=JSON.parse(window.fpUserStorageGet(CUSTOM_FOODS_KEY)||'[]');const idx=list.findIndex(x=>x.key===key);if(idx>=0)list[idx]=item;else list.push(item);window.fpUserStorageSet(CUSTOM_FOODS_KEY,JSON.stringify(list));foods[key]={n,k,p,c,f,unit,unitWeight};loadFoodCatalog();$('food').value=key;$('grams').value=unitWeight||100;preview();const wasEditing=!!editingCustomFoodKey;toggleFoodCatalog(false);['catalogName','catalogK','catalogP','catalogC','catalogF','catalogSearch','catalogUnitWeight'].forEach(id=>$(id).value='');$('catalogUnit').value='g';setCustomFoodUnit('g');$('catalogSearchResults').innerHTML='';alert(wasEditing?'Alimento actualizado correctamente.':'Alimento guardado en tu catálogo personal y seleccionado.');}
+function saveCatalogFood(){
+ const modal=$('customFoodModal');
+ try{
+  if(!modal)throw new Error('No se encontró el formulario del catálogo.');
+  if(!window.fpActiveUserId?.())throw new Error('Inicia sesión en tu cuenta antes de guardar alimentos.');
+  if(modal.dataset.mode==='edit'&&!editingCustomFoodKey)throw new Error('Primero selecciona el alimento que deseas editar.');
+  const n=$('catalogName')?.value.trim()||'';
+  const fields=['catalogK','catalogP','catalogC','catalogF'];
+  if(!n)throw new Error('Ingresa el nombre del alimento.');
+  for(const id of fields){
+   const el=$(id),v=Number(el?.value);
+   if(!el||el.value===''||!Number.isFinite(v)||v<0)throw new Error('Completa calorías, proteínas, carbohidratos y grasas con valores iguales o mayores a 0.');
+  }
+  const k=Number($('catalogK').value),p=Number($('catalogP').value),c=Number($('catalogC').value),f=Number($('catalogF').value);
+  const key=editingCustomFoodKey||('custom_'+Date.now());
+  const unit=customFoodUnit==='ml'?'ml':'g';
+  const unitWeight=Math.max(0,Number($('catalogUnitWeight')?.value)||0);
+  const item={key,n,k,p,c,f,unit,unitWeight};
+  let list=JSON.parse(window.fpUserStorageGet(CUSTOM_FOODS_KEY)||'[]');
+  if(!Array.isArray(list))list=[];
+  const idx=list.findIndex(x=>String(x.key)===String(key));
+  if(idx>=0)list[idx]=item;else list.push(item);
+  // Persist first. Do not close or clear the form if storage fails.
+  window.fpUserStorageSet(CUSTOM_FOODS_KEY,JSON.stringify(list));
+  foods[key]={n,k,p,c,f,unit,unitWeight};
+  if(typeof loadFoodCatalog==='function')loadFoodCatalog();
+  if($('food'))$('food').value=key;
+  if($('grams'))$('grams').value=unitWeight||100;
+  if(typeof preview==='function')preview();
+  const wasEditing=!!editingCustomFoodKey;
+  editingCustomFoodKey=null;
+  toggleFoodCatalog(false);
+  ['catalogName','catalogK','catalogP','catalogC','catalogF','catalogSearch','catalogUnitWeight'].forEach(id=>{if($(id))$(id).value='';});
+  if($('catalogUnit'))$('catalogUnit').value='g';
+  setCustomFoodUnit('g');
+  if($('catalogSearchResults'))$('catalogSearchResults').innerHTML='';
+  if(typeof renderPersonalFoodCatalog==='function')renderPersonalFoodCatalog();
+  alert(wasEditing?'Alimento actualizado correctamente.':'Alimento guardado en tu catálogo personal.');
+ }catch(err){
+  console.error('Error al guardar alimento en el catálogo personal:',err);
+  alert(err?.message||'No se pudo guardar el alimento. Revisa los datos e inténtalo nuevamente.');
+ }
+}
 
 loadCustomFoods();
 function loadFoodCatalog(){
@@ -7035,8 +7077,7 @@ function transferFoodPhotoValues(){
 const fpCatalogObserver=new MutationObserver(()=>renderPersonalFoodCatalog());
 document.addEventListener('DOMContentLoaded',renderPersonalFoodCatalog);
 setTimeout(renderPersonalFoodCatalog,700);
-const fpCatalogSaveOriginal=saveCatalogFood;
-saveCatalogFood=function(){fpCatalogSaveOriginal();setTimeout(renderPersonalFoodCatalog,100);};
+
 </script>
 
 </body>
